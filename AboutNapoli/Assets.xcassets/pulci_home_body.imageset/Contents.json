@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "pulci_home_body.png",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

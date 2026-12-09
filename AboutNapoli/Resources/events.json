@@ -1,0 +1,98 @@
+[
+ {
+  "id": "immacolata-guglia-2026",
+  "title": "L'omaggio dei Vigili del Fuoco all'Immacolata",
+  "summary": "Per la festa dell'Immacolata i pompieri salgono con l'autoscala in cima alla guglia di piazza del Gesù e posano una corona di fiori sulla Madonna. Di solito al mattino: l'orario preciso si annuncia pochi giorni prima.",
+  "start": "2026-12-08T09:00:00+01:00",
+  "end": "2026-12-08T12:00:00+01:00",
+  "placeID": "guglia-immacolata"
+ },
+ {
+  "id": "san-gennaro-dicembre-2026",
+  "title": "San Gennaro: il miracolo di dicembre",
+  "summary": "Il 16 dicembre si ricorda il patrocinio del santo sull'eruzione del Vesuvio del 1631: in Duomo si espongono le ampolle con il sangue e si attende lo scioglimento. Si entra liberamente, presto c'è molta gente.",
+  "start": "2026-12-16T09:00:00+01:00",
+  "end": "2026-12-16T13:00:00+01:00",
+  "placeID": "duomo-tesoro"
+ },
+ {
+  "id": "procida-misteri-2027",
+  "title": "Procida: la processione dei Misteri",
+  "summary": "Il Venerdì Santo, al mattino presto, la confraternita dei Turchi scende dall'abbazia di Terra Murata verso la Marina con i «Misteri», carri di legno e cartapesta costruiti dagli abitanti con scene della Passione. Conviene arrivare la sera prima.",
+  "start": "2027-03-26T07:00:00+01:00",
+  "end": "2027-03-26T12:00:00+01:00",
+  "placeID": "terra-murata"
+ },
+ {
+  "id": "san-gennaro-maggio-2027",
+  "title": "San Gennaro: la processione di maggio",
+  "summary": "Il sabato prima della prima domenica di maggio il busto e le ampolle del santo vanno in processione dal Duomo a Santa Chiara, ricordando la traslazione delle reliquie. Di solito nel pomeriggio.",
+  "start": "2027-05-01T17:00:00+02:00",
+  "end": "2027-05-01T21:00:00+02:00",
+  "placeID": "duomo-tesoro"
+ },
+ {
+  "id": "pompei-supplica-maggio-2027",
+  "title": "La Supplica alla Madonna di Pompei",
+  "summary": "L'8 maggio, a mezzogiorno, il santuario e la piazza davanti si riempiono di pellegrini per la Supplica scritta da Bartolo Longo. È uno dei momenti più affollati dell'anno a Pompei.",
+  "start": "2027-05-08T10:30:00+02:00",
+  "end": "2027-05-08T13:00:00+02:00",
+  "placeID": "santuario-pompei"
+ },
+ {
+  "id": "capri-san-costanzo-2027",
+  "title": "Capri: la festa di San Costanzo",
+  "summary": "Il 14 maggio l'isola festeggia il suo patrono: la statua d'argento del santo va in processione dalla chiesa di San Costanzo, a Marina Grande, fino alla Piazzetta, tra fiori e fuochi d'artificio.",
+  "start": "2027-05-14T10:00:00+02:00",
+  "end": "2027-05-14T13:00:00+02:00",
+  "placeID": "piazzetta-capri"
+ },
+ {
+  "id": "carmine-campanile-2027",
+  "title": "L'incendio del campanile del Carmine",
+  "summary": "Per la festa della Madonna del Carmine, la sera del 16 luglio il campanile più alto di Napoli si «incendia» con fuochi d'artificio che salgono fino alla cima, davanti a piazza del Carmine piena di gente.",
+  "start": "2027-07-16T21:00:00+02:00",
+  "end": "2027-07-16T23:00:00+02:00",
+  "placeID": "piazza-mercato-carmine"
+ },
+ {
+  "id": "ischia-sant-anna-2027",
+  "title": "Ischia: l'incendio del Castello Aragonese",
+  "summary": "La sera del 26 luglio, per la festa di Sant'Anna, sfilano in mare le barche allegoriche davanti agli scogli di Sant'Anna; a fine serata i fuochi «incendiano» il Castello Aragonese. Si guarda dalla spiaggia dei Pescatori e da Cartaromana.",
+  "start": "2027-07-26T21:00:00+02:00",
+  "end": "2027-07-27T00:00:00+02:00",
+  "placeID": "castello-aragonese-ischia"
+ },
+ {
+  "id": "piedigrotta-2027",
+  "title": "Festa della Madonna di Piedigrotta",
+  "summary": "L'8 settembre è la festa della Madonna di Piedigrotta, da cui nacque la storica festa della canzone napoletana. Funzioni e devozione nella chiesa, ai piedi della collina di Posillipo.",
+  "start": "2027-09-08T10:00:00+02:00",
+  "end": "2027-09-08T13:00:00+02:00",
+  "placeID": "piedigrotta"
+ },
+ {
+  "id": "san-gennaro-settembre-2027",
+  "title": "San Gennaro: il miracolo del 19 settembre",
+  "summary": "Nel giorno della festa del patrono il Duomo si riempie per l'esposizione delle ampolle: quando il sangue si scioglie lo annuncia l'arcivescovo e si sventola un fazzoletto bianco.",
+  "start": "2027-09-19T09:00:00+02:00",
+  "end": "2027-09-19T13:00:00+02:00",
+  "placeID": "duomo-tesoro"
+ },
+ {
+  "id": "procida-san-michele-2027",
+  "title": "Procida: la festa di San Michele",
+  "summary": "Il 29 settembre Procida festeggia il patrono: la statua dell'arcangelo scende in processione dall'abbazia di Terra Murata e il paese si accende di luminarie.",
+  "start": "2027-09-29T10:00:00+02:00",
+  "end": "2027-09-29T13:00:00+02:00",
+  "placeID": "terra-murata"
+ },
+ {
+  "id": "pompei-supplica-ottobre-2027",
+  "title": "La Supplica alla Madonna di Pompei (ottobre)",
+  "summary": "La prima domenica di ottobre, a mezzogiorno, si ripete la Supplica: santuario e piazza pieni di pellegrini, come l'8 maggio.",
+  "start": "2027-10-03T10:30:00+02:00",
+  "end": "2027-10-03T13:00:00+02:00",
+  "placeID": "santuario-pompei"
+ }
+]

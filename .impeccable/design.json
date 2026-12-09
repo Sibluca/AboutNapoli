@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:40:00+01:00",
+  "title": "Design System: About Napoli",
+  "extensions": {
+    "colorMeta": {
+      "accent": { "role": "primary", "displayName": "Arancio mattone", "canonical": "#C4552B", "tonalRamp": ["#3A170A", "#5E2410", "#843317", "#C4552B", "#D9785A", "#E89F86", "#F3C8B9", "#FBEAE2"] },
+      "flame": { "role": "secondary", "displayName": "Fiamma", "canonical": "#F08A24", "tonalRamp": ["#3D1F04", "#6A3608", "#9C500D", "#F08A24", "#F4A55B", "#F7C08F", "#FADBBE", "#FDF0E3"] },
+      "ground": { "role": "neutral", "displayName": "Fondo di sistema (systemGroupedBackground)", "canonical": "#F2F2F7" },
+      "raised": { "role": "neutral", "displayName": "Superficie (secondarySystemGroupedBackground)", "canonical": "#FFFFFF" },
+      "label": { "role": "neutral", "displayName": "Testo (label)", "canonical": "#1C1C1E" },
+      "secondary-label": { "role": "neutral", "displayName": "Testo secondario", "canonical": "#8A8A8E" },
+      "scrim": { "role": "neutral", "displayName": "Velatura sulle immagini", "canonical": "rgba(0,0,0,0.72)" }
+    },
+    "typographyMeta": {
+      "large-title": { "displayName": "Large Title", "purpose": "Titolo della schermata; il saluto in Home." },
+      "title2": { "displayName": "Title 2", "purpose": "Titoli di sezione e nome del luogo sulle immagini." },
+      "pulci-voice": { "displayName": "Voce di Pulcì", "purpose": "Solo nei fumetti di Pulcì (SF Rounded)." },
+      "headline": { "displayName": "Headline", "purpose": "Pulsanti principali e numeri della serie." },
+      "subheadline": { "displayName": "Subheadline", "purpose": "Date, stati e dettagli di luogo." },
+      "caption2": { "displayName": "Caption 2", "purpose": "Attribuzione di Apple Mappe." }
+    },
+    "shadows": [
+      { "name": "window", "value": "0 10px 18px rgba(0,0,0,0.12)", "purpose": "Finestra-carosello sopra il fondo." },
+      { "name": "bubble", "value": "0 6px 14px rgba(0,0,0,0.07)", "purpose": "Fumetto di Pulcì." }
+    ],
+    "motion": [
+      { "name": "slide", "value": "smooth 0.6s", "purpose": "Cambio di immagine nel carosello, da destra a sinistra." },
+      { "name": "dwell", "value": "3.2s", "purpose": "Tempo di sosta di ogni immagine del carosello." },
+      { "name": "high-five", "value": "spring response 0.22, damping 0.5", "purpose": "Rimbalzo di Pulcì e raggi del batti il 5." },
+      { "name": "zoom", "value": "navigationTransition .zoom", "purpose": "Dalla finestra-carosello a Scopri (iOS 18 e successivi)." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pulsante principale",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Azione principale di una schermata, ad esempio Batti il 5.",
+      "html": "<button class=\"ds-btn-primary\">Batti il 5</button>",
+      "css": ".ds-btn-primary { background: #C4552B; color: #fff; font: 600 17px -apple-system, system-ui; height: 50px; padding: 0 22px; border: none; border-radius: 999px; transition: opacity .15s, transform .15s; } .ds-btn-primary:active { transform: scale(.98); opacity: .9; } .ds-btn-primary:focus-visible { outline: 3px solid #F3C8B9; outline-offset: 2px; }"
+    },
+    {
+      "name": "Fumetto di Pulcì",
+      "kind": "custom",
+      "refersTo": "speech-bubble",
+      "description": "Quello che dice Pulcì, con la punta verso di lui.",
+      "html": "<div class=\"ds-bubble\">Ciao, sono Pulcì! Dammi il 5 se vuoi un itinerario.</div>",
+      "css": ".ds-bubble { position: relative; display: inline-block; max-width: 220px; background: #fff; color: #1C1C1E; font: 600 20px ui-rounded, -apple-system, system-ui; padding: 14px 16px; border-radius: 22px; box-shadow: 0 6px 14px rgba(0,0,0,.07); } .ds-bubble::after { content: ''; position: absolute; right: -10px; top: 58%; border: 8px solid transparent; border-left: 12px solid #fff; }"
+    },
+    {
+      "name": "Chip in vetro scuro",
+      "kind": "chip",
+      "refersTo": "glass-chip",
+      "description": "Etichette sopra le immagini: Gemma nascosta, Fatto per oggi.",
+      "html": "<span class=\"ds-chip\">Gemma nascosta</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; color: #fff; font: 600 13px -apple-system, system-ui; background: rgba(30,30,30,.45); backdrop-filter: blur(16px); }"
+    },
+    {
+      "name": "Finestra-carosello",
+      "kind": "card",
+      "refersTo": "carousel-window",
+      "description": "Immagine del luogo a pieno campo con nome e zona sul fondo.",
+      "html": "<div class=\"ds-window\"><div class=\"ds-window-text\"><strong>Rione Terra</strong><span>Storia · Campi Flegrei · 1 ora 30</span></div></div>",
+      "css": ".ds-window { position: relative; height: 360px; border-radius: 30px; overflow: hidden; background: linear-gradient(135deg, #5DB3A2, #2E7268); box-shadow: 0 10px 18px rgba(0,0,0,.12); } .ds-window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.38), transparent 24%, transparent 50%, rgba(0,0,0,.72)); } .ds-window-text { position: absolute; left: 18px; bottom: 18px; z-index: 1; color: #fff; display: grid; gap: 4px; font: 400 15px -apple-system, system-ui; } .ds-window-text strong { font: 700 22px -apple-system, system-ui; }"
+    },
+    {
+      "name": "Pulsante della serie",
+      "kind": "button",
+      "refersTo": "streak-button",
+      "description": "Serie di giorni in Home; apre i Traguardi.",
+      "html": "<button class=\"ds-streak\"><span class=\"ds-flame\"></span>4</button>",
+      "css": ".ds-streak { display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(0,0,0,.06); background: rgba(255,255,255,.7); backdrop-filter: blur(16px); color: #1C1C1E; font: 600 17px -apple-system, system-ui; } .ds-flame { width: 12px; height: 16px; border-radius: 50% 50% 45% 45%; background: #F08A24; } .ds-streak:focus-visible { outline: 3px solid #F3C8B9; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Il saluto di Pulcì",
+    "overview": "App iOS nativa: struttura, navigazione e interazioni seguono le Human Interface Guidelines. Il marchio vive nella tinta arancio mattone, nella voce arrotondata di Pulcì, nel movimento e nelle immagini dei luoghi. La Home è il saluto di un personaggio, non una bacheca.",
+    "keyCharacteristics": [
+      "Tab bar sempre visibile con quattro schede",
+      "Una sola tinta interattiva, colori semantici di sistema",
+      "Pulcì è l'unica illustrazione",
+      "Il colore forte vive nelle immagini dei luoghi",
+      "Liquid Glass solo su controlli sopra contenuti"
+    ],
+    "rules": [
+      { "name": "Una sola tinta", "body": "L'arancio mattone indica cosa si può toccare; non colora sfondi o decorazioni.", "section": "colors" },
+      { "name": "Sulle foto, vetro scuro", "body": "Etichette e pulsanti sopra le immagini usano il vetro in variante scura con testo bianco e una velatura sotto.", "section": "elevation" },
+      { "name": "Titolo prima, dettagli sotto", "body": "Nessuna etichetta sopra i titoli: date e stati vanno sotto o a lato.", "section": "typography" }
+    ],
+    "dos": [
+      "Do usare componenti e gesti di sistema",
+      "Do verificare con il testo più grande",
+      "Do mostrare l'attribuzione di Apple Mappe sulle immagini Look Around"
+    ],
+    "donts": [
+      "Don't mettere etichette sopra i titoli",
+      "Don't nascondere la tab bar scorrendo",
+      "Don't usare emoji al posto delle icone",
+      "Don't inventare foto dei luoghi"
+    ]
+  }
+}

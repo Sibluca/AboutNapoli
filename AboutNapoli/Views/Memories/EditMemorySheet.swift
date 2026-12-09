@@ -1,0 +1,108 @@
+import SwiftUI
+import SwiftData
+
+/// Cosa modificare: una foto o un ricordo intero.
+struct MemoryEditTarget: Identifiable {
+    let id = UUID()
+    let memories: [PhotoMemory]
+}
+
+/// Cambia posto e giorno a una o più foto già salvate.
+struct EditMemorySheet: View {
+    let memories: [PhotoMemory]
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(PlaceStore.self) private var store
+    @Query private var visits: [VisitedPlace]
+    @Query private var saved: [SavedPlace]
+
+    @State private var subject: MemorySubject
+    @State private var day: Date
+    @State private var sameDay: Bool
+
+    private let days: [Date]
+
+    init(memories: [PhotoMemory]) {
+        self.memories = memories
+        let days = Set(memories.map(\.day)).sorted()
+        self.days = days
+        _subject = State(initialValue: memories.first?.subject ?? .city)
+        _day = State(initialValue: days.first ?? Calendar.current.startOfDay(for: .now))
+        _sameDay = State(initialValue: days.count <= 1)
+    }
+
+    private var spansDays: Bool { days.count > 1 }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ScrollView(.horizontal) {
+                        HStack(spacing: 8) {
+                            ForEach(memories.prefix(12)) { memory in
+                                MemoryPhoto(fileName: memory.fileName)
+                                    .frame(width: 64, height: 64)
+                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                            }
+                        }
+                        .padding(.vertical, 4)
+                    }
+                    .scrollIndicators(.hidden)
+                    .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(memories.count == 1 ? "1 foto" : "\(memories.count) foto")
+                }
+
+                Section("Dove") {
+                    NavigationLink {
+                        MemorySubjectPicker(
+                            selection: $subject,
+                            suggestions: MemorySuggester.suggestions(
+                                coordinate: nil, day: day, store: store, visits: visits, saved: saved
+                            )
+                        )
+                    } label: {
+                        MemorySubjectRow(subject: subject)
+                    }
+                }
+
+                Section {
+                    if spansDays {
+                        Toggle("Metti tutte nello stesso giorno", isOn: $sameDay)
+                            .tint(Theme.accent)
+                    }
+                    if sameDay {
+                        DatePicker(
+                            "Giorno",
+                            selection: Binding(get: { day }, set: { day = Calendar.current.startOfDay(for: $0) }),
+                            in: ...Date.now,
+                            displayedComponents: .date
+                        )
+                        .tint(Theme.accent)
+                        .environment(\.locale, Locale(identifier: "it_IT"))
+                    }
+                } header: {
+                    Text("Quando")
+                } footer: {
+                    if spansDays && !sameDay {
+                        Text("Le foto sono di \(days.count) giorni diversi e restano ognuna nel suo giorno.")
+                    }
+                }
+            }
+            .listStyle(.insetGrouped)
+            .navigationTitle(memories.count == 1 ? "Modifica foto" : "Modifica ricordo")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Annulla") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Salva") {
+                        MemoryActions.move(memories, to: subject, day: sameDay ? day : nil)
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}

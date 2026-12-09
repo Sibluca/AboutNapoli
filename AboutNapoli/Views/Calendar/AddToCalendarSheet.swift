@@ -1,0 +1,82 @@
+import SwiftUI
+import SwiftData
+
+/// "+" della scheda Calendario: scegli un posto salvato e poi quando andarci, nel giorno scelto.
+struct AddToCalendarSheet: View {
+    let day: Date
+    var onScheduled: (Date) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(PlaceStore.self) private var store
+    @Environment(AppNavigation.self) private var navigation
+    @Query(sort: \SavedPlace.savedAt, order: .reverse) private var saved: [SavedPlace]
+
+    private var unscheduled: [SavedPlace] { saved.filter { $0.scheduledDate == nil } }
+    private var scheduled: [SavedPlace] { saved.filter { $0.scheduledDate != nil } }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                if saved.isEmpty {
+                    ContentUnavailableView {
+                        Label("Nessun posto salvato", systemImage: "heart")
+                    } description: {
+                        Text("Metti «Mi piace» ai posti in Scopri: poi potrai sceglierli qui.")
+                    } actions: {
+                        Button("Vai a Scopri") {
+                            dismiss()
+                            navigation.show(.home)
+                        }
+                        .tint(Theme.accent)
+                    }
+                } else {
+                    List {
+                        if !unscheduled.isEmpty {
+                            Section("Da programmare") {
+                                ForEach(unscheduled) { item in row(item) }
+                            }
+                        }
+                        if !scheduled.isEmpty {
+                            Section {
+                                ForEach(scheduled) { item in row(item) }
+                            } header: {
+                                Text("Già in calendario")
+                            } footer: {
+                                Text("Sceglierne uno lo sposta al giorno nuovo.")
+                            }
+                        }
+                    }
+                    .listStyle(.insetGrouped)
+                }
+            }
+            .navigationTitle("Aggiungi a \(DateFormatting.dayChip(day).lowercasedFirstLetterIfRelative)")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Annulla") { dismiss() }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func row(_ item: SavedPlace) -> some View {
+        if let place = store.place(id: item.placeID) {
+            NavigationLink {
+                ScheduleForm(savedPlace: item, place: place, initialDay: day) { date in
+                    onScheduled(date)
+                    dismiss()
+                }
+            } label: {
+                PlaceRow(place: place, detail: item.scheduledDate.map { .scheduled($0) } ?? .subtitle)
+            }
+        }
+    }
+}
+
+private extension String {
+    /// "Oggi" → "oggi", "Sab 12" resta com'è.
+    var lowercasedFirstLetterIfRelative: String {
+        (self == "Oggi" || self == "Domani") ? lowercased() : self
+    }
+}
