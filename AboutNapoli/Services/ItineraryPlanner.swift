@@ -78,6 +78,48 @@ enum ItineraryPlanner {
         .first { $0.stops.first?.id == start.id }
     }
 
+    /// Come `itinerary(startingAt:)`, ma ogni volta un giro diverso: la tappa dopo si pesca a caso
+    /// tra le tre più vicine che rispettano i filtri (la più vicina esce più spesso), così le tappe restano
+    /// vicine ma due giri dallo stesso posto non sono uguali.
+    static func variedItinerary(
+        startingAt start: Place,
+        candidates: [Place],
+        preferences: ItineraryPreferences = ItineraryPreferences()
+    ) -> Itinerary? {
+        guard start.minutes <= preferences.length.rawValue else { return nil }
+        var remaining = candidates.filter { $0.id != start.id }
+        var stops = [start]
+        var legs: [ItineraryLeg] = []
+        var total = start.minutes
+        let weights = [0.55, 0.3, 0.15]
+
+        while stops.count < suggestedStops, let last = stops.last {
+            let options = remaining.indices
+                .compactMap { index -> (index: Int, leg: ItineraryLeg)? in
+                    let candidate = remaining[index]
+                    guard let leg = leg(from: last, to: candidate, preferences: preferences),
+                          total + leg.minutes + candidate.minutes <= preferences.length.rawValue else { return nil }
+                    return (index, leg)
+                }
+                .sorted { $0.leg.minutes < $1.leg.minutes }
+                .prefix(weights.count)
+            guard !options.isEmpty else { break }
+
+            let usable = Array(weights.prefix(options.count))
+            var roll = Double.random(in: 0..<usable.reduce(0, +))
+            var choice = options[options.startIndex]
+            for (option, weight) in zip(options, usable) {
+                if roll < weight { choice = option; break }
+                roll -= weight
+            }
+            let next = remaining.remove(at: choice.index)
+            stops.append(next)
+            legs.append(choice.leg)
+            total += choice.leg.minutes + next.minutes
+        }
+        return stops.count >= minimumStops ? Itinerary(zone: start.zone, stops: stops, legs: legs) : nil
+    }
+
     /// Prima i giri con più tappe, poi per zona e per prima tappa: l'ordine non cambia da una volta all'altra.
     private static func listOrder(_ lhs: Itinerary, _ rhs: Itinerary) -> Bool {
         if lhs.stops.count != rhs.stops.count { return lhs.stops.count > rhs.stops.count }

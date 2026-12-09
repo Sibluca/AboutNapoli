@@ -169,7 +169,10 @@ extension HomeView {
     }
 
     fileprivate func suggestions(with preferences: ItineraryPreferences) -> [Itinerary] {
-        PulciItineraries.suggestions(store: store, saved: saved, swipes: swipes, visits: visits, preferences: preferences)
+        PulciItineraries.suggestions(
+            context: PulciItineraries.Context(store: store, saved: saved, swipes: swipes, visits: visits),
+            preferences: preferences
+        )
     }
 }
 

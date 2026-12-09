@@ -131,6 +131,14 @@ Richieste del team dopo il resoconto su problemi e idee, una alla volta e provat
   posto Pulcì propone un giro che parte da lì (`PulciItineraries`, `ItineraryPlanner.itinerary(startingAt:)`); i filtri
   restano nel foglio del giro, l'avviso di pioggia va sopra i posti di oggi. "Vai a Scopri" dagli stati vuoti apre
   direttamente Scopri (`AppNavigation.openDiscover`).
+- **Generatore di giri (9 dicembre)**: "I posti di oggi" nell'Elenco proponeva sempre lo stesso giro (restava un solo
+  posto e le tappe erano sempre le più vicine) e il carosello era fermo. Ora è "Pulcì ti prepara un giro": A sorpresa o
+  Vicino a me, Filtri, sei posti di partenza che cambiano a ogni visita, tappe pescate tra le tre più vicine, "Un altro
+  giro" anche nel foglio. Il testo del permesso della posizione dice anche dei giri vicino a te. I posti del giorno
+  restano in Scopri.
+- **Salvati raggruppati (9 dicembre)**: l'elenco piatto di 116 posti diventa "Per zona | Per tipo", con un riquadro per
+  gruppo (tre foto, nome, quanti sono) che si apre con un tocco; i gruppi più pieni in cima, il primo già aperto, 4 posti
+  e "Mostra tutti". Le righe e le loro azioni (calendario, •••) sono le stesse di prima.
 - **Pulcì in volo tolto (9 dicembre)**: il disegno base `pulci`, di stile diverso dagli altri, non è più nel progetto né
   nella presentazione; `PulciMascot` non ha più la posa `.highFive` (mai usata) e senza disegno mostra un segnaposto.
 

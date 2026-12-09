@@ -4,6 +4,8 @@ import SwiftUI
 enum PlaceRowDetail {
     /// "Rione Sanità · 45 min"
     case subtitle
+    /// "Arte · 45 min": dove la zona è già scritta sopra (i salvati raggruppati per zona).
+    case categorySubtitle
     /// "📅 sab 5 dic · 15:00" in arancio
     case scheduled(Date)
     /// "✓ Visitato il 3 dic"
@@ -33,6 +35,10 @@ struct PlaceRow<Trailing: View>: View {
                 switch detail {
                 case .subtitle:
                     Text(place.subtitle)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                case .categorySubtitle:
+                    Text("\(place.category.name) · \(place.durationLabel)")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 case .scheduled(let date):

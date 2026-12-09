@@ -4,12 +4,19 @@ import MapKit
 /// L'itinerario completo: mappa con il percorso, tappe in ordine e tempi tra le tappe
 /// (a piedi se sono vicine, altrimenti con i mezzi o in auto, con il percorso in Apple Mappe).
 /// Con "Filtri" in alto scegli come ti muovi, quanto distano le tappe e quanto tempo hai:
-/// il giro si rifà subito con `replan`.
+/// il giro si rifà subito con `replan` (o, se c'è, con `restart` dalla stessa prima tappa).
+/// Con `another` compare "Un altro giro": Pulcì ne prepara uno diverso al posto di questo.
 struct ItineraryView: View {
     /// Ricalcola il giro con i filtri nuovi; `nil` se con quei filtri non c'è un giro.
     var replan: ((ItineraryPreferences) -> Itinerary?)?
+    /// Rifà il giro dalla sua prima tappa con i filtri nuovi.
+    var restart: ((Place, ItineraryPreferences) -> Itinerary?)?
+    /// Un giro diverso, per "Un altro giro".
+    var another: (() -> Itinerary?)?
 
     @State private var current: Itinerary?
+    /// La prima tappa dell'ultimo giro mostrato: da qui riparte il giro se i filtri cambiano.
+    @State private var start: Place?
     /// La zona del giro aperto, per le foto del giro anche quando i filtri non trovano tappe.
     private let zone: Zone
 
@@ -22,10 +29,18 @@ struct ItineraryView: View {
     @State private var showsTour = false
     @State private var savedPhotos: Int?
 
-    init(itinerary: Itinerary, replan: ((ItineraryPreferences) -> Itinerary?)? = nil) {
+    init(
+        itinerary: Itinerary,
+        replan: ((ItineraryPreferences) -> Itinerary?)? = nil,
+        restart: ((Place, ItineraryPreferences) -> Itinerary?)? = nil,
+        another: (() -> Itinerary?)? = nil
+    ) {
         self.replan = replan
+        self.restart = restart
+        self.another = another
         self.zone = itinerary.zone
         _current = State(initialValue: itinerary)
+        _start = State(initialValue: itinerary.stops.first)
     }
 
     var body: some View {
@@ -50,6 +65,17 @@ struct ItineraryView: View {
                     }
                     .tint(.primary)
                     .accessibilityLabel("Chiudi")
+                }
+                if another != nil {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showAnother()
+                        } label: {
+                            Label("Un altro giro", systemImage: "shuffle")
+                        }
+                        .tint(.primary)
+                        .accessibilityHint("Pulcì prepara un giro diverso")
+                    }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -77,12 +103,18 @@ struct ItineraryView: View {
                     TourView(itinerary: current)
                 }
             }
-            .addMemoryFlow(isPresented: $showsPicker, preset: MemoryPreset(subject: .itinerary(zone))) { _, count in
+            .addMemoryFlow(isPresented: $showsPicker, preset: MemoryPreset(subject: .itinerary(current?.zone ?? zone))) { _, count in
                 showSaved(count)
             }
             .onChange(of: preferences) { _, newValue in
-                guard let replan else { return }
-                withAnimation(.easeInOut(duration: 0.25)) { current = replan(newValue) }
+                if let restart, let start {
+                    withAnimation(.easeInOut(duration: 0.25)) { current = restart(start, newValue) }
+                } else if let replan {
+                    withAnimation(.easeInOut(duration: 0.25)) { current = replan(newValue) }
+                }
+            }
+            .onChange(of: current?.id) { _, _ in
+                if let first = current?.stops.first { start = first }
             }
             .overlay(alignment: .bottom) {
                 if let savedPhotos {
@@ -95,6 +127,12 @@ struct ItineraryView: View {
                 }
             }
         }
+    }
+
+    /// "Un altro giro": se Pulcì ne trova uno, prende il posto di questo.
+    private func showAnother() {
+        guard let next = another?() else { return }
+        withAnimation(.easeInOut(duration: 0.25)) { current = next }
     }
 
     // MARK: - Contenuto

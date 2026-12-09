@@ -1,8 +1,10 @@
 import SwiftUI
 import SwiftData
 
-/// L'elenco della scheda Mappa: i posti di oggi (toccane uno e Pulcì ti propone un giro da lì),
-/// posti salvati e uscite in calendario.
+/// L'elenco della scheda Mappa: in cima il generatore di giri di Pulcì (a sorpresa o vicino a te,
+/// `TourGeneratorSection`), poi posti salvati e uscite in calendario.
+/// I salvati sono raggruppati per zona o per tipo (come Ricordi, "Per data | Per posto"): ogni gruppo è un riquadro
+/// con le foto di tre posti, che si apre con un tocco. Il primo gruppo è già aperto.
 /// Ogni posto ha il pulsante calendario ("Quando ci vai?") e il menu ••• (storia, mappa, calendario, a piedi, rimuovi).
 struct SavedListView: View {
     /// Chiamata quando un posto viene messo in calendario (per il toast).
@@ -14,14 +16,11 @@ struct SavedListView: View {
     private enum SheetContent: Identifiable {
         case schedule(SavedPlace, Place)
         case history(Place)
-        /// Il giro proposto partendo da un posto di oggi.
-        case itinerary(Itinerary, start: Place)
 
         var id: String {
             switch self {
             case .schedule(_, let place): "schedule-\(place.id)"
             case .history(let place): "history-\(place.id)"
-            case .itinerary(let itinerary, _): "itinerary-\(itinerary.id)"
             }
         }
     }
@@ -31,13 +30,69 @@ struct SavedListView: View {
     @Environment(AppNavigation.self) private var navigation
     @Environment(PhoneCalendar.self) private var phone
     @Query(sort: \SavedPlace.savedAt, order: .reverse) private var saved: [SavedPlace]
-    @Query private var decks: [DailyDeck]
-    @Query private var swipes: [SwipeRecord]
-    @Query private var visits: [VisitedPlace]
     @AppStorage("hasScheduledOnce") private var hasScheduledOnce = false
-    @StoredItineraryPreferences private var itineraryPreferences
 
     @State private var sheet: SheetContent?
+    @AppStorage("savedGrouping") private var grouping: SavedGrouping = .zone
+    /// I gruppi aperti (id del gruppo).
+    @State private var expanded: Set<String> = []
+    /// I gruppi aperti per intero: gli altri mostrano solo i primi posti.
+    @State private var showsAll: Set<String> = []
+    /// Quanti posti mostra un gruppo aperto prima di "Mostra tutti".
+    private static let previewCount = 4
+
+    /// Come si raggruppano i salvati.
+    enum SavedGrouping: String, CaseIterable, Identifiable {
+        case zone, category
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .zone: "Per zona"
+            case .category: "Per tipo"
+            }
+        }
+    }
+
+    /// Un gruppo di salvati: una zona o un tipo di posto.
+    private struct SavedGroup: Identifiable {
+        let id: String
+        let title: String
+        let symbol: String?
+        let items: [(saved: SavedPlace, place: Place)]
+    }
+
+    /// I gruppi in ordine: prima i più pieni; a parità, prima la città e poi i dintorni, nell'ordine delle zone.
+    private var groups: [SavedGroup] {
+        let pairs = unscheduled.compactMap { item in store.place(id: item.placeID).map { (saved: item, place: $0) } }
+        switch grouping {
+        case .zone:
+            let byZone = Dictionary(grouping: pairs, by: { $0.place.zone })
+            return Zone.allCases.compactMap { zone in
+                byZone[zone].map { SavedGroup(id: "zone-\(zone.rawValue)", title: zone.name, symbol: nil, items: $0) }
+            }
+            .enumerated()
+            .sorted { lhs, rhs in
+                let (l, r) = (lhs.element, rhs.element)
+                if l.items.count != r.items.count { return l.items.count > r.items.count }
+                return lhs.offset < rhs.offset
+            }
+            .map(\.element)
+        case .category:
+            let byCategory = Dictionary(grouping: pairs, by: { $0.place.category })
+            return PlaceCategory.allCases.compactMap { category in
+                byCategory[category].map {
+                    SavedGroup(id: "category-\(category.rawValue)", title: category.name, symbol: category.symbol, items: $0)
+                }
+            }
+            .enumerated()
+            .sorted { lhs, rhs in
+                let (l, r) = (lhs.element, rhs.element)
+                if l.items.count != r.items.count { return l.items.count > r.items.count }
+                return lhs.offset < rhs.offset
+            }
+            .map(\.element)
+        }
+    }
 
     private var unscheduled: [SavedPlace] {
         saved.filter { $0.scheduledDate == nil }
@@ -49,30 +104,9 @@ struct SavedListView: View {
             .sorted { ($0.scheduledDate ?? .distantFuture) < ($1.scheduledDate ?? .distantFuture) }
     }
 
-    private var today: DailyDeck? {
-        let day = Calendar.current.startOfDay(for: .now)
-        return decks.first { $0.day == day }
-    }
-
-    /// Nella finestra: i posti di oggi ancora da scegliere in Scopri; se sono finiti, tutti e tre.
-    private var todayPlaces: [Place] {
-        guard let today else { return [] }
-        let ids = today.remainingIDs.isEmpty ? today.placeIDs : today.remainingIDs
-        return ids.compactMap { store.place(id: $0) }
-    }
-
-    /// Quanti posti di oggi restano da scegliere in Scopri. Finiti quelli non compare niente.
-    private var todayStatus: String? {
-        guard let today, !today.isCompleted else { return nil }
-        let remaining = today.remainingIDs.count
-        return remaining == 1 ? "Ne resta 1" : "Ne restano \(remaining)"
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 30) {
-            if !todayPlaces.isEmpty {
-                todaySection
-            }
+            TourGeneratorSection()
             if saved.isEmpty {
                 emptyState
             } else {
@@ -86,10 +120,6 @@ struct SavedListView: View {
         }
         .sheet(item: $sheet) { content in
             sheetView(for: content)
-        }
-        .onAppear {
-            // Anche qui, se l'app resta aperta sull'Elenco quando cambia il giorno.
-            _ = DailyPlanner.todayDeck(context: context, store: store)
         }
     }
 
@@ -112,43 +142,7 @@ struct SavedListView: View {
                 .frame(minHeight: 44)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, todayPlaces.isEmpty ? 40 : 0)
-    }
-
-    /// I posti di oggi: la finestra che scorre da sola. Toccane uno e Pulcì propone un giro che parte da lì.
-    private var todaySection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: "I posti di oggi")
-                Spacer()
-                if let todayStatus {
-                    Text(todayStatus)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            if NaplesWeather.shared.isRaining == true {
-                rainNote
-            }
-            PlaceCarousel(places: todayPlaces, height: 300) { place in
-                openItinerary(from: place)
-            }
-        }
-    }
-
-    /// Con la pioggia i giri sono fatti di posti al chiuso: lo si dice, con il credito dei dati meteo.
-    private var rainNote: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Label("Piove a Napoli: i giri passano per musei, chiese, catacombe e posti al coperto", systemImage: "cloud.rain.fill")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("Meteo di Open-Meteo.com")
-                .font(.caption2)
-                .foregroundStyle(.tertiary)
-                .padding(.leading, 30)
-        }
-        .accessibilityElement(children: .combine)
+        .padding(.top, 8)
     }
 
     private var savedSection: some View {
@@ -159,9 +153,110 @@ struct SavedListView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                rows(unscheduled)
+                Picker("Raggruppa", selection: $grouping) {
+                    ForEach(SavedGrouping.allCases) { option in
+                        Text(option.title).tag(option)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                VStack(spacing: 10) {
+                    ForEach(groups) { group in
+                        groupCard(group)
+                    }
+                }
             }
         }
+        .onAppear { openFirstGroupIfNeeded() }
+        .onChange(of: grouping) { _, _ in openFirstGroupIfNeeded() }
+    }
+
+    /// Un gruppo: in alto le foto di tre posti, il nome e quanti sono; toccandolo si aprono le righe.
+    private func groupCard(_ group: SavedGroup) -> some View {
+        let isOpen = expanded.contains(group.id)
+        return VStack(spacing: 0) {
+            Button {
+                withAnimation(.snappy(duration: 0.3)) {
+                    if isOpen {
+                        expanded.remove(group.id)
+                        showsAll.remove(group.id)
+                    } else {
+                        expanded.insert(group.id)
+                    }
+                }
+            } label: {
+                HStack(spacing: 12) {
+                    ThumbnailStack(places: group.items.prefix(3).map(\.place))
+                    VStack(alignment: .leading, spacing: 2) {
+                        if let symbol = group.symbol {
+                            // Icona in una colonna fissa: i nomi dei tipi restano allineati.
+                            HStack(spacing: 6) {
+                                Image(systemName: symbol)
+                                    .frame(width: 24)
+                                    .foregroundStyle(.secondary)
+                                Text(group.title)
+                                    .foregroundStyle(.primary)
+                            }
+                            .font(.headline)
+                        } else {
+                            Text(group.title)
+                                .font(.headline)
+                                .foregroundStyle(.primary)
+                        }
+                        Text(group.items.count == 1 ? "1 posto" : "\(group.items.count) posti")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.down")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+                }
+                .padding(.vertical, 12)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(group.title), \(group.items.count == 1 ? "1 posto" : "\(group.items.count) posti")")
+            .accessibilityValue(isOpen ? "Aperto" : "Chiuso")
+            .accessibilityHint(isOpen ? "Nasconde i posti" : "Mostra i posti")
+            .accessibilityAddTraits(.isButton)
+
+            if isOpen {
+                let all = group.items.map(\.saved)
+                let isLong = all.count > Self.previewCount + 1
+                let showsEverything = !isLong || showsAll.contains(group.id)
+                Divider()
+                rowsContent(showsEverything ? all : Array(all.prefix(Self.previewCount)), hidesZone: grouping == .zone)
+                    .transition(.opacity)
+                if isLong {
+                    Divider()
+                    Button {
+                        withAnimation(.snappy(duration: 0.3)) {
+                            if showsEverything { showsAll.remove(group.id) } else { showsAll.insert(group.id) }
+                        }
+                    } label: {
+                        Text(showsEverything ? "Mostra meno" : "Mostra tutti i \(all.count)")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.accent)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .padding(.horizontal, 14)
+        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+    }
+
+    /// Il primo gruppo resta aperto se non ce n'è nessuno aperto: così il pulsante calendario si vede subito.
+    private func openFirstGroupIfNeeded() {
+        let ids = groups.map(\.id)
+        guard let first = ids.first, !ids.contains(where: expanded.contains) else { return }
+        expanded.insert(first)
     }
 
     private var calendarSection: some View {
@@ -190,24 +285,30 @@ struct SavedListView: View {
 
     /// Righe dentro un riquadro bianco, separate da linee sottili.
     private func rows(_ items: [SavedPlace]) -> some View {
+        rowsContent(items)
+            .padding(.horizontal, 14)
+            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+    }
+
+    /// Le righe, separate da linee sottili (senza riquadro).
+    /// `hidesZone`: dentro un gruppo per zona la riga dice il tipo di posto invece di ripetere la zona.
+    private func rowsContent(_ items: [SavedPlace], hidesZone: Bool = false) -> some View {
         VStack(spacing: 0) {
             ForEach(items) { item in
                 if let place = store.place(id: item.placeID) {
-                    row(item: item, place: place)
+                    row(item: item, place: place, hidesZone: hidesZone)
                     if item.id != items.last?.id {
                         Divider().padding(.leading, 52)
                     }
                 }
             }
         }
-        .padding(.horizontal, 14)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
     }
 
-    private func row(item: SavedPlace, place: Place) -> some View {
+    private func row(item: SavedPlace, place: Place, hidesZone: Bool = false) -> some View {
         HStack(spacing: 8) {
             NavigationLink(value: AppRoute.place(id: place.id)) {
-                PlaceRow(place: place, detail: item.scheduledDate.map { .scheduled($0) } ?? .subtitle)
+                PlaceRow(place: place, detail: item.scheduledDate.map { .scheduled($0) } ?? (hidesZone ? .categorySubtitle : .subtitle))
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -248,11 +349,6 @@ struct SavedListView: View {
             HistorySheetView(place: place) {
                 openDetailAfterDismiss(place)
             }
-        case .itinerary(let itinerary, let start):
-            // Con i filtri nuovi: di nuovo un giro che parte dallo stesso posto.
-            ItineraryView(itinerary: itinerary) { preferences in
-                plannedItinerary(from: start, preferences: preferences)
-            }
         }
     }
 
@@ -265,16 +361,6 @@ struct SavedListView: View {
     }
 
     // MARK: - Azioni
-
-    /// Tocchi un posto di oggi: il giro che parte da lì, con i filtri scelti.
-    private func openItinerary(from place: Place) {
-        guard let itinerary = plannedItinerary(from: place, preferences: itineraryPreferences) else { return }
-        sheet = .itinerary(itinerary, start: place)
-    }
-
-    private func plannedItinerary(from place: Place, preferences: ItineraryPreferences) -> Itinerary? {
-        PulciItineraries.startingAt(place, store: store, saved: saved, swipes: swipes, visits: visits, preferences: preferences)
-    }
 
     private func unschedule(_ item: SavedPlace) {
         withAnimation {
@@ -300,4 +386,26 @@ struct SavedListView: View {
         .background(Theme.background)
     }
     .previewEnvironment()
+}
+
+/// Le foto di alcuni posti, sovrapposte: l'anteprima di un gruppo di salvati.
+private struct ThumbnailStack: View {
+    let places: [Place]
+    var size: CGFloat = 38
+
+    var body: some View {
+        HStack(spacing: -size * 0.42) {
+            ForEach(Array(places.enumerated()), id: \.element.id) { index, place in
+                PlaceThumbnail(place: place, size: size)
+                    .overlay {
+                        RoundedRectangle(cornerRadius: size * 0.22, style: .continuous)
+                            .stroke(Theme.raised, lineWidth: 2.5)
+                    }
+                    .zIndex(Double(places.count - index))
+            }
+        }
+        // Sempre lo spazio di tre foto, così i nomi dei gruppi restano allineati.
+        .frame(width: size + 2 * size * 0.58, alignment: .leading)
+        .accessibilityHidden(true)
+    }
 }

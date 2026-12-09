@@ -201,7 +201,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "About Napoli mette le tue uscite nel calendario «About Napoli» dell'iPhone e le aggiorna se le sposti o le togli nell'app.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Durante il giro About Napoli usa la fotocamera per lo scatto al volo: il posto e subito dopo te, in una foto che resta nei tuoi Ricordi.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "About Napoli usa la tua posizione solo mentre l'app è aperta, per segnare come visitati i posti in cui sei davvero.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "About Napoli usa la tua posizione solo mentre l'app è aperta, per segnare come visitati i posti in cui sei davvero e per prepararti giri e posti vicino a te.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -233,7 +233,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "About Napoli mette le tue uscite nel calendario «About Napoli» dell'iPhone e le aggiorna se le sposti o le togli nell'app.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Durante il giro About Napoli usa la fotocamera per lo scatto al volo: il posto e subito dopo te, in una foto che resta nei tuoi Ricordi.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "About Napoli usa la tua posizione solo mentre l'app è aperta, per segnare come visitati i posti in cui sei davvero.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "About Napoli usa la tua posizione solo mentre l'app è aperta, per segnare come visitati i posti in cui sei davvero e per prepararti giri e posti vicino a te.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

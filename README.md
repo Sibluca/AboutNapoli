@@ -62,11 +62,18 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
   del posto passa nella barra. Togliere il cuore mostra "Tolto dai salvati · **Annulla**", che rimette anche l'uscita
   in calendario. "Guardati intorno" e "Sei qui?" sono stati tolti: le visite si segnano solo con la posizione.
   La scheda cerca il posto in Apple Mappe vicino alle coordinate e la usa solo se è davvero lui (`MapsLauncher.isSamePlace`).
-- **Mappa → Elenco**: in cima **I posti di oggi**, un carosello che fa scorrere i posti del giorno (entrano da destra,
-  restano 3 secondi, escono a sinistra, in ciclo; si scorre anche a mano; si ferma con VoiceOver, con Riduci movimento e
-  quando l'Elenco non è visibile). **Tocca un posto e Pulcì ti propone un itinerario che parte da lì**: le tappe più vicine
-  della sua zona tra i tuoi salvati e i posti non ancora visitati, secondo i **filtri** (`PulciItineraries`). Poi i
-  salvati con il pulsante **calendario** (apre "Quando ci vai?") e il menu **•••**
+- **Mappa → Elenco**: in cima **Pulcì ti prepara un giro**, il generatore di itinerari (`TourGeneratorSection`,
+  `PulciItineraries`): scegli **A sorpresa** (posti pescati a caso, più spesso tra le categorie che ti piacciono, uno per
+  zona) o **Vicino a me** (i posti più vicini a dove sei; senza permesso della posizione lo chiede, lontano da Napoli dice
+  a quanti km sei), e i **Filtri** accanto al titolo. Il carosello mostra sei posti di partenza, scelti di nuovo a ogni
+  visita, che scorrono da soli (entrano da destra, restano 3 secondi, escono a sinistra; si fermano con VoiceOver, con
+  Riduci movimento o se li scorri a mano). **Tocca un posto e parte un giro da lì**; **Un altro giro** (sotto il carosello
+  e in alto nel foglio del giro) ne prepara uno nuovo, che non riparte dagli ultimi posti usati. Le tappe sono vicine ma
+  ogni volta diverse: la successiva si pesca tra le tre più vicine (`ItineraryPlanner.variedItinerary`). Poi i
+  **salvati, raggruppati**: "Per zona | Per tipo" (come "Per data | Per posto" in Ricordi); ogni gruppo è un riquadro con
+  le foto di tre posti, il nome e quanti sono, che si apre con un tocco (il primo è già aperto). Un gruppo aperto mostra i
+  primi 4 posti e "Mostra tutti i N"; dentro un gruppo per zona la riga dice il tipo di posto invece di ripetere la zona.
+  Ogni posto ha il pulsante **calendario** (apre "Quando ci vai?") e il menu **•••**
   (*La storia del posto*, *Mappa e indicazioni*, *Scegli quando andarci*, *Portami lì a piedi*, *Rimuovi*), uscite in calendario.
   Dopo "Rimuovi" compare "Tolto dai salvati · **Annulla**" per qualche secondo (di più con VoiceOver).
 - **Itinerari di Pulcì**: giri con posti **vicini** della stessa zona. Un giro parte da un posto e aggiunge ogni volta la
@@ -102,7 +109,7 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
 - **Siri e Comandi rapidi**: "Dammi un giro vicino a me con About Napoli" (o "About Napoli, dammi un giro vicino a me",
   "Pulcì, dammi un giro con About Napoli"…) apre la Home con il giro a piedi che comincia più vicino a te; senza posizione,
   il solito giro di Pulcì (`AppShortcuts.swift`). Le frasi devono contenere il nome dell'app: lo chiede Siri.
-- **Meteo**: se a Napoli piove o sta per piovere, l'Elenco lo dice sopra i posti di oggi e i giri sono fatti solo di posti al
+- **Meteo**: se a Napoli piove o sta per piovere, l'Elenco lo dice sopra il generatore di giri e i giri sono fatti solo di posti al
   chiuso (`info.indoor`): musei, chiese, catacombe, sotterranei. Dati di Open-Meteo (CC BY 4.0, citato sotto l'avviso), chiesti sempre per il centro
   di Napoli: la posizione della persona non esce dal telefono (`NaplesWeather`). Il piano gratuito di Open-Meteo è per usi
   non commerciali: se l'app diventa commerciale serve il piano a pagamento, o WeatherKit con l'account sviluppatore.

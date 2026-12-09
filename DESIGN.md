@@ -90,7 +90,7 @@ components:
 
 Mondo nativo iOS. Struttura, navigazione e interazioni seguono le Human Interface Guidelines: tab bar sempre visibile con quattro schede (Home, Mappa, Ricordi, Calendario), pila di navigazione per la gerarchia, fogli per i compiti brevi, Liquid Glass su iOS 26 e successivi con ripiego sui materiali di sistema. Il marchio vive negli strati che la piattaforma lascia liberi: la tinta arancio mattone, la voce arrotondata di Pulcì, il movimento e soprattutto il contenuto, cioè le immagini dei luoghi.
 
-La Home è il saluto di Pulcì, non una bacheca: a tutto schermo, un personaggio davanti al golfo chiede il 5 e apre Scopri. La finestra in movimento con i posti di oggi sta nell'Elenco della Mappa e da lì parte un itinerario.
+La Home è il saluto di Pulcì, non una bacheca: a tutto schermo, un personaggio davanti al golfo chiede il 5 e apre Scopri. La finestra in movimento sta nell'Elenco della Mappa: è il generatore di giri, a sorpresa o vicino a te.
 
 Chiaro e scuro sono entrambi di prima classe: l'app segue l'aspetto del telefono. Tutti i colori passano da `Theme` e si adattano da soli; nessuna schermata usa più colori fissi o testo a dimensione fissa.
 
@@ -167,7 +167,7 @@ Tab bar di sistema con SF Symbols (house, map, photo.stack, calendar) e tinta ar
 
 ### Finestra-carosello (signature)
 
-Pagine orizzontali di sistema dentro una finestra arrotondata di 360 pt: ogni posto entra da destra, resta 3,2 secondi ed esce a sinistra, in ciclo. Sta in cima all'Elenco della Mappa, sotto il titolo "I posti di oggi" (Title 3 bold, come le altre sezioni) e a destra "Ne restano 2". Si ferma se la persona la scorre a mano, con VoiceOver o con Riduci movimento, e quando l'Elenco non è visibile. Nell'angolo il cerchio di vetro con il percorso: toccare un'immagine apre il foglio dell'itinerario che parte da quel posto. Con la pioggia, sopra la finestra, la riga secondaria con la nuvola e il credito "Meteo di Open-Meteo.com".
+Pagine orizzontali di sistema dentro una finestra arrotondata di 360 pt: ogni posto entra da destra, resta 3,2 secondi ed esce a sinistra, in ciclo. Sta in cima all'Elenco della Mappa, nella sezione "Pulcì ti prepara un giro" (Title 3 bold, come le altre sezioni, con "Filtri" arancio a destra): sotto il titolo il controllo segmentato di sistema "A sorpresa | Vicino a me", poi la finestra con sei posti di partenza (scelti di nuovo a ogni visita), poi il pulsante a capsula "Un altro giro" (icona shuffle, bordato arancio). Si ferma se la persona la scorre a mano, con VoiceOver o con Riduci movimento, e quando l'Elenco non è visibile. Nell'angolo il cerchio di vetro con il percorso: toccare un'immagine apre il foglio dell'itinerario che parte da quel posto. In "Vicino a me" senza permesso, al posto della finestra un riquadro bianco con l'icona della posizione, una riga che spiega a cosa serve e "Attiva la posizione". Con la pioggia, sopra la finestra, la riga secondaria con la nuvola e il credito "Meteo di Open-Meteo.com". Nel foglio del giro, in alto a destra accanto a "Filtri", l'icona shuffle "Un altro giro".
 
 ### Card di Scopri (signature)
 
@@ -183,7 +183,7 @@ Mappa di Apple a tutto schermo sotto le barre di vetro. Un pallino di 24 pt per 
 
 ### Elenco della scheda Mappa
 
-Selettore "Mappa | Elenco" nella barra in alto. L'elenco ha "I posti di oggi" con la finestra-carosello (i filtri degli itinerari sono nel foglio del giro), poi "Salvati" e "In calendario" in riquadri bianchi con righe separate da linee sottili: miniatura, nome, dettagli, pulsante calendario (cerchio arancio chiaro) e menu ••• grigio.
+Selettore "Mappa | Elenco" nella barra in alto. L'elenco ha "Pulcì ti prepara un giro" con la finestra-carosello, poi "Salvati" con il controllo segmentato "Per zona | Per tipo" (lo stesso di Ricordi) e un riquadro bianco per gruppo, 10 pt tra l'uno e l'altro: in testa tre miniature sovrapposte da 38 pt con bordo del colore del riquadro (spazio fisso, così i nomi restano allineati), nome del gruppo (Headline; per tipo con l'icona in una colonna da 24 pt) e "N posti" (Subheadline secondario), chevron che ruota quando il gruppo è aperto. Aperto, il riquadro mostra le righe di sempre (miniatura, nome, dettagli, pulsante calendario arancio chiaro, menu ••• grigio), al massimo 4, poi "Mostra tutti i N" / "Mostra meno" arancio centrato. "In calendario" resta un riquadro unico, in ordine di data.
 
 ### Itinerario di Pulcì
 
