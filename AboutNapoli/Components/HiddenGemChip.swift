@@ -13,7 +13,7 @@ struct HiddenGemChip: View {
         Button {
             showsInfo = true
         } label: {
-            ImageChip(title: "Gemma preziosa", symbol: "sparkles", iconOnly: iconOnly)
+            ImageChip(title: "Gemma nascosta", symbol: "sparkles", iconOnly: iconOnly)
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
