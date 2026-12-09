@@ -1,9 +1,9 @@
 import SwiftUI
 
 /// La finestra sui posti di oggi: ogni immagine entra da destra, resta qualche secondo ed esce a sinistra, in ciclo.
-/// Sono pagine orizzontali di sistema: si scorrono a mano e il trascinamento verticale fa scorrere la Home.
-/// Ogni immagine è un pulsante che apre Scopri da quel posto.
-/// Niente timer quando la Home non è visibile, con VoiceOver o con Riduci movimento: costa poco al telefono.
+/// Sono pagine orizzontali di sistema: si scorrono a mano e il trascinamento verticale fa scorrere la pagina.
+/// Ogni immagine è un pulsante: nell'Elenco della Mappa propone un giro che parte da quel posto.
+/// Niente timer quando l'Elenco non è visibile, con VoiceOver o con Riduci movimento: costa poco al telefono.
 struct PlaceCarousel: View {
     let places: [Place]
     /// Altezza della finestra.
@@ -65,7 +65,7 @@ struct PlaceCarousel: View {
                         .buttonStyle(PressableStyle())
                         .containerRelativeFrame(.horizontal)
                         .accessibilityLabel("I posti di oggi: \(slide.place.title), \(slide.place.zone.name)")
-                        .accessibilityHint("Apre Scopri")
+                        .accessibilityHint("Ti propone un giro che parte da qui")
                         .accessibilityHidden(slide.isLoopCopy)
                     }
                 }
@@ -171,7 +171,8 @@ private struct CarouselSlide: View {
                             .lineLimit(2)
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: "arrow.up.right")
+                    // Il giro che parte da qui: il percorso tra due punti.
+                    Image(systemName: "point.bottomleft.forward.to.point.topright.scurvepath")
                         .font(.headline)
                         .foregroundStyle(.white)
                         .frame(width: 44, height: 44)

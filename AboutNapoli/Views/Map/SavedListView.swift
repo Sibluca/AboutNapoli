@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// L'elenco della scheda Mappa: itinerari di Pulcì, posti salvati e uscite in calendario.
+/// L'elenco della scheda Mappa: i posti di oggi (toccane uno e Pulcì ti propone un giro da lì),
+/// posti salvati e uscite in calendario.
 /// Ogni posto ha il pulsante calendario ("Quando ci vai?") e il menu ••• (storia, mappa, calendario, a piedi, rimuovi).
 struct SavedListView: View {
     /// Chiamata quando un posto viene messo in calendario (per il toast).
@@ -13,13 +14,14 @@ struct SavedListView: View {
     private enum SheetContent: Identifiable {
         case schedule(SavedPlace, Place)
         case history(Place)
-        case itinerary(Itinerary)
+        /// Il giro proposto partendo da un posto di oggi.
+        case itinerary(Itinerary, start: Place)
 
         var id: String {
             switch self {
             case .schedule(_, let place): "schedule-\(place.id)"
             case .history(let place): "history-\(place.id)"
-            case .itinerary(let itinerary): "itinerary-\(itinerary.id)"
+            case .itinerary(let itinerary, _): "itinerary-\(itinerary.id)"
             }
         }
     }
@@ -29,6 +31,9 @@ struct SavedListView: View {
     @Environment(AppNavigation.self) private var navigation
     @Environment(PhoneCalendar.self) private var phone
     @Query(sort: \SavedPlace.savedAt, order: .reverse) private var saved: [SavedPlace]
+    @Query private var decks: [DailyDeck]
+    @Query private var swipes: [SwipeRecord]
+    @Query private var visits: [VisitedPlace]
     @AppStorage("hasScheduledOnce") private var hasScheduledOnce = false
     @StoredItineraryPreferences private var itineraryPreferences
 
@@ -44,25 +49,33 @@ struct SavedListView: View {
             .sorted { ($0.scheduledDate ?? .distantFuture) < ($1.scheduledDate ?? .distantFuture) }
     }
 
-    private var savedPlaces: [Place] {
-        saved.compactMap { store.place(id: $0.placeID) }
+    private var today: DailyDeck? {
+        let day = Calendar.current.startOfDay(for: .now)
+        return decks.first { $0.day == day }
     }
 
-    /// I giri con i tuoi salvati, secondo i filtri scelti.
-    private var itineraries: [Itinerary] {
-        ItineraryPlanner.itineraries(for: savedPlaces, preferences: itineraryPreferences)
+    /// Nella finestra: i posti di oggi ancora da scegliere in Scopri; se sono finiti, tutti e tre.
+    private var todayPlaces: [Place] {
+        guard let today else { return [] }
+        let ids = today.remainingIDs.isEmpty ? today.placeIDs : today.remainingIDs
+        return ids.compactMap { store.place(id: $0) }
+    }
+
+    /// Quanti posti di oggi restano da scegliere in Scopri. Finiti quelli non compare niente.
+    private var todayStatus: String? {
+        guard let today, !today.isCompleted else { return nil }
+        let remaining = today.remainingIDs.count
+        return remaining == 1 ? "Ne resta 1" : "Ne restano \(remaining)"
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 30) {
+            if !todayPlaces.isEmpty {
+                todaySection
+            }
             if saved.isEmpty {
                 emptyState
             } else {
-                // Con almeno due salvati c'è sempre la sezione, anche quando i filtri non trovano giri:
-                // così i filtri restano a portata di mano.
-                if saved.count >= ItineraryPlanner.minimumStops {
-                    itinerariesSection
-                }
                 savedSection
                 calendarSection
 
@@ -74,6 +87,10 @@ struct SavedListView: View {
         .sheet(item: $sheet) { content in
             sheetView(for: content)
         }
+        .onAppear {
+            // Anche qui, se l'app resta aperta sull'Elenco quando cambia il giorno.
+            _ = DailyPlanner.todayDeck(context: context, store: store)
+        }
     }
 
     // MARK: - Sezioni
@@ -84,63 +101,54 @@ struct SavedListView: View {
                 .frame(width: 96, height: 96)
             Text("Ancora nessun posto salvato")
                 .font(.title3.bold())
-            Text("Metti «Mi piace» ai posti in Scopri e li ritrovi qui. Quando ne salvi qualcuno vicino tra loro, Pulcì ti prepara un itinerario.")
+            Text("Metti «Mi piace» ai posti in Scopri e li ritrovi qui, pronti da mettere in calendario.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Vai a Scopri") { navigation.show(.home) }
+            Button("Vai a Scopri") { navigation.openDiscover() }
                 .font(.headline)
                 .tint(Theme.accent)
                 .frame(minHeight: 44)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 40)
+        .padding(.top, todayPlaces.isEmpty ? 40 : 0)
     }
 
-    private var itinerariesSection: some View {
-        let itineraries = itineraries
-        return VStack(alignment: .leading, spacing: 12) {
+    /// I posti di oggi: la finestra che scorre da sola. Toccane uno e Pulcì propone un giro che parte da lì.
+    private var todaySection: some View {
+        VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: "Pulcì ti propone")
+                DetailSectionTitle(text: "I posti di oggi")
                 Spacer()
-                ItineraryFiltersButton()
-                    .font(.subheadline.weight(.semibold))
-                    .tint(Theme.accent)
-                    .frame(minHeight: 44)
-            }
-            if itineraries.isEmpty {
-                Text("Con questi filtri i tuoi salvati sono troppo lontani tra loro per un giro. Prova con più tempo, tappe un po' più distanti o con i mezzi.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                itineraryRow(itineraries)
-            }
-        }
-    }
-
-    /// Una fila da scorrere: con tanti itinerari i salvati restano subito sotto.
-    private func itineraryRow(_ itineraries: [Itinerary]) -> some View {
-        ScrollView(.horizontal) {
-            LazyHStack(alignment: .top, spacing: 10) {
-                ForEach(itineraries) { itinerary in
-                    Button {
-                        sheet = .itinerary(itinerary)
-                    } label: {
-                        ItineraryCard(itinerary: itinerary)
-                            .frame(width: itineraries.count == 1 ? nil : 300)
-                            .frame(maxHeight: .infinity, alignment: .top)
-                    }
-                    .buttonStyle(PressableStyle())
+                if let todayStatus {
+                    Text(todayStatus)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
             }
-            .scrollTargetLayout()
+            if NaplesWeather.shared.isRaining == true {
+                rainNote
+            }
+            PlaceCarousel(places: todayPlaces, height: 300) { place in
+                openItinerary(from: place)
+            }
         }
-        .scrollTargetBehavior(.viewAligned)
-        .scrollIndicators(.hidden)
-        .scrollClipDisabled()
-        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Con la pioggia i giri sono fatti di posti al chiuso: lo si dice, con il credito dei dati meteo.
+    private var rainNote: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Label("Piove a Napoli: i giri passano per musei, chiese, catacombe e posti al coperto", systemImage: "cloud.rain.fill")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Text("Meteo di Open-Meteo.com")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .padding(.leading, 30)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private var savedSection: some View {
@@ -240,11 +248,10 @@ struct SavedListView: View {
             HistorySheetView(place: place) {
                 openDetailAfterDismiss(place)
             }
-        case .itinerary(let itinerary):
-            // Con i filtri nuovi: il giro dei tuoi salvati nella stessa zona, se c'è.
+        case .itinerary(let itinerary, let start):
+            // Con i filtri nuovi: di nuovo un giro che parte dallo stesso posto.
             ItineraryView(itinerary: itinerary) { preferences in
-                ItineraryPlanner.itineraries(for: savedPlaces, preferences: preferences)
-                    .first { $0.zone == itinerary.zone }
+                plannedItinerary(from: start, preferences: preferences)
             }
         }
     }
@@ -258,6 +265,16 @@ struct SavedListView: View {
     }
 
     // MARK: - Azioni
+
+    /// Tocchi un posto di oggi: il giro che parte da lì, con i filtri scelti.
+    private func openItinerary(from place: Place) {
+        guard let itinerary = plannedItinerary(from: place, preferences: itineraryPreferences) else { return }
+        sheet = .itinerary(itinerary, start: place)
+    }
+
+    private func plannedItinerary(from place: Place, preferences: ItineraryPreferences) -> Itinerary? {
+        PulciItineraries.startingAt(place, store: store, saved: saved, swipes: swipes, visits: visits, preferences: preferences)
+    }
 
     private func unschedule(_ item: SavedPlace) {
         withAnimation {

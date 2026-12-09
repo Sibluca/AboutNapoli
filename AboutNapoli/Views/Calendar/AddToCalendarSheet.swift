@@ -25,7 +25,7 @@ struct AddToCalendarSheet: View {
                     } actions: {
                         Button("Vai a Scopri") {
                             dismiss()
-                            navigation.show(.home)
+                            navigation.openDiscover()
                         }
                         .tint(Theme.accent)
                     }

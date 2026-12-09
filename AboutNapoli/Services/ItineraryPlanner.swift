@@ -60,6 +60,24 @@ enum ItineraryPlanner {
         return fromSaved + ready
     }
 
+    /// Un giro che comincia da un posto scelto (toccato tra i posti di oggi) e aggiunge le tappe più vicine
+    /// tra `candidates`, finché c'è tempo. `nil` se il posto da solo supera il tempo o non ha nessuno vicino.
+    static func itinerary(
+        startingAt start: Place,
+        candidates: [Place],
+        preferences: ItineraryPreferences = ItineraryPreferences()
+    ) -> Itinerary? {
+        routes(
+            in: start.zone,
+            from: [start] + candidates.filter { $0.id != start.id },
+            preferences: preferences,
+            priority: { $0.id == start.id ? 1 : 0 },
+            limit: 1,
+            maxStops: suggestedStops
+        )
+        .first { $0.stops.first?.id == start.id }
+    }
+
     /// Prima i giri con più tappe, poi per zona e per prima tappa: l'ordine non cambia da una volta all'altra.
     private static func listOrder(_ lhs: Itinerary, _ rhs: Itinerary) -> Bool {
         if lhs.stops.count != rhs.stops.count { return lhs.stops.count > rhs.stops.count }

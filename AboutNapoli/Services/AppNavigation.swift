@@ -8,7 +8,7 @@ enum AppTab: Hashable {
 
 /// Le pagine che si aprono dentro una scheda.
 enum AppRoute: Hashable {
-    /// Scopri, a partire da un posto (quello toccato nel carosello).
+    /// Scopri, a partire da un posto se indicato (altrimenti dai posti di oggi).
     case discover(startPlaceID: String?)
     /// La scheda di un posto.
     case place(id: String)
@@ -20,7 +20,7 @@ enum AppRoute: Hashable {
 
 /// Da dove parte una transizione "zoom".
 enum ZoomSource: Hashable {
-    /// La finestra dei posti di oggi in Home.
+    /// La mano di Pulcì in Home: batti il 5 e Scopri si apre da lì.
     case today
     /// La foto di un posto (card di Scopri).
     case place(String)
@@ -49,6 +49,12 @@ final class AppNavigation {
     /// Passa a un'altra scheda.
     func show(_ tab: AppTab) {
         self.tab = tab
+    }
+
+    /// Apre Scopri da qualunque scheda: si passa alla Home e si apre la pagina degli swipe.
+    func openDiscover() {
+        homePath = [.discover(startPlaceID: nil)]
+        tab = .home
     }
 }
 

@@ -16,7 +16,7 @@ About Napoli fa scoprire luoghi (e appuntamenti con data certa) di Napoli, dei C
 
 ## Positioning
 
-Una guida con un personaggio: Pulcì, un Pulcinella stilizzato, propone ogni giorno pochi posti scelti sui gusti della persona, chiede il "batti il 5" per preparare un itinerario e festeggia i progressi. Scoperta a gesti (scorri per salvare o scartare), non un elenco da consultare.
+Una guida con un personaggio: Pulcì, un Pulcinella stilizzato, propone ogni giorno pochi posti scelti sui gusti della persona, chiede il "batti il 5" per aprire Scopri, prepara un itinerario dal posto che scegli e festeggia i progressi. Scoperta a gesti (scorri per salvare o scartare), non un elenco da consultare.
 
 ## Operating Context
 
@@ -36,12 +36,12 @@ Uso in mobilità, spesso per strada, con una mano e luce variabile; momenti brev
 ## Brand Commitments
 
 - Nome: About Napoli. Lingua: italiano.
-- Mascotte: Pulcì, Pulcinella stilizzato (cappello bianco a cono, maschera nera, camiciotto bianco con bottoni neri). Parla a schermo, in prima persona, con frasi brevi e calde ("Dammi il 5 se vuoi un itinerario!").
+- Mascotte: Pulcì, Pulcinella stilizzato (cappello bianco a cono, maschera nera, camiciotto bianco con bottoni neri). Parla a schermo, in prima persona, con frasi brevi e calde ("Dammi il 5 e scopriamo posti nuovi!").
 - Colore di marca esistente: arancio mattone `#C4552B`.
 
 ## Evidence on Hand
 
-- Illustrazione di Pulcì in alta risoluzione (batti il 5, 1024×1024) fornita dal team: è l'asset `pulci`, usato per tutte le pose finché non ne arrivano altre (festa, suggerimento).
+- Illustrazioni di Pulcì fornite dal team, una per posa: Home (in tre strati, batte il 5), telefono, lente, pergamena, sveglia, festa, golfo. Il primo disegno (Pulcì in volo, asset `pulci`) è stato tolto perché di stile diverso dagli altri.
 - Foto dei luoghi vere, da Wikimedia Commons con licenza libera e autore citato, colori adattati ai toni dell'app (`Tools/photo-grade.swift`). Mai foto inventate o generate. Dove manca una foto libera e bella l'immagine viene da Look Around di Apple Mappe (con il suo credito) o dalla grafica di categoria. Niente foto di murales o opere recenti (in Italia non c'è libertà di panorama).
 
 ## Product Principles

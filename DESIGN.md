@@ -90,7 +90,7 @@ components:
 
 Mondo nativo iOS. Struttura, navigazione e interazioni seguono le Human Interface Guidelines: tab bar sempre visibile con quattro schede (Home, Mappa, Ricordi, Calendario), pila di navigazione per la gerarchia, fogli per i compiti brevi, Liquid Glass su iOS 26 e successivi con ripiego sui materiali di sistema. Il marchio vive negli strati che la piattaforma lascia liberi: la tinta arancio mattone, la voce arrotondata di Pulcì, il movimento e soprattutto il contenuto, cioè le immagini dei luoghi.
 
-La Home è il saluto di Pulcì, non una bacheca. Un personaggio chiede il 5 e una sola finestra in movimento mostra i posti di oggi.
+La Home è il saluto di Pulcì, non una bacheca: a tutto schermo, un personaggio davanti al golfo chiede il 5 e apre Scopri. La finestra in movimento con i posti di oggi sta nell'Elenco della Mappa e da lì parte un itinerario.
 
 Chiaro e scuro sono entrambi di prima classe: l'app segue l'aspetto del telefono. Tutti i colori passano da `Theme` e si adattano da soli; nessuna schermata usa più colori fissi o testo a dimensione fissa.
 
@@ -124,7 +124,7 @@ San Francisco per tutta l'interfaccia, sempre sugli stili di testo di sistema (D
 ### Hierarchy
 
 - **Large Title, bold**: titolo della schermata (il saluto in Home).
-- **Title 2, bold**: titoli di sezione ("I posti di oggi") e nome del luogo sulle immagini.
+- **Title 2, bold**: nome del luogo sulle immagini.
 - **Title 3 Rounded, semibold**: quello che dice Pulcì.
 - **Headline**: pulsanti principali, numeri della serie (cifre monospaziate).
 - **Subheadline**: date, stati, dettagli di luogo.
@@ -167,7 +167,7 @@ Tab bar di sistema con SF Symbols (house, map, photo.stack, calendar) e tinta ar
 
 ### Finestra-carosello (signature)
 
-Pagine orizzontali di sistema dentro una finestra arrotondata di 360 pt: ogni posto entra da destra, resta 3,2 secondi ed esce a sinistra, in ciclo. Si ferma se la persona la scorre a mano, con VoiceOver o con Riduci movimento, e quando la Home non è visibile. Toccare un'immagine apre Scopri da quel posto con uno zoom (iOS 18 e successivi).
+Pagine orizzontali di sistema dentro una finestra arrotondata di 360 pt: ogni posto entra da destra, resta 3,2 secondi ed esce a sinistra, in ciclo. Sta in cima all'Elenco della Mappa, sotto il titolo "I posti di oggi" (Title 3 bold, come le altre sezioni) e a destra "Ne restano 2". Si ferma se la persona la scorre a mano, con VoiceOver o con Riduci movimento, e quando l'Elenco non è visibile. Nell'angolo il cerchio di vetro con il percorso: toccare un'immagine apre il foglio dell'itinerario che parte da quel posto. Con la pioggia, sopra la finestra, la riga secondaria con la nuvola e il credito "Meteo di Open-Meteo.com".
 
 ### Card di Scopri (signature)
 
@@ -183,7 +183,7 @@ Mappa di Apple a tutto schermo sotto le barre di vetro. Un pallino di 24 pt per 
 
 ### Elenco della scheda Mappa
 
-Selettore "Mappa | Elenco" nella barra in alto. L'elenco ha "Pulcì ti propone" con a destra il pulsante "Filtri" arancio (icona slider), poi gli itinerari su una fila orizzontale da scorrere (card bianche da 300 pt, con Pulcì che esulta `pulci_celebrate` da 48 pt e le foto delle prime sei tappe da 26 pt, sovrapposte), poi "Salvati" e "In calendario" in riquadri bianchi con righe separate da linee sottili: miniatura, nome, dettagli, pulsante calendario (cerchio arancio chiaro) e menu ••• grigio.
+Selettore "Mappa | Elenco" nella barra in alto. L'elenco ha "I posti di oggi" con la finestra-carosello (i filtri degli itinerari sono nel foglio del giro), poi "Salvati" e "In calendario" in riquadri bianchi con righe separate da linee sottili: miniatura, nome, dettagli, pulsante calendario (cerchio arancio chiaro) e menu ••• grigio.
 
 ### Itinerario di Pulcì
 
@@ -246,7 +246,7 @@ Pulcinella sorridente che ti accoglie con la mano tesa, davanti al Vesuvio e al 
 
 ### Pulcì che chiede il 5 (signature)
 
-Dietro Pulcì il disegno di Napoli (`home_sfondo`: nuvole, cupola, Vesuvio, Castel dell'Ovo) a tutta larghezza, che sfuma in basso. Pulcì a mezzo busto (262 pt di larghezza) a sinistra, che saluta con la mano alzata; in basso il disegno sfuma nello sfondo. Il fumetto "Dammi il 5 se vuoi un itinerario!" in basso a destra, con la punta verso la mano. Nessun pulsante visibile: **la mano è il pulsante** (cerchio invisibile di circa 115 pt sul palmo, etichetta VoiceOver "Batti il 5 a Pulcì"). **Il corpo resta fermo, si muove solo la mano**: ogni due secondi e mezzo si spinge due volte verso di te (cresce dal polso del 6% e del 4%), come per invitarti, e i trattini gialli del disegno si accendono e si allontanano un poco. Al tocco la spinta è più forte (16%), partono i raggi, vibrazione forte, poi l'itinerario. Quando a Napoli piove il fumetto dice "Piove! Dammi il 5 e ti porto al coperto." e sotto Pulcì una riga secondaria con la nuvola spiega che i giri sono al chiuso, con il credito "Meteo di Open-Meteo.com". La mano cresce sempre dal polso, così copre il disegno sotto e non si vedono bordi doppi. Con Riduci movimento: fermo, resta solo la vibrazione.
+A tutto schermo, senza scorrere: in alto saluto, data e serie; dietro tutta la pagina un cielo (azzurro chiaro che sfuma nel fondo, blu notte in modalità scura); in basso il disegno di Napoli (`home_sfondo`: nuvole, cupola, Vesuvio, Castel dell'Ovo) da bordo a bordo, appoggiato sulla tab bar. Pulcì a mezzo busto, grande quanto lo spazio libero (fino al 94% della larghezza), con il busto che sfuma sopra la cupola e il Vesuvio (al 62% dell'altezza del disegno). Il fumetto "Dammi il 5 e scopriamo posti nuovi!" in basso a destra, con la punta verso la mano; dopo il primo 5 "Ancora un 5? Ti faccio vedere altri posti." Nessun pulsante visibile: **la mano è il pulsante** (cerchio invisibile di circa 115 pt sul palmo, etichetta VoiceOver "Batti il 5 a Pulcì"). **Il corpo resta fermo, si muove solo la mano**: ogni due secondi e mezzo si spinge due volte verso di te (cresce dal polso del 6% e del 4%), come per invitarti, e i trattini gialli del disegno si accendono e si allontanano un poco. Al tocco la spinta è più forte (16%), partono i raggi, vibrazione forte, poi Scopri si apre con uno zoom che parte dalla mano. La mano cresce sempre dal polso, così copre il disegno sotto e non si vedono bordi doppi. Con Riduci movimento: fermo, resta solo la vibrazione.
 
 ## Do's and Don'ts
 

@@ -126,6 +126,13 @@ Richieste del team dopo il resoconto su problemi e idee, una alla volta e provat
   Maradona ha la foto della targa; la Mappa si apre sul centro di Napoli e non su tutta la Campania (si allarga solo se ci
   sono soltanto posti fuori città); la cartolina ha la mappa vera di Apple Mappe con il percorso, e le foto sono polaroid
   appoggiate sul bordo della mappa invece di quattro foto giganti.
+- **Funzioni invertite (9 dicembre)**: la Home è a tutto schermo con solo il saluto e Pulcì davanti al golfo; il 5 apre
+  Scopri (zoom dalla mano). "I posti di oggi" passa in cima a Mappa → Elenco al posto di "Pulcì ti propone": toccando un
+  posto Pulcì propone un giro che parte da lì (`PulciItineraries`, `ItineraryPlanner.itinerary(startingAt:)`); i filtri
+  restano nel foglio del giro, l'avviso di pioggia va sopra i posti di oggi. "Vai a Scopri" dagli stati vuoti apre
+  direttamente Scopri (`AppNavigation.openDiscover`).
+- **Pulcì in volo tolto (9 dicembre)**: il disegno base `pulci`, di stile diverso dagli altri, non è più nel progetto né
+  nella presentazione; `PulciMascot` non ha più la posa `.highFive` (mai usata) e senza disegno mostra un segnaposto.
 
 ## Aperti
 

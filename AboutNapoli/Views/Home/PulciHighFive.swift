@@ -2,7 +2,8 @@ import SwiftUI
 
 /// Pulcì che saluta con la mano alzata: la sua mano è il pulsante del "batti il 5".
 /// Il corpo resta fermo; si muove solo la mano, che ogni tanto si spinge verso di te come per invitarti,
-/// con i trattini gialli che si accendono. Toccandola: spinta più forte, raggi, vibrazione e un itinerario.
+/// con i trattini gialli che si accendono. Toccandola: spinta più forte, raggi, vibrazione e si apre Scopri
+/// (con uno zoom che parte dalla mano).
 /// Il fumetto accanto gli dà la voce.
 struct PulciHighFive: View {
     let message: String
@@ -20,6 +21,7 @@ struct PulciHighFive: View {
     static let handTarget: CGFloat = 0.44
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.zoomNamespace) private var zoomNamespace
     @State private var hits = 0
     @State private var isWaiting = false
 
@@ -86,7 +88,8 @@ struct PulciHighFive: View {
             .disabled(isWaiting)
             .position(palmPoint)
             .accessibilityLabel("Batti il 5 a Pulcì")
-            .accessibilityHint("Ti propone un itinerario")
+            .accessibilityHint("Apre Scopri: scorri i posti a destra se ti piacciono, a sinistra per passare")
+            .zoomSource(.today, in: zoomNamespace)
         }
     }
 
@@ -95,7 +98,7 @@ struct PulciHighFive: View {
         hits += 1
         isWaiting = true
         Task { @MainActor in
-            // Lascia finire la spinta della mano prima di aprire l'itinerario.
+            // Lascia finire la spinta della mano prima di aprire Scopri.
             try? await Task.sleep(for: .milliseconds(reduceMotion ? 150 : 550))
             isWaiting = false
             onHighFive()

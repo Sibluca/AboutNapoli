@@ -212,7 +212,7 @@ struct MapTab: View {
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
                 Button("Inizia da Scopri") {
-                    navigation.show(.home)
+                    navigation.openDiscover()
                 }
                 .font(.subheadline.weight(.semibold))
                 .tint(Theme.accent)
