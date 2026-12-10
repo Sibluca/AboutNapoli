@@ -6,14 +6,8 @@ import CoreLocation
 /// Scheda Mappa: tutti i posti salvati e visitati sulla mappa di Apple, con un pallino per tipo.
 /// In alto la ricerca su tutti i posti e "Vicino a me"; sul lato le icone Salvati e Visitati con il numero.
 /// Toccando un pallino esce la foto; toccando la foto si apre la scheda del posto.
-/// "Elenco" mostra gli itinerari di Pulcì, i salvati e le uscite in calendario.
+/// I giri di Pulcì, i salvati e le uscite in calendario sono nella scheda Elenco (`ListTab`).
 struct MapTab: View {
-    enum Mode: String, CaseIterable, Identifiable {
-        case map = "Mappa"
-        case list = "Elenco"
-
-        var id: String { rawValue }
-    }
 
     @Environment(\.modelContext) private var context
     @Environment(AppNavigation.self) private var navigation
@@ -24,14 +18,11 @@ struct MapTab: View {
     @Query private var visits: [VisitedPlace]
 
     @Namespace private var zoom
-    @State private var mode: Mode = .map
     @State private var showSaved = true
     @State private var showVisited = true
     /// Si parte sempre da Napoli: i posti e gli eventi dell'app sono tutti nel golfo, non serve vedere l'Italia intera.
     @State private var position: MapCameraPosition = .region(MapTab.naples)
     @State private var didFrame = false
-    @State private var toast: ToastMessage?
-    @State private var toastTask: Task<Void, Never>?
     @State private var query = ""
     @FocusState private var isSearching: Bool
     /// I posti vicini, mentre "Vicino a me" è attivo.
@@ -72,47 +63,10 @@ struct MapTab: View {
     var body: some View {
         @Bindable var navigation = navigation
         NavigationStack(path: $navigation.mapPath) {
-            Group {
-                switch mode {
-                case .map:
-                    mapContent
-                case .list:
-                    ScrollView {
-                        SavedListView(
-                            onScheduled: { date in
-                                showToast(ToastMessage(icon: "checkmark", text: "Aggiunto al calendario · \(DateFormatting.toast(date))"))
-                            },
-                            onRemoved: showRemovedToast
-                        )
-                        .padding(.horizontal, Theme.screenMargin)
-                        .padding(.top, 8)
-                        .padding(.bottom, 24)
-                    }
-                    .scrollIndicators(.hidden)
-                    .background(Theme.background)
-                }
-            }
-            .navigationTitle("Mappa")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    Picker("Vista", selection: $mode) {
-                        ForEach(Mode.allCases) { mode in
-                            Text(mode.rawValue).tag(mode)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .frame(width: 220)
-                }
-            }
-            .appDestinations(zoom: zoom)
-            .overlay(alignment: .bottom) {
-                if let toast {
-                    ToastView(message: toast)
-                        .padding(.bottom, 12)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-            }
+            mapContent
+                .navigationTitle("Mappa")
+                .navigationBarTitleDisplayMode(.inline)
+                .appDestinations(zoom: zoom)
         }
     }
 
@@ -274,27 +228,6 @@ struct MapTab: View {
                 longitudeDelta: max((maxLon - minLon) * 1.5, 0.025)
             )
         )
-    }
-
-    /// "Tolto dai salvati · Annulla": il posto torna con la sua uscita in calendario.
-    private func showRemovedToast(_ removed: CalendarActions.RemovedSaved) {
-        let text = removed.scheduledDate == nil ? "Tolto dai salvati" : "Tolto dai salvati e dal calendario"
-        showToast(ToastMessage(icon: "trash", text: text, undo: {
-            withAnimation(.easeOut(duration: 0.2)) { toast = nil }
-            Task { @MainActor in
-                await CalendarActions.restore(removed, context: context, places: store, phone: phone)
-            }
-        }))
-    }
-
-    private func showToast(_ message: ToastMessage) {
-        toastTask?.cancel()
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { toast = message }
-        toastTask = Task { @MainActor in
-            try? await Task.sleep(for: message.duration)
-            guard !Task.isCancelled else { return }
-            withAnimation(.easeOut(duration: 0.25)) { toast = nil }
-        }
     }
 }
 

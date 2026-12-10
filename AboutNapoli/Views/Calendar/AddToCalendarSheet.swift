@@ -1,9 +1,10 @@
 import SwiftUI
 import SwiftData
 
-/// "+" della scheda Calendario: scegli un posto salvato e poi quando andarci, nel giorno scelto.
+/// "Aggiungi" di "In programma" (Elenco): scegli un posto salvato e poi quando andarci.
+/// Con `day` il giorno è già proposto.
 struct AddToCalendarSheet: View {
-    let day: Date
+    var day: Date? = nil
     var onScheduled: (Date) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -49,7 +50,7 @@ struct AddToCalendarSheet: View {
                     .listStyle(.insetGrouped)
                 }
             }
-            .navigationTitle("Aggiungi a \(DateFormatting.dayChip(day).lowercasedFirstLetterIfRelative)")
+            .navigationTitle(day.map { "Aggiungi a \(DateFormatting.dayChip($0).lowercasedFirstLetterIfRelative)" } ?? "Aggiungi un'uscita")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

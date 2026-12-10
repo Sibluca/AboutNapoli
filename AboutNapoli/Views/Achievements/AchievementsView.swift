@@ -93,10 +93,10 @@ struct AchievementsView: View {
         }
     }
 
-    /// I salvati vivono nella scheda Mappa: da qui ci si arriva in un tocco.
+    /// I salvati vivono nella scheda Elenco: da qui ci si arriva in un tocco.
     private var savedLink: some View {
         Button {
-            navigation.show(.map)
+            navigation.show(.list)
         } label: {
             HStack(spacing: 14) {
                 Image(systemName: "heart.fill")

@@ -14,7 +14,7 @@ final class PhoneCalendar {
     private let store = EKEventStore()
     private(set) var status: EKAuthorizationStatus
 
-    /// La persona vuole le uscite anche sull'iPhone. Si spegne nella scheda Calendario.
+    /// La persona vuole le uscite anche sull'iPhone. Si spegne in fondo all'Elenco.
     var isSyncOn: Bool {
         didSet { UserDefaults.standard.set(isSyncOn, forKey: Keys.sync) }
     }

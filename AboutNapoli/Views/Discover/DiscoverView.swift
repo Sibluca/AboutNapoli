@@ -202,7 +202,7 @@ struct DiscoverView: View {
     private var bottomArea: some View {
         ZStack {
             if let toast {
-                ToastView(message: toast) { navigation.show(.map) }
+                ToastView(message: toast) { navigation.show(.list) }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             } else if !hasSeenSwipeTip {
                 PulciTipView(text: "Scorri a destra se ti piace, a sinistra per passare. Tocca la card per la scheda del posto.")

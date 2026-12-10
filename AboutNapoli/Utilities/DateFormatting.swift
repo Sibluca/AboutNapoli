@@ -60,6 +60,16 @@ enum DateFormatting {
         return string(date, "EEEE d MMMM")
     }
 
+    /// Titolo di un giorno in "In programma": "Oggi · giovedì 10 dicembre", "Domani · venerdì 11 dicembre",
+    /// "Mercoledì 16 dicembre".
+    static func agendaDay(_ date: Date) -> String {
+        let calendar = Calendar.current
+        let long = string(date, "EEEE d MMMM")
+        if calendar.isDateInToday(date) { return "Oggi · \(long)" }
+        if calendar.isDateInTomorrow(date) { return "Domani · \(long)" }
+        return long.capitalizedFirstLetter
+    }
+
     /// "Dicembre 2026"
     static func monthTitle(_ date: Date) -> String {
         string(date, "LLLL yyyy").capitalizedFirstLetter

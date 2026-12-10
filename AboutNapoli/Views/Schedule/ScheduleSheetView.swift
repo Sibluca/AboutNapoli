@@ -5,7 +5,7 @@ import SwiftData
 struct ScheduleSheetView: View {
     @Bindable var savedPlace: SavedPlace
     let place: Place
-    /// Giorno proposto (per esempio quello scelto nella scheda Calendario); se manca, domani.
+    /// Giorno proposto (per esempio quello dell'uscita da spostare); se manca, domani.
     var initialDay: Date? = nil
     var onScheduled: (Date) -> Void
 

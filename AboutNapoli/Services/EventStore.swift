@@ -2,7 +2,7 @@ import Foundation
 import Observation
 
 /// Carica gli eventi a orario fisso da `events.json` (nel bundle dell'app).
-/// Il file può essere vuoto: la scheda Calendario mostra la sezione eventi solo quando ce ne sono.
+/// Il file può essere vuoto: l'Elenco mostra "Eventi in arrivo" solo quando ce ne sono.
 @Observable
 final class EventStore {
     private(set) var events: [CityEvent] = []

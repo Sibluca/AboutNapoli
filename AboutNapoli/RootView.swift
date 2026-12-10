@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// Le quattro schede dell'app, con la tab bar sempre visibile.
+/// Le quattro schede dell'app (Discover, Elenco, Mappa, Ricordi), con la tab bar sempre visibile.
+/// Il calendario è dentro l'Elenco ("In programma", eventi, calendario dell'iPhone).
 /// Qui si ascolta anche la posizione per segnare i posti visitati.
 struct RootView: View {
     @Environment(\.modelContext) private var context
@@ -18,8 +19,12 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $navigation.tab) {
             HomeView()
-                .tabItem { Label("Home", systemImage: "house") }
+                .tabItem { Label("Discover", systemImage: "house") }
                 .tag(AppTab.home)
+
+            ListTab()
+                .tabItem { Label("Elenco", systemImage: "list.bullet") }
+                .tag(AppTab.list)
 
             MapTab()
                 .tabItem { Label("Mappa", systemImage: "map") }
@@ -28,10 +33,6 @@ struct RootView: View {
             MemoriesTab()
                 .tabItem { Label("Ricordi", systemImage: "photo.stack") }
                 .tag(AppTab.memories)
-
-            CalendarTab()
-                .tabItem { Label("Calendario", systemImage: "calendar") }
-                .tag(AppTab.calendar)
         }
         .environment(navigation)
         .tabBarAlwaysVisible()

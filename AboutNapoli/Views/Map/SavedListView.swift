@@ -1,8 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// L'elenco della scheda Mappa: in cima il generatore di giri di Pulcì (a sorpresa o vicino a te,
-/// `TourGeneratorSection`), poi posti salvati e uscite in calendario.
+/// I posti salvati nella scheda Elenco, quelli non ancora in programma (le uscite sono in `AgendaSection`).
 /// I salvati sono raggruppati per zona o per tipo (come Ricordi, "Per data | Per posto"): ogni gruppo è un riquadro
 /// con le foto di tre posti, che si apre con un tocco. Il primo gruppo è già aperto.
 /// Ogni posto ha il pulsante calendario ("Quando ci vai?") e il menu ••• (storia, mappa, calendario, a piedi, rimuovi).
@@ -98,20 +97,12 @@ struct SavedListView: View {
         saved.filter { $0.scheduledDate == nil }
     }
 
-    private var scheduled: [SavedPlace] {
-        saved
-            .filter { $0.scheduledDate != nil }
-            .sorted { ($0.scheduledDate ?? .distantFuture) < ($1.scheduledDate ?? .distantFuture) }
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 30) {
-            TourGeneratorSection()
             if saved.isEmpty {
                 emptyState
             } else {
                 savedSection
-                calendarSection
 
                 if !hasScheduledOnce && !unscheduled.isEmpty {
                     PulciTipView(text: "Tocca il calendario accanto a un posto: scegli quando andarci e ti ricordo io di partire. Con ••• leggi la storia e apri la mappa.")
@@ -149,7 +140,7 @@ struct SavedListView: View {
         VStack(alignment: .leading, spacing: 12) {
             sectionTitle("Salvati", count: unscheduled.count)
             if unscheduled.isEmpty {
-                Text("Tutti i tuoi posti salvati sono già in calendario.")
+                Text("Tutti i tuoi posti salvati sono già in programma.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
@@ -259,20 +250,6 @@ struct SavedListView: View {
         expanded.insert(first)
     }
 
-    private var calendarSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("In calendario", count: scheduled.count)
-            if scheduled.isEmpty {
-                Text("Nessuna uscita in programma. Tocca il calendario accanto a un posto e scegli quando andarci.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            } else {
-                rows(scheduled)
-            }
-        }
-    }
-
     private func sectionTitle(_ title: String, count: Int) -> some View {
         HStack(alignment: .firstTextBaseline) {
             DetailSectionTitle(text: title)
@@ -281,13 +258,6 @@ struct SavedListView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
-    }
-
-    /// Righe dentro un riquadro bianco, separate da linee sottili.
-    private func rows(_ items: [SavedPlace]) -> some View {
-        rowsContent(items)
-            .padding(.horizontal, 14)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
     }
 
     /// Le righe, separate da linee sottili (senza riquadro).
@@ -341,7 +311,7 @@ struct SavedListView: View {
                 hasScheduledOnce = true
                 onScheduled(date)
             }
-            // A tutta altezza, come dal Calendario: sotto gli orari c'è Pulcì con la sveglia.
+            // A tutta altezza: sotto gli orari c'è Pulcì con la sveglia.
             .presentationDetents([.large])
             .presentationDragIndicator(.visible)
             .presentationCornerRadius(24)

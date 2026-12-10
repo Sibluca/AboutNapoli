@@ -3,7 +3,11 @@ import Observation
 
 /// Le schede della tab bar.
 enum AppTab: Hashable {
-    case home, map, memories, calendar
+    /// Discover: Pulcì che chiede il 5.
+    case home
+    /// Elenco: uscite in programma, giri di Pulcì, salvati, eventi, calendario dell'iPhone.
+    case list
+    case map, memories
 }
 
 /// Le pagine che si aprono dentro una scheda.
@@ -33,16 +37,16 @@ final class AppNavigation {
     var tab: AppTab = .home
     var homePath: [AppRoute] = []
     var mapPath: [AppRoute] = []
+    var listPath: [AppRoute] = []
     var memoriesPath: [AppRoute] = []
-    var calendarPath: [AppRoute] = []
 
     /// Apre una pagina nella scheda attiva.
     func push(_ route: AppRoute) {
         switch tab {
         case .home: homePath.append(route)
         case .map: mapPath.append(route)
+        case .list: listPath.append(route)
         case .memories: memoriesPath.append(route)
-        case .calendar: calendarPath.append(route)
         }
     }
 
