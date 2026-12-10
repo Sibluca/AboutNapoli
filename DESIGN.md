@@ -88,9 +88,9 @@ components:
 
 ## Overview
 
-Mondo nativo iOS. Struttura, navigazione e interazioni seguono le Human Interface Guidelines: tab bar sempre visibile con quattro schede (Home, Mappa, Ricordi, Calendario), pila di navigazione per la gerarchia, fogli per i compiti brevi, Liquid Glass su iOS 26 e successivi con ripiego sui materiali di sistema. Il marchio vive negli strati che la piattaforma lascia liberi: la tinta arancio mattone, la voce arrotondata di Pulcì, il movimento e soprattutto il contenuto, cioè le immagini dei luoghi.
+Mondo nativo iOS. Struttura, navigazione e interazioni seguono le Human Interface Guidelines: tab bar sempre visibile con quattro schede (Discover, Elenco, Mappa, Ricordi; il calendario è dentro l'Elenco), pila di navigazione per la gerarchia, fogli per i compiti brevi, Liquid Glass su iOS 26 e successivi con ripiego sui materiali di sistema. Il marchio vive negli strati che la piattaforma lascia liberi: la tinta arancio mattone, la voce arrotondata di Pulcì, il movimento e soprattutto il contenuto, cioè le immagini dei luoghi.
 
-La Home è il saluto di Pulcì, non una bacheca: a tutto schermo, un personaggio davanti al golfo chiede il 5 e apre Scopri. La finestra in movimento sta nell'Elenco della Mappa: è il generatore di giri, a sorpresa o vicino a te.
+Discover (prima "Home") è il saluto di Pulcì, non una bacheca: a tutto schermo, un personaggio davanti al golfo chiede il 5 e apre Scopri. La finestra in movimento sta nell'Elenco della Mappa: è il generatore di giri, a sorpresa o vicino a te.
 
 Chiaro e scuro sono entrambi di prima classe: l'app segue l'aspetto del telefono. Tutti i colori passano da `Theme` e si adattano da soli; nessuna schermata usa più colori fissi o testo a dimensione fissa.
 
@@ -123,7 +123,7 @@ San Francisco per tutta l'interfaccia, sempre sugli stili di testo di sistema (D
 
 ### Hierarchy
 
-- **Large Title, bold**: titolo della schermata (il saluto in Home).
+- **Large Title, bold**: titolo della schermata (il saluto in Discover).
 - **Title 2, bold**: nome del luogo sulle immagini.
 - **Title 3 Rounded, semibold**: quello che dice Pulcì.
 - **Headline**: pulsanti principali, numeri della serie (cifre monospaziate).
@@ -159,11 +159,11 @@ Dopo un gesto che toglie qualcosa (scarto o "Mi piace" in Scopri, "Rimuovi dai s
 
 ### Miniature dei posti
 
-Ovunque compaia un posto in piccolo (Salvati, In calendario, agenda ed eventi del Calendario, tappe e card degli itinerari, Traguardi, "Quando ci vai?", Ricordi, storia del posto) c'è la sua foto vera in un quadrato arrotondato (raggio 22% del lato, da 26 a 56 pt). Finché carica, o se il posto non ha ancora una foto, resta l'icona della categoria su fondo colorato; la foto entra in dissolvenza.
+Ovunque compaia un posto in piccolo (Salvati, In programma ed Eventi in arrivo dell'Elenco, tappe e card degli itinerari, Traguardi, "Quando ci vai?", Ricordi, storia del posto) c'è la sua foto vera in un quadrato arrotondato (raggio 22% del lato, da 26 a 56 pt). Finché carica, o se il posto non ha ancora una foto, resta l'icona della categoria su fondo colorato; la foto entra in dissolvenza.
 
 ### Navigation
 
-Tab bar di sistema con SF Symbols (house, map, photo.stack, calendar) e tinta arancio. Nelle pagine aperte dalla Home: pulsante indietro di sistema e, in alto a destra, il trofeo dei Traguardi.
+Tab bar di sistema con quattro schede e SF Symbols (Discover house, Elenco list.bullet, Mappa map, Ricordi photo.stack) e tinta arancio. Nelle pagine aperte da Discover: pulsante indietro di sistema e, in alto a destra, il trofeo dei Traguardi.
 
 ### Finestra-carosello (signature)
 
@@ -183,7 +183,7 @@ Mappa di Apple a tutto schermo sotto le barre di vetro. Un pallino di 24 pt per 
 
 ### Elenco della scheda Mappa
 
-Selettore "Mappa | Elenco" nella barra in alto. L'elenco ha "Pulcì ti prepara un giro" con la finestra-carosello, poi "Salvati" con il controllo segmentato "Per zona | Per tipo" (lo stesso di Ricordi) e un riquadro bianco per gruppo, 10 pt tra l'uno e l'altro: in testa tre miniature sovrapposte da 38 pt con bordo del colore del riquadro (spazio fisso, così i nomi restano allineati), nome del gruppo (Headline; per tipo con l'icona in una colonna da 24 pt) e "N posti" (Subheadline secondario), chevron che ruota quando il gruppo è aperto. Aperto, il riquadro mostra le righe di sempre (miniatura, nome, dettagli, pulsante calendario arancio chiaro, menu ••• grigio), al massimo 4, poi "Mostra tutti i N" / "Mostra meno" arancio centrato. "In calendario" resta un riquadro unico, in ordine di data.
+Mappa ed Elenco sono due schede: la Mappa ha il titolo piccolo "Mappa" e la mappa a tutto schermo; l'Elenco ha il titolo grande "Elenco", poi per primo "Pulcì ti prepara un giro" con la finestra-carosello (è una delle funzioni principali), poi "Salvati" con il controllo segmentato "Per zona | Per tipo" (lo stesso di Ricordi) e un riquadro bianco per gruppo, 10 pt tra l'uno e l'altro: in testa tre miniature sovrapposte da 38 pt con bordo del colore del riquadro (spazio fisso, così i nomi restano allineati), nome del gruppo (Headline; per tipo con l'icona in una colonna da 24 pt) e "N posti" (Subheadline secondario), chevron che ruota quando il gruppo è aperto. Aperto, il riquadro mostra le righe di sempre (miniatura, nome, dettagli, pulsante calendario arancio chiaro, menu ••• grigio), al massimo 4, poi "Mostra tutti i N" / "Mostra meno" arancio centrato. Sotto i Salvati: "In programma" (vedi Calendario, sotto), "Eventi in arrivo" e l'interruttore "Calendario dell'iPhone".
 
 ### Itinerario di Pulcì
 
@@ -218,11 +218,13 @@ La serie sugli ultimi 7 giorni (lettera del giorno della settimana, oggi a destr
 
 "Inizia il giro" apre a tutto schermo il giro passo passo: titolo, barra a segmenti delle tappe (verdi quelle fatte), la mappa del giro con la spunta sulle tappe fatte, il riquadro della tappa di adesso (miniatura, "Prossima tappa" o "Sei qui", "a 4 minuti a piedi · 300 m"), "Portami lì" o, quando sei arrivato, "Scatta al volo", e "Fatto, avanti" in verde; sotto l'elenco delle tappe da spuntare. Lo scatto al volo è nero a tutto schermo: anteprima arrotondata, otturatore bianco, "Ora sorridi!" quando tocca alla fotocamera davanti, poi la foto unita con il viso in un riquadro bianco in alto a sinistra, "Rifai" e "Salva nei Ricordi". La cartolina è 4:5 su carta color crema con una cornice tratteggiata: "Saluti da Napoli" in corsivo serif arancio, titolo del giro e data, la mappa di Apple Mappe (chiara, smorzata, senza punti d'interesse) con il percorso bianco e arancio e i cerchi numerati, bordo bianco di 3 pt; le foto della persona (1–4) diventano polaroid leggermente ruotate e di misure diverse che si appoggiano sul bordo basso della mappa, con il credito "Mappe" spostato in alto a destra; in fondo le tappe, Pulcì che esulta e "About Napoli". Senza rete il percorso è disegnato sulla carta.
 
-### Calendario
+### Calendario (dentro l'Elenco)
 
-Elenco raggruppato di sistema. In cima il mese in un riquadro bianco: titolo "Dicembre 2026" (Title 3 bold) con le frecce arancio, lettere dei giorni L M M G V S D, settimana che parte dal lunedì. Oggi in arancio (cerchio arancio quando è scelto), il giorno scelto in un cerchio nero, i giorni passati in grigio. Sotto i giorni con uscite, fino a tre pallini di 5 pt: arancio mattone per i posti, fiamma per gli eventi. Si cambia mese con le frecce o scorrendo di lato. Il mese segue Dynamic Type fino a XXXL, come il Calendario di iOS; l'agenda continua a crescere.
+Dal 10 dicembre non è più una scheda: le sue funzioni sono nell'Elenco e la griglia del mese è stata tolta (i giorni si scelgono in "Quando ci vai?", con "Altro giorno" per il calendario grafico di sistema).
 
-Sotto, l'agenda del giorno scelto con il giorno per intestazione: l'ora in una colonna a sinistra (arancio per i posti, fiamma per gli eventi), miniatura da 40 pt con la foto vera del posto (l'icona della categoria se la foto manca), nome e dettagli. Scorrendo una riga: "Togli" e "Sposta"; tenendo premuto: anche "Portami lì a piedi". Poi "Eventi in arrivo" (solo se ce ne sono) con riquadro data color fiamma, la piccola foto del posto (44 pt, se l'evento ha un posto), titolo, giorno e ora, luogo e "Aggiungi" a capsula (o la spunta verde se è già in calendario). In fondo l'interruttore "Calendario dell'iPhone" con una nota che spiega cosa succede. Nella barra: "+" (aggiunge un posto al giorno scelto) e "Oggi" quando sei su un altro giorno.
+"In programma" viene nell'Elenco dopo i Salvati: titolo di sezione (Title 3 bold) con "Aggiungi" arancio a destra, come "Filtri" del generatore. Le uscite da oggi in poi sono divise per giorno: intestazione Subheadline semibold grigia ("Oggi · giovedì 10 dicembre" in arancio, "Domani · …", poi "Mercoledì 16 dicembre"), sotto un riquadro bianco con le uscite di quel giorno separate da linee sottili. Ogni riga: l'ora in una colonna a sinistra (arancio per i posti, fiamma per gli eventi), miniatura da 40 pt con la foto vera del posto (l'icona della categoria se la foto manca), nome e dettagli (per gli eventi "Fino alle 13:00 · luogo"), menu ••• grigio a destra. Tocca la riga per la scheda del posto; il menu (e la pressione lunga) ha "Sposta", "Portami lì a piedi", "Togli dal calendario" e, per gli eventi, "Informazioni e biglietti". Si vedono i primi tre giorni, poi "Mostra tutte le N uscite" / "Mostra meno" arancio centrato. In fondo "Uscite passate N" in un riquadro con chevron, chiuso: aperto mostra i giorni passati dal più recente. Senza uscite: una riga secondaria che spiega come aggiungerne.
+
+Subito dopo, "Eventi in arrivo" (solo quelli non ancora in programma, e solo se ce ne sono): un riquadro con riquadro data color fiamma, la piccola foto del posto (44 pt, se l'evento ha un posto), titolo, giorno e ora, luogo e "Aggiungi" a capsula; i primi tre, poi "Mostra tutti i N". In fondo l'interruttore "Calendario dell'iPhone" in un riquadro bianco, con sotto la nota (Footnote secondario) che spiega cosa succede e, se manca il permesso, "Apri Impostazioni".
 
 ### Quando ci vai?
 
@@ -246,7 +248,7 @@ Pulcinella sorridente che ti accoglie con la mano tesa, davanti al Vesuvio e al 
 
 ### Pulcì che chiede il 5 (signature)
 
-A tutto schermo, senza scorrere: in alto saluto, data e serie; dietro tutta la pagina un cielo (azzurro chiaro che sfuma nel fondo, blu notte in modalità scura); in basso il disegno di Napoli (`home_sfondo`: nuvole, cupola, Vesuvio, Castel dell'Ovo) da bordo a bordo, appoggiato sulla tab bar. Pulcì a mezzo busto, grande quanto lo spazio libero (fino al 94% della larghezza), con il busto che sfuma sopra la cupola e il Vesuvio (al 62% dell'altezza del disegno). Il fumetto "Dammi il 5 e scopriamo posti nuovi!" in basso a destra, con la punta verso la mano; dopo il primo 5 "Ancora un 5? Ti faccio vedere altri posti." Nessun pulsante visibile: **la mano è il pulsante** (cerchio invisibile di circa 115 pt sul palmo, etichetta VoiceOver "Batti il 5 a Pulcì"). **Il corpo resta fermo, si muove solo la mano**: ogni due secondi e mezzo si spinge due volte verso di te (cresce dal polso del 6% e del 4%), come per invitarti, e i trattini gialli del disegno si accendono e si allontanano un poco. Al tocco la spinta è più forte (16%), partono i raggi, vibrazione forte, poi Scopri si apre con uno zoom che parte dalla mano. La mano cresce sempre dal polso, così copre il disegno sotto e non si vedono bordi doppi. Con Riduci movimento: fermo, resta solo la vibrazione.
+Discover (prima "Home"), a tutto schermo e senza scorrere, è il disegno dei mockup del team: Napoli con Pulcì davanti al golfo, di giorno (cielo azzurro vivo, nuvole, bouganville) con l'aspetto chiaro e di notte (blu notte, stelle, luna piena, città illuminata) con quello scuro (`home_scena`, che riempie lo schermo restando centrata). In alto saluto (Large Title bold, blu notte #0B1030 di giorno, bianco di notte), data (Subheadline semibold, blu-viola #4D64A3 di giorno, lavanda #AAA8F3 di notte) e la serie in un cerchio bianco pieno da 56 pt con ombra morbida (trofeo o fiamma arancio #FB7606), bianco anche di notte. Sopra il disegno, alla stessa scala, la mano (`home_mano`) e i trattini gialli (`home_trattini`): il fumetto bianco con testo scuro (anche di notte) copre quello del disegno, con la punta a sinistra verso Pulcì. **La mano è il pulsante** (cerchio invisibile largo il 30% del disegno sul palmo, etichetta VoiceOver "Batti il 5 a Pulcì"). **Il corpo resta fermo, si muove solo la mano**: ogni due secondi e mezzo si spinge due volte verso di te (cresce dal polso del 6% e del 4%) e i trattini si accendono e si allontanano un poco. Al tocco la spinta è più forte (16%, senza rimbalzo sotto la misura di riposo, così copre sempre la mano disegnata), partono i raggi, vibrazione forte, poi Scopri si apre con uno zoom che parte dalla mano. Con Riduci movimento: fermo, resta solo la vibrazione.
 
 ## Do's and Don'ts
 

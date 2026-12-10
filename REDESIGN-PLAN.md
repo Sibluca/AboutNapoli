@@ -136,6 +136,15 @@ Richieste del team dopo il resoconto su problemi e idee, una alla volta e provat
   Vicino a me, Filtri, sei posti di partenza che cambiano a ogni visita, tappe pescate tra le tre più vicine, "Un altro
   giro" anche nel foglio. Il testo del permesso della posizione dice anche dei giri vicino a te. I posti del giorno
   restano in Scopri.
+- **Calendario nell'Elenco, quattro schede (10 dicembre)**: la scheda Calendario è stata tolta e le sue funzioni sono
+  nell'Elenco: "In programma" (uscite giorno per giorno, Sposta/Togli/A piedi, Aggiungi, uscite passate), "Eventi in
+  arrivo" e l'interruttore "Calendario dell'iPhone". Tolta la griglia del mese (`MonthGrid`, `CalendarTab`). Ordine della
+  tab bar: Discover, Elenco, Mappa, Ricordi. Ordine dell'Elenco: Pulcì ti prepara un giro, Salvati, In programma,
+  Eventi in arrivo, Calendario dell'iPhone.
+- **Discover e cinque schede (10 dicembre)**: la Home si chiama Discover e diventa il disegno dei mockup del team (giorno e
+  notte secondo l'aspetto dell'iPhone), con la mano di Pulcì che si muove come prima; la scena è ricavata dai mockup
+  (`Tools/home-scene.py`). Mappa ed Elenco sono due schede (5 in tutto): Discover, Mappa, Elenco, Ricordi, Calendario.
+  I vecchi strati `pulci_home_*` e `home_sfondo` sono stati tolti.
 - **Salvati raggruppati (9 dicembre)**: l'elenco piatto di 116 posti diventa "Per zona | Per tipo", con un riquadro per
   gruppo (tre foto, nome, quanti sono) che si apre con un tocco; i gruppi più pieni in cima, il primo già aperto, 4 posti
   e "Mostra tutti". Le righe e le loro azioni (calendario, •••) sono le stesse di prima.

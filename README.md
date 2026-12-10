@@ -13,12 +13,13 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
 
 ## Cosa fa
 
-- **Apertura**: niente schermata di benvenuto, si apre direttamente la Home. In basso la **tab bar** sempre visibile:
-  Home, Mappa, Ricordi, Calendario (Liquid Glass su iOS 26 e successivi).
-- **Home** a tutto schermo: saluto e data, la serie di giorni (tocca per i Traguardi), e sotto Pulcì grande davanti al
-  disegno di Napoli (cielo, cupola, Vesuvio, Castel dell'Ovo) che arriva fino alla tab bar. Pulcì saluta (fermo, si muove solo
-  la mano) con il fumetto "Dammi il 5 e scopriamo posti nuovi!". **Batti il 5 toccando la sua mano** (è lei il pulsante):
-  spinta, raggi, vibrazione e, con uno zoom che parte dalla mano, si apre **Scopri**.
+- **Apertura**: niente schermata di benvenuto, si apre direttamente Discover. In basso la **tab bar** sempre visibile con
+  quattro schede: Discover, Elenco, Mappa, Ricordi (Liquid Glass su iOS 26 e successivi). Il calendario è dentro l'Elenco.
+- **Discover** (la prima scheda, prima si chiamava Home) a tutto schermo: Napoli disegnata con Pulcì davanti al golfo, di
+  giorno (cielo azzurro) o di notte (stelle e luna) secondo l'aspetto chiaro o scuro dell'iPhone; in alto saluto, data e la
+  serie di giorni su un cerchio bianco (tocca per i Traguardi). Pulcì saluta (fermo, si muove solo la mano) con il fumetto
+  "Dammi il 5 e scopriamo posti nuovi!". **Batti il 5 toccando la sua mano** (è lei il pulsante): spinta, raggi, vibrazione
+  e, con uno zoom che parte dalla mano, si apre **Scopri**.
 - **Scopri** (dal 5 a Pulcì): una card alla volta con foto grande, nome e breve descrizione.
   Trascina a destra o tocca ♥ per salvare, a sinistra o ✕ per passare. In alto la barra dei 3 posti e il trofeo dei **Traguardi**.
   Dopo ogni scelta un messaggio in basso offre **Annulla** (come in Mail e Foto): la card torna indietro e il conto dei posti
@@ -30,13 +31,18 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
   Tocca un pallino: la mappa si centra e dal pallino esce la foto; tocca la foto per la scheda del posto.
   In alto **Cerca un posto** (tra tutti i posti dell'app, anche non salvati) e **Vicino a me** (i posti entro 1,2 km, in un
   foglio con la distanza e sulla mappa); a sinistra le icone Salvati e Visitati con il numero, che fanno da legenda e da filtro.
-  Con "Elenco": itinerari di Pulcì, salvati (calendario e menu •••) e uscite in calendario.
-- **Calendario**: il mese con un pallino sotto i giorni in cui esci (arancio i posti, color fiamma gli eventi). Tocca un giorno per la sua agenda:
-  ogni uscita e ogni evento legato a un posto ha la **piccola foto del posto** accanto al nome; scorri una riga per **Sposta** o **Togli**. "+" aggiunge un posto salvato al giorno scelto con "Quando ci vai?" (giorno e fascia oraria).
-  Gli **eventi a orario fisso** (visite guidate, concerti…) si aggiungono con un tocco da "Eventi in arrivo" o dalla scheda del posto.
+- **Calendario, dentro l'Elenco** (la scheda Calendario non c'è più, 10 dicembre): nell'Elenco, dopo i giri di Pulcì e i Salvati, **In programma**
+  (`AgendaSection`) mette le uscite da oggi in poi giorno per giorno ("Oggi · giovedì 10 dicembre", "Mercoledì 16 dicembre"):
+  l'ora a sinistra (arancio i posti, color fiamma gli eventi), la **piccola foto del posto**, il nome e, per gli eventi,
+  "Fino alle 13:00 · luogo". Si vedono i primi 3 giorni, poi "Mostra tutte le N uscite"; le **uscite passate** restano in
+  fondo, chiuse. Ogni uscita si apre sulla scheda del posto e ha il menu ••• (tenendo premuto, lo stesso): **Sposta**,
+  **Portami lì a piedi**, **Togli dal calendario**; per gli eventi "Informazioni e biglietti". **Aggiungi** sceglie un
+  posto salvato e poi "Quando ci vai?" (giorno e fascia oraria). Gli **eventi a orario fisso** (visite guidate, concerti…)
+  si aggiungono con un tocco da "Eventi in arrivo", più in basso nell'Elenco (solo quelli non ancora in programma), o
+  dalla scheda del posto. Al posto della griglia del mese c'è questo programma: i giorni si scelgono in "Quando ci vai?".
 - **Calendario dell'iPhone**: alla prima uscita aggiunta iOS chiede l'accesso ai calendari. Da lì ogni uscita compare anche nel calendario
   **«About Napoli»** dell'iPhone (con luogo e link ad Apple Mappe), si sposta se la sposti e sparisce se la togli. Si spegne con l'interruttore
-  in fondo alla scheda Calendario. Le uscite programmate prima del permesso vengono recuperate da sole.
+  in fondo all'Elenco. Le uscite programmate prima del permesso vengono recuperate da sole.
 - **Ricordi**: le foto delle tue uscite, **solo su questo iPhone**. Tocca "+" e scegli le foto (il selettore di sistema non chiede
   il permesso alla libreria): l'app propone già il posto (dalla posizione dello scatto, dalle visite o dal calendario di quel giorno)
   e il giorno dello scatto. Le foto si vedono **per data** (un posto in un giorno: "Cimitero delle Fontanelle · sabato 5 dicembre")
@@ -62,7 +68,10 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
   del posto passa nella barra. Togliere il cuore mostra "Tolto dai salvati · **Annulla**", che rimette anche l'uscita
   in calendario. "Guardati intorno" e "Sei qui?" sono stati tolti: le visite si segnano solo con la posizione.
   La scheda cerca il posto in Apple Mappe vicino alle coordinate e la usa solo se è davvero lui (`MapsLauncher.isSamePlace`).
-- **Mappa → Elenco**: in cima **Pulcì ti prepara un giro**, il generatore di itinerari (`TourGeneratorSection`,
+- **Mappa**: la scheda è solo la mappa (ricerca, Vicino a me, Salvati e Visitati).
+- **Elenco** (seconda scheda, `ListTab`): dall'alto **Pulcì ti prepara un giro** (una delle funzioni principali, per
+  questo è la prima cosa che si vede), poi i Salvati, In programma (vedi sopra), Eventi in arrivo e Calendario dell'iPhone.
+  **Pulcì ti prepara un giro**, il generatore di itinerari (`TourGeneratorSection`,
   `PulciItineraries`): scegli **A sorpresa** (posti pescati a caso, più spesso tra le categorie che ti piacciono, uno per
   zona) o **Vicino a me** (i posti più vicini a dove sei; senza permesso della posizione lo chiede, lontano da Napoli dice
   a quanti km sei), e i **Filtri** accanto al titolo. Il carosello mostra sei posti di partenza, scelti di nuovo a ogni
@@ -100,14 +109,14 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
   di Apple Mappe mostrano solo le fermate dei mezzi; i pallini dei posti non hanno ombra.
 - **Visite**: con il permesso della posizione (solo mentre l'app è aperta), quando sei entro 150 m da un posto
   lo segna come visitato (pallino verde sulla Mappa). Le visite si segnano solo così.
-- **Traguardi** (dalla serie in Home o dal trofeo in Scopri): la serie sugli ultimi 7 giorni, numeri (Salvati, Visitati,
+- **Traguardi** (dalla serie in Discover o dal trofeo in Scopri): la serie sugli ultimi 7 giorni, numeri (Salvati, Visitati,
   zone Esplorate), gusti; **La tua Napoli**, la mappa delle 16 zone che si colorano di verde man mano che visiti i loro
   posti (piene con 3 posti: "Esploratore"), con i posti visitati sopra, "Napoli" e "Golfo" per l'inquadratura e le
   etichette delle zone sotto (toccane una, o tocca la zona sulla mappa, per vedere a che punto sei); le **Collezioni**
   in elenco, sempre con il conto "4/10" (Prima scoperta, 10 panorami, Tutti i misteri, 5 posti per le altre categorie,
   Napoletano onorario con 25 posti); i posti scoperti in elenco.
 - **Siri e Comandi rapidi**: "Dammi un giro vicino a me con About Napoli" (o "About Napoli, dammi un giro vicino a me",
-  "Pulcì, dammi un giro con About Napoli"…) apre la Home con il giro a piedi che comincia più vicino a te; senza posizione,
+  "Pulcì, dammi un giro con About Napoli"…) apre Discover con il giro a piedi che comincia più vicino a te; senza posizione,
   il solito giro di Pulcì (`AppShortcuts.swift`). Le frasi devono contenere il nome dell'app: lo chiede Siri.
 - **Meteo**: se a Napoli piove o sta per piovere, l'Elenco lo dice sopra il generatore di giri e i giri sono fatti solo di posti al
   chiuso (`info.indoor`): musei, chiese, catacombe, sotterranei. Dati di Open-Meteo (CC BY 4.0, citato sotto l'avviso), chiesti sempre per il centro
@@ -161,14 +170,13 @@ Puoi aggiungere in `Assets.xcassets`:
 
 | Nome asset | Dove |
 |---|---|
-| `pulci_home_body`, `pulci_home_hand`, `pulci_home_lines` | Pulcì della Home in tre strati allineati (corpo fermo, mano che batte il 5, trattini gialli), dall'illustrazione fornita dal team. Si rifanno con `Tools/pulci-layers.swift` (scontorno con Apple Vision prima, vedi il file); se cambia il disegno, aggiorna `PulciHighFive.wrist` e `PulciHighFive.palm` |
+| `home_scena`, `home_mano`, `home_trattini` | Discover, di giorno e di notte (varianti chiaro/scuro), 880 × 1786: la scena dai mockup del team (Napoli con Pulcì, senza testi, fumetto, trofeo, barre e trattini), la mano e i trattini gialli negli stessi riquadri. Si rifanno con `Tools/pulci-cutout.swift` e `Tools/home-scene.py`; se cambia il disegno, aggiorna `PulciHighFive.Geometry` (polso, palmo, fumetto) |
 | `pulci_search` | Pulcì con la lente (fornito dal team): in cima all'itinerario che si apre dopo il 5 |
 | `pulci_celebrate` | Pulcì che esulta a pugni alzati (fornito dal team): alla fine di "Sto girando" e sulla cartolina |
 | `pulci_story` | Pulcì con la pergamena (fornito dal team): nel riquadro in fondo a "La storia del posto" |
 | `pulci_reminder` | Pulcì con la sveglia (fornito dal team): grande in "Quando ci vai?", con il fumetto "Tu aggiungilo, poi te lo ricordo io!" |
 | `pulci_napoli` | Pulcì col golfo alle spalle (fornito dal team): nei Ricordi ancora vuoti. Il disegno aveva la scacchiera stampata dentro: tolta con `Tools/pulci-dechecker.swift` |
 | `pulci_tip` | Pulcì con il telefono, nei suggerimenti. Se una posa di `PulciMascot` non ha il suo disegno compare un segnaposto di sistema: il vecchio disegno base `pulci` (Pulcì in volo) è stato tolto il 9 dicembre 2026 |
-| `home_sfondo` | Napoli disegnata dietro Pulcì nella Home (cupola, Vesuvio, Castel dell'Ovo), senza i trattini gialli che sono già di Pulcì |
 | `photo_<id del posto>` | Foto vera del luogo (es. `photo_cimitero-fontanelle`): ha la precedenza su Look Around |
 | `icon_panorami`, `icon_misteri`, `icon_mare`, `icon_storia`, `icon_arte`, `icon_sapori`, `icon_verde` | Icona di categoria (usata dalla maggior parte dei posti) |
 | `icon_candle` | Cimitero delle Fontanelle |
@@ -231,9 +239,9 @@ AboutNapoli/
 ├── Utilities/     DateFormatting, PreviewData
 ├── Components/    toast, Pulcì, miniature, StatPill, NumberPin, DailyProgressBar, StreakCard, PlaceArtwork, PlatformStyles (Liquid Glass, zoom)…
 ├── Views/
-│   ├── Home/         Home: Pulcì che chiede il 5 e apre Scopri; carosello dei posti di oggi (usato nell'Elenco)
-│   ├── Map/          Mappa a pallini, ricerca, Vicino a me, filtri, elenco dei salvati
-│   ├── Calendar/     Mese, agenda, eventi, "+" e calendario dell'iPhone
+│   ├── Home/         Discover: Pulcì che chiede il 5 e apre Scopri; carosello dei posti di oggi (usato nell'Elenco)
+│   ├── Map/          Mappa a pallini, ricerca, Vicino a me, filtri; scheda Elenco (ListTab) con generatore di giri e salvati
+│   ├── Calendar/     Parti dell'Elenco: In programma (AgendaSection), Eventi in arrivo e Calendario dell'iPhone (CityEventsSection), "Aggiungi" (AddToCalendarSheet), EventRow
 │   ├── Memories/     Ricordi: per data e per posto, ricordo, foto a tutto schermo, "Nuovo ricordo"
 │   ├── Discover/     Scopri (card da scorrere, 3 posti al giorno, poi altri posti; "Annulla" dopo ogni scelta)
 │   ├── Achievements/ Traguardi: serie, La tua Napoli (mappa delle zone), collezioni, posti scoperti
@@ -243,5 +251,5 @@ AboutNapoli/
 │   └── Schedule/     "Quando ci vai?"
 ├── Resources/places.json · events.json · zones.json · photo-credits.json · Photos/
 └── PrivacyInfo.xcprivacy
-Tools/            pulci-layers.swift (strati del Pulcì della Home), pulci-dechecker.swift (toglie la scacchiera stampata nei disegni), coords.swift (controllo coordinate), zone-shapes.py (forme delle zone dai posti e dalla costa di OpenStreetMap): non entrano nell'app
+Tools/            pulci-layers.swift (strati del vecchio Pulcì della Home), home-scene.py (scena di Discover dai mockup), pulci-dechecker.swift (toglie la scacchiera stampata nei disegni), coords.swift (controllo coordinate), zone-shapes.py (forme delle zone dai posti e dalla costa di OpenStreetMap): non entrano nell'app
 ```

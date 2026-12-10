@@ -28,7 +28,7 @@ se cambiate una funzione, aggiornate anche questi testi.
 - [ ] Team di sviluppo e firma nel progetto (Signing & Capabilities).
 - [ ] **URL dell'informativa sulla privacy** (obbligatorio): pubblicate il testo qui sotto su una pagina vostra.
 - [ ] **URL di supporto** (obbligatorio): anche una semplice pagina con un indirizzo email.
-- [ ] **Screenshot** per iPhone da 6,9" (1320 × 2868): Home con Pulcì, Scopri, scheda del posto, Mappa, Calendario, Ricordi.
+- [ ] **Screenshot** per iPhone da 6,9" (1320 × 2868): Discover con Pulcì, Scopri, scheda del posto, Elenco (In programma), Mappa, Ricordi.
       Si fanno dal simulatore "iPhone 18 Pro Max" con `xcrun simctl io <UDID> screenshot nome.png`.
 - [ ] Domande sulla privacy ("App Privacy"): rispondete **Dati non raccolti** (vedi sotto il perché).
 - [ ] Classificazione per età: nessun contenuto sensibile, risulta **4+**.
@@ -98,5 +98,5 @@ Per domande: [indirizzo email del team].
 ## Note per la revisione
 
 Nessun account necessario. Le visite si segnano solo con la posizione: per vederle senza essere a Napoli serve una posizione
-simulata vicino a un posto; il resto dell'app (Scopri, Mappa, Calendario, Ricordi, itinerari) funziona anche senza posizione.
+simulata vicino a un posto; il resto dell'app (Scopri, Elenco con il programma, Mappa, Ricordi, itinerari) funziona anche senza posizione.
 Lo scatto al volo usa la fotocamera e va provato su un dispositivo.
