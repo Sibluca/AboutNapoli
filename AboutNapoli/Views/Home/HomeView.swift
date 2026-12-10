@@ -2,8 +2,9 @@ import SwiftUI
 import SwiftData
 import CoreLocation
 
-/// Home: a tutto schermo il saluto e Pulcì davanti al golfo. Battigli il 5 e si apre Scopri, con uno zoom dalla mano.
-/// I posti di oggi e gli itinerari stanno nell'Elenco della Mappa. Da qui parte anche il giro di Siri vicino a te.
+/// Discover (la prima scheda): a tutto schermo il saluto e Pulcì davanti al golfo di Napoli, di giorno o di notte
+/// secondo l'aspetto dell'iPhone. Battigli il 5 e si apre Scopri, con uno zoom dalla mano.
+/// Gli itinerari stanno nella scheda Elenco. Da qui parte anche il giro di Siri vicino a te.
 struct HomeView: View {
     @Environment(\.modelContext) private var context
     @Environment(PlaceStore.self) private var store
@@ -19,12 +20,9 @@ struct HomeView: View {
     @State private var highFives = 0
     @StoredItineraryPreferences private var itineraryPreferences
 
-    /// Larghezza / altezza del disegno di Napoli (`home_sfondo`).
-    private static let backdropAspect: CGFloat = 1210.0 / 1300.0
-    /// Dove finisce Pulcì sul disegno: il busto sfuma sopra la cupola e il Vesuvio (frazione dell'altezza).
-    private static let pulciBottom: CGFloat = 0.62
-    /// Quanto il disegno scende sotto la tab bar: il mare continua dietro il vetro.
-    private static let underTabBar: CGFloat = 4
+    /// Titolo e data sul cielo: blu notte e blu-viola di giorno, bianco e lavanda di notte (dai mockup).
+    private static let titleColor = Color(light: 0x0B1030, dark: 0xF9FAFC)
+    private static let dateColor = Color(light: 0x4D64A3, dark: 0xAAA8F3)
 
     private var streak: Int {
         Streak.count(completedDays: Streak.completedDays(decks))
@@ -41,16 +39,26 @@ struct HomeView: View {
     var body: some View {
         @Bindable var navigation = navigation
         NavigationStack(path: $navigation.homePath) {
-            VStack(alignment: .leading, spacing: 0) {
+            GeometryReader { proxy in
+                let frame = PulciHighFive.frame(filling: proxy.size)
+                ZStack(alignment: .topLeading) {
+                    Image("home_scena")
+                        .resizable()
+                        .frame(width: frame.width, height: frame.height)
+                        .offset(x: frame.minX, y: frame.minY)
+                        .accessibilityHidden(true)
+                    PulciHighFive(message: pulciMessage, onHighFive: openDiscover, frame: frame)
+                }
+                .frame(width: proxy.size.width, height: proxy.size.height, alignment: .topLeading)
+                .clipped()
+            }
+            .ignoresSafeArea()
+            .overlay(alignment: .top) {
                 header
                     .padding(.horizontal, Theme.screenMargin)
                     .padding(.top, 8)
-                GeometryReader { proxy in
-                    scene(in: proxy.size)
-                }
             }
-            .background { Self.sky.ignoresSafeArea() }
-            .navigationTitle("Home")
+            .navigationTitle("Discover")
             .toolbar(.hidden, for: .navigationBar)
             .appDestinations(zoom: zoom)
             .sheet(item: $itinerary) { itinerary in
@@ -72,59 +80,18 @@ struct HomeView: View {
         }
     }
 
-    // MARK: - Scena
-
-    /// Il cielo dietro tutta la pagina: il disegno ha il cielo trasparente e così continua fino in cima.
-    private static let sky = LinearGradient(
-        colors: [
-            Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-                ? UIColor(red: 0.07, green: 0.09, blue: 0.17, alpha: 1)
-                : UIColor(red: 0.87, green: 0.91, blue: 0.98, alpha: 1) }),
-            Theme.background
-        ],
-        startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.6)
-    )
-
-    /// Pulcì davanti al golfo, grande quanto lo spazio sotto il saluto: il disegno di Napoli in basso,
-    /// da bordo a bordo, e Pulcì che sfuma sopra la cupola e il Vesuvio.
-    private func scene(in size: CGSize) -> some View {
-        let width = size.width
-        let backdropHeight = width / Self.backdropAspect
-        let backdropTop = size.height + Self.underTabBar - backdropHeight
-        let pulciBottom = backdropTop + backdropHeight * Self.pulciBottom
-        let pulciWidth = min(max((pulciBottom - 16) * PulciHighFive.aspect, 200), width * 0.94)
-        let pulciTop = max(pulciBottom - pulciWidth / PulciHighFive.aspect, 8)
-
-        return ZStack(alignment: .topLeading) {
-            Image("home_sfondo")
-                .resizable()
-                .scaledToFit()
-                .frame(width: width, height: backdropHeight)
-                // Il mare sfuma sotto la tab bar invece di finire con un taglio.
-                .mask {
-                    LinearGradient(stops: [.init(color: .black, location: 0.9), .init(color: .clear, location: 1)],
-                                   startPoint: .top, endPoint: .bottom)
-                }
-                .offset(y: backdropTop)
-                .accessibilityHidden(true)
-
-            PulciHighFive(message: pulciMessage, onHighFive: openDiscover, size: pulciWidth)
-                .padding(.horizontal, Theme.screenMargin / 2)
-                .offset(y: pulciTop)
-        }
-        .frame(width: width, height: size.height, alignment: .topLeading)
-    }
+    // MARK: - Saluto
 
     private var header: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(DateFormatting.greeting())
                     .font(.largeTitle.bold())
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(Self.titleColor)
                     .accessibilityAddTraits(.isHeader)
                 Text(DateFormatting.longDay(.now))
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Self.dateColor)
             }
             Spacer(minLength: 8)
             StreakButton(count: streak) {
@@ -185,16 +152,19 @@ private struct StreakButton: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Image(systemName: count > 0 ? "flame.fill" : "trophy.fill")
-                    .foregroundStyle(count > 0 ? Theme.flame : Theme.accent)
+                    .font(.title3)
+                    .foregroundStyle(Color(hex: 0xFB7606))
                 if count > 0 {
                     Text("\(count)")
                         .font(.headline.monospacedDigit())
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Color(hex: 0x0B1030))
                 }
             }
-            .padding(.horizontal, count > 0 ? 14 : 0)
-            .frame(minWidth: 44, minHeight: 44)
-            .glassSurface(in: Capsule(), interactive: true)
+            .padding(.horizontal, count > 0 ? 16 : 0)
+            .frame(minWidth: 56, minHeight: 56)
+            // Bianco pieno anche di notte, come nel disegno: si stacca dal cielo.
+            .background(Color.white, in: Capsule())
+            .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(count > 0 ? "Traguardi. Serie di \(Streak.label(count))" : "Traguardi")
