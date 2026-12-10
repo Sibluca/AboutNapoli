@@ -27,13 +27,13 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
   Tocca la card per la **scheda del posto**: foto, descrizione, "Dove si trova" (mappa da ingrandire con le dita,
   e sotto "Apri in Mappe" con il percorso pronto), i tre pulsanti per arrivarci (auto, **Portami lì** a piedi, mezzi),
   le **informazioni utili**, la storia e il cuore per salvare.
-- **Mappa**: tutti i posti salvati (pallino arancio con cuore) e visitati (pallino verde con spunta) sulla mappa di Apple.
+- **Mappa**: tutti i posti salvati (pallino pervinca con cuore) e visitati (pallino verde con spunta) sulla mappa di Apple.
   Tocca un pallino: la mappa si centra e dal pallino esce la foto; tocca la foto per la scheda del posto.
   In alto **Cerca un posto** (tra tutti i posti dell'app, anche non salvati) e **Vicino a me** (i posti entro 1,2 km, in un
   foglio con la distanza e sulla mappa); a sinistra le icone Salvati e Visitati con il numero, che fanno da legenda e da filtro.
 - **Calendario, dentro l'Elenco** (la scheda Calendario non c'è più, 10 dicembre): nell'Elenco, dopo i giri di Pulcì e i Salvati, **In programma**
   (`AgendaSection`) mette le uscite da oggi in poi giorno per giorno ("Oggi · giovedì 10 dicembre", "Mercoledì 16 dicembre"):
-  l'ora a sinistra (arancio i posti, color fiamma gli eventi), la **piccola foto del posto**, il nome e, per gli eventi,
+  l'ora a sinistra (pervinca i posti, azzurro gli eventi), la **piccola foto del posto**, il nome e, per gli eventi,
   "Fino alle 13:00 · luogo". Si vedono i primi 3 giorni, poi "Mostra tutte le N uscite"; le **uscite passate** restano in
   fondo, chiuse. Ogni uscita si apre sulla scheda del posto e ha il menu ••• (tenendo premuto, lo stesso): **Sposta**,
   **Portami lì a piedi**, **Togli dal calendario**; per gli eventi "Informazioni e biglietti". **Aggiungi** sceglie un
@@ -208,10 +208,16 @@ Zone (`Models/Zone.swift`): i quartieri di Napoli, `flegrei` e, fuori città, `e
 gli itinerari di Pulcì mettono insieme posti vicini di una stessa zona e stimano i tempi tra le tappe (a piedi, o con i
 mezzi o in auto se nei filtri hai scelto "Mezzi o auto").
 
-`Resources/events.json`: eventi con giorno e ora fissi, solo con date certe. Oggi ci sono 12 appuntamenti fino a ottobre
+`Resources/events.json`: eventi con giorno e ora fissi, solo con date certe. Oltre ai nuovi (vedi sotto), ci sono 12 appuntamenti fino a ottobre
 2027 (Immacolata alla guglia, San Gennaro a dicembre, maggio e settembre, Misteri di Procida, Supplica di Pompei, San
 Costanzo a Capri, Carmine, Sant'Anna a Ischia, Piedigrotta, San Michele a Procida): gli orari sono quelli soliti e il
-testo lo dice. Vanno aggiornati ogni anno. Ogni evento:
+testo lo dice. Vanno aggiornati ogni anno. Dal 10 dicembre 2026 ci sono anche gli eventi a Napoli (solo nel comune) di
+[Plastic Free](https://www.plasticfreeonlus.it/eventi) (filtro Comune: Napoli; la raccolta dei mozziconi al San Carlo del
+12 dicembre) e di [Open House Napoli](https://www.openhousenapoli.org) (le visite "Il Teatro tra le Mura" al Teatro romano
+di Neapolis, 6 date fino al 10 gennaio 2027), con il link alla loro pagina: in tutto 19. Un evento si vede in "Eventi in
+arrivo" e nella scheda del posto solo finché non è finito (`EventStore.upcoming`, che guarda la fine), poi l'app non lo
+propone più; resta solo nelle "Uscite passate" di chi l'aveva aggiunto. Per aggiungerne di nuovi basta un nuovo elemento
+nel file, con `placeID` se il luogo è uno dei nostri posti. Ogni evento:
 
 ```json
 {
