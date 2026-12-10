@@ -64,38 +64,42 @@ struct NearbySheet: View {
     private func list(from origin: CLLocation) -> some View {
         let farthest = places.last.map { $0.location.distance(from: origin) } ?? 0
         return List {
-            Section {
-                ForEach(places) { place in
-                    Button {
-                        onOpen(place)
-                    } label: {
-                        HStack(spacing: 12) {
-                            PlaceThumbnail(place: place, size: 44)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(place.title)
-                                    .font(.headline)
-                                    .foregroundStyle(.primary)
-                                    .lineLimit(2)
-                                Text(detail(for: place, from: origin))
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+            Group {
+                Section {
+                    ForEach(places) { place in
+                        Button {
+                            onOpen(place)
+                        } label: {
+                            HStack(spacing: 12) {
+                                PlaceThumbnail(place: place, size: 44)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(place.title)
+                                        .font(.headline)
+                                        .foregroundStyle(.primary)
+                                        .lineLimit(2)
+                                    Text(detail(for: place, from: origin))
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 4)
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                                    .accessibilityHidden(true)
                             }
-                            Spacer(minLength: 4)
-                            Image(systemName: "chevron.right")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(.tertiary)
-                                .accessibilityHidden(true)
+                            .contentShape(Rectangle())
                         }
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
+                } footer: {
+                    Text(farthest > Self.radius
+                         ? "Qui intorno non ci sono posti a piedi: questi sono i più vicini."
+                         : "I posti a circa 20 minuti a piedi da te. I tempi sono stime in linea d'aria.")
                 }
-            } footer: {
-                Text(farthest > Self.radius
-                     ? "Qui intorno non ci sono posti a piedi: questi sono i più vicini."
-                     : "I posti a circa 20 minuti a piedi da te. I tempi sono stime in linea d'aria.")
             }
+            .listRowBackground(Theme.raised)
         }
+        .themedList()
         .listStyle(.insetGrouped)
     }
 

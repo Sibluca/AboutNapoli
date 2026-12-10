@@ -2,14 +2,21 @@
 name: About Napoli
 description: Guida di Napoli con un personaggio, Pulcì; app iOS nativa che segue le Human Interface Guidelines.
 colors:
-  accent: "#C4552B"
-  accent-dark: "#D9663A"
-  accent-soft: "#FBEAE2"
+  accent: "#5650D9"
+  accent-dark: "#7D7BF5"
+  accent-soft: "#E5E3FD"
+  accent-soft-dark: "#2B2E72"
+  secondary: "#1667B8"
+  secondary-dark: "#7FC0FF"
+  surface: "#E0DEF6"
+  surface-dark: "#232A5E"
   flame: "#F08A24"
   visited: "#1F8A5B"
   visited-dark: "#34B27A"
-  ground: "#F2F2F7"
+  ground: "#ECEBFA"
+  ground-dark: "#0B1030"
   raised: "#FFFFFF"
+  raised-dark: "#171D45"
   label: "#1C1C1E"
   secondary-label: "#8A8A8E"
   separator: "#E5E5EA"
@@ -88,7 +95,7 @@ components:
 
 ## Overview
 
-Mondo nativo iOS. Struttura, navigazione e interazioni seguono le Human Interface Guidelines: tab bar sempre visibile con quattro schede (Discover, Elenco, Mappa, Ricordi; il calendario è dentro l'Elenco), pila di navigazione per la gerarchia, fogli per i compiti brevi, Liquid Glass su iOS 26 e successivi con ripiego sui materiali di sistema. Il marchio vive negli strati che la piattaforma lascia liberi: la tinta arancio mattone, la voce arrotondata di Pulcì, il movimento e soprattutto il contenuto, cioè le immagini dei luoghi.
+Mondo nativo iOS. Struttura, navigazione e interazioni seguono le Human Interface Guidelines: tab bar sempre visibile con quattro schede (Discover, Elenco, Mappa, Ricordi; il calendario è dentro l'Elenco), pila di navigazione per la gerarchia, fogli per i compiti brevi, Liquid Glass su iOS 26 e successivi con ripiego sui materiali di sistema. Il marchio vive negli strati che la piattaforma lascia liberi: i colori della Napoli disegnata in Discover (cielo, nuvole e mare, pervinca del Vesuvio), la voce arrotondata di Pulcì, il movimento e soprattutto il contenuto, cioè le immagini dei luoghi.
 
 Discover (prima "Home") è il saluto di Pulcì, non una bacheca: a tutto schermo, un personaggio davanti al golfo chiede il 5 e apre Scopri. La finestra in movimento sta nell'Elenco della Mappa: è il generatore di giri, a sorpresa o vicino a te.
 
@@ -96,25 +103,31 @@ Chiaro e scuro sono entrambi di prima classe: l'app segue l'aspetto del telefono
 
 ## Colors
 
-Strategia contenuta: neutri di sistema più una tinta. Il colore forte sta dentro le immagini dei luoghi, mai come decorazione.
+Dal 10 dicembre la palette viene dalla scena di Discover (Napoli disegnata di giorno e di notte) e segue la regola **70/20/10**: il 70% è il cielo (sfondi e riquadri), il 20% le nuvole e il mare (lavanda e azzurro), il 10% il pervinca del Vesuvio (l'unica tinta interattiva, tra l'azzurro e il viola; prima era l'arancio, poi la terracotta). Il colore forte resta dentro le immagini dei luoghi.
 
-### Primary
+### 70% Cielo (Neutral)
 
-- **Arancio mattone** (`accent`, #C4552B; al buio #D9663A, perché il testo arancio sui riquadri scuri resti leggibile, 4,8:1): unica tinta interattiva. Pulsante principale, scheda attiva della tab bar, icone di azione. È la tinta dell'app (`.tint`).
+- **Fondo** (`background`): lavanda chiarissimo #ECEBFA di giorno, il blu notte della scena #0B1030 di sera. **Riquadri** (`raised`): bianco #FFFFFF di giorno, #171D45 di sera, per card, righe e fumetti. Le liste e i moduli di sistema prendono gli stessi colori (`themedList()` e `.listRowBackground(Theme.raised)`); i fogli hanno il fondo dell'app. Testi con `label` / `secondaryLabel` di sistema.
 
-### Secondary
+### 20% Nuvole e mare (Secondary)
 
-- **Fiamma** (`flame`, #F08A24): solo per la serie di giorni (icona della fiamma, giorni fatti, raggi del batti il 5).
-- **Visitato** (`visited`, #1F8A5B; al buio #34B27A): solo per i posti visitati sulle mappe e nelle righe ("Visitato il…"), sempre insieme alla spunta. I salvati usano l'arancio mattone con il cuore.
+- **Lavanda** (`surface`, #E0DEF6; di sera #232A5E): chip, consigli di Pulcì, fumetto di "Quando ci vai?", riquadro data degli eventi, pulsanti secondari. **Bordi** (`border`, #D3D1EC; di sera #2E3670).
+- **Azzurro del mare** (`secondary`, #1667B8; di sera #7FC0FF, contrasto 4,9:1 e 9,6:1 sullo sfondo): gli eventi a orario fisso (ora e giorno nel riquadro data), le intestazioni dei giorni in "In programma" e i pallini "Vicino a me" sulla mappa. Non è mai un pulsante.
+- **Messaggi** (`toast`): pillola blu notte #161B3F (di sera #2A3170) con testo bianco.
 
-### Neutral
+### 10% Pervinca del Vesuvio (Primary)
 
-- **Fondo** (`ground`): `systemGroupedBackground`. **Superficie** (`raised`): `secondarySystemGroupedBackground`, per fumetti e righe. Testi con `label` / `secondaryLabel` di sistema. Nel codice si usano i colori semantici, così la modalità scura è pronta.
+- **Pervinca** (`accent`, #5650D9; di sera #7D7BF5): unica tinta interattiva. Pulsante principale, scheda attiva della tab bar, link, interruttori, icone di azione, pallini dei salvati. È la tinta dell'app (`.tint` e AccentColor). Contrasto: 5,0:1 sul fondo e 5,9:1 col testo bianco sopra; di sera 4,6:1 sui riquadri. Il fondo tenue (`accentSoft`) è #E5E3FD di giorno e #2B2E72 di sera.
+
+### Altri colori di stato
+
+- **Fiamma** (`flame`, #F08A24): solo per la serie di giorni (icona della fiamma, anche nel cerchio bianco di Discover, giorni fatti, raggi del batti il 5). È l'unico arancio rimasto.
+- **Visitato** (`visited`, #1F8A5B; al buio #34B27A): solo per i posti visitati sulle mappe e nelle righe ("Visitato il…"), sempre insieme alla spunta. I salvati usano il pervinca con il cuore.
 - **Velatura** (`scrim`): nero dal 38% in alto al 72% in basso sulle immagini, per rendere leggibili titoli ed etichette su qualsiasi foto.
 
 ### Named Rules
 
-- **Una sola tinta.** L'arancio mattone indica cosa si può toccare; non colora sfondi o decorazioni.
+- **Una sola tinta.** Il pervinca indica cosa si può toccare; non colora sfondi o decorazioni (il 20% lo fanno lavanda e azzurro).
 - **Sulle foto, vetro scuro.** Etichette e pulsanti sopra le immagini usano il vetro in variante scura con testo bianco.
 
 ## Typography
@@ -146,7 +159,7 @@ Angoli continui (squircle) ovunque. Finestre con immagini 30 pt, card 22 pt, con
 
 ### Buttons
 
-- **Principale**: capsula arancio mattone, testo bianco Headline, dimensione Large (`glassProminent` su iOS 26, `borderedProminent` prima).
+- **Principale**: capsula pervinca, testo bianco Headline, dimensione Large (`glassProminent` su iOS 26, `borderedProminent` prima).
 - **Pulsanti sopra le immagini**: cerchio o capsula in vetro scuro, icona bianca.
 
 ### Chips
@@ -179,7 +192,7 @@ Pagina su fondo di sistema: foto 200 pt arrotondata 22, titolo Title bold, descr
 
 ### Mappa a pallini (signature)
 
-Mappa di Apple a tutto schermo sotto le barre di vetro. Un pallino di 24 pt per posto, bordo bianco e ombra: arancio mattone con cuore (salvato), verde con spunta (visitato; vince sul salvato). Zona di tocco 44 pt. Toccando un pallino la mappa si centra (e si avvicina se è oltre 9 km) e dal pallino esce, con una molla, un riquadro foto di 132 pt arrotondato 20 con bordo bianco, nome sul fondo e punta verso il pallino; toccandolo si apre la scheda del posto. Sotto la barra di ricerca in vetro ("Cerca un posto" con "Annulla" in capsula, e il pulsante "Vicino a me"), a sinistra due icone in vetro con il numero, Salvati e Visitati: sono la legenda e il filtro. I risultati della ricerca stanno in un riquadro alto quanto serve; "Vicino a me" apre un foglio con i posti entro 1,2 km e li mostra sulla mappa con un pallino color fiamma.
+Mappa di Apple a tutto schermo sotto le barre di vetro. Un pallino di 24 pt per posto, bordo bianco e ombra: pervinca con cuore (salvato), verde con spunta (visitato; vince sul salvato). Zona di tocco 44 pt. Toccando un pallino la mappa si centra (e si avvicina se è oltre 9 km) e dal pallino esce, con una molla, un riquadro foto di 132 pt arrotondato 20 con bordo bianco, nome sul fondo e punta verso il pallino; toccandolo si apre la scheda del posto. Sotto la barra di ricerca in vetro ("Cerca un posto" con "Annulla" in capsula, e il pulsante "Vicino a me"), a sinistra due icone in vetro con il numero, Salvati e Visitati: sono la legenda e il filtro. I risultati della ricerca stanno in un riquadro alto quanto serve; "Vicino a me" apre un foglio con i posti entro 1,2 km e li mostra sulla mappa con un pallino azzurro.
 
 ### Elenco della scheda Mappa
 

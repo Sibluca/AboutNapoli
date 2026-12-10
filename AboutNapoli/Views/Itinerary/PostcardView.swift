@@ -329,7 +329,7 @@ private struct Polaroid: View {
     }
 }
 
-/// Il percorso sopra la mappa: linea arancio e tappe numerate, dove sono davvero.
+/// Il percorso sopra la mappa: linea nella tinta (pervinca) e tappe numerate, dove sono davvero.
 private struct RouteOverlay: View {
     let points: [CGPoint]
 

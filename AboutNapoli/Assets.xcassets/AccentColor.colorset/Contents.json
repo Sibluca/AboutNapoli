@@ -5,9 +5,9 @@
         "color-space": "srgb",
         "components": {
           "alpha": "1.000",
-          "blue": "0x2B",
-          "green": "0x55",
-          "red": "0xC4"
+          "blue": "0xD9",
+          "green": "0x50",
+          "red": "0x56"
         }
       },
       "idiom": "universal"
@@ -23,9 +23,9 @@
         "color-space": "srgb",
         "components": {
           "alpha": "1.000",
-          "blue": "0x3A",
-          "green": "0x66",
-          "red": "0xD9"
+          "blue": "0xF5",
+          "green": "0x7B",
+          "red": "0x7D"
         }
       },
       "idiom": "universal"

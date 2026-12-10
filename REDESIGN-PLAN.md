@@ -136,6 +136,13 @@ Richieste del team dopo il resoconto su problemi e idee, una alla volta e provat
   Vicino a me, Filtri, sei posti di partenza che cambiano a ogni visita, tappe pescate tra le tre più vicine, "Un altro
   giro" anche nel foglio. Il testo del permesso della posizione dice anche dei giri vicino a te. I posti del giorno
   restano in Scopri.
+- **Pervinca al posto dell'arancio (10 dicembre)**: la tinta interattiva diventa pervinca #5650D9 (di sera #7D7BF5),
+  tra l'azzurro e il viola; il 20% passa a lavanda + azzurro del mare #1667B8 (eventi, giorni del programma, pallini
+  "Vicino a me"). L'arancio resta solo nella fiamma della serie di giorni.
+- **Colori dalla scena di Discover, regola 70/20/10 (10 dicembre)**: 70% cielo (fondo lavanda #ECEBFA e riquadri
+  bianchi di giorno, blu notte #0B1030 e #171D45 di sera), 20% Vesuvio (lavanda #E0DEF6 per chip e consigli, pervinca
+  #4F55C4 per eventi e giorni del programma), 10% terracotta #B34A22 (tinta interattiva). Liste e fogli di sistema
+  ricolorati con `themedList()`. Contrasti del testo ≥ 4,5:1.
 - **Calendario nell'Elenco, quattro schede (10 dicembre)**: la scheda Calendario è stata tolta e le sue funzioni sono
   nell'Elenco: "In programma" (uscite giorno per giorno, Sposta/Togli/A piedi, Aggiungi, uscite passate), "Eventi in
   arrivo" e l'interruttore "Calendario dell'iPhone". Tolta la griglia del mese (`MonthGrid`, `CalendarTab`). Ordine della

@@ -10,7 +10,7 @@ struct CollectionRow: View {
             ZStack {
                 Circle()
                     .fill(badge.isUnlocked
-                          ? AnyShapeStyle(LinearGradient(colors: [Color(hex: 0xF2A774), Theme.accent], startPoint: .topLeading, endPoint: .bottomTrailing))
+                          ? AnyShapeStyle(LinearGradient(colors: [Color(hex: 0x9C9AFF), Theme.accent], startPoint: .topLeading, endPoint: .bottomTrailing))
                           : AnyShapeStyle(Theme.surface))
                 if !badge.isUnlocked {
                     Circle()

@@ -12,37 +12,41 @@ struct ItineraryFiltersView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Picker("Come ti muovi?", selection: $travel) {
-                        ForEach(ItineraryPreferences.Travel.allCases) { option in
-                            Text(option.label).tag(option)
+                Group {
+                    Section {
+                        Picker("Come ti muovi?", selection: $travel) {
+                            ForEach(ItineraryPreferences.Travel.allCases) { option in
+                                Text(option.label).tag(option)
+                            }
                         }
+                        .pickerStyle(.segmented)
+                    } header: {
+                        Text("Come ti muovi?")
+                    } footer: {
+                        Text(travel == .walking
+                             ? "Tutte le tappe a piedi, vicine tra loro."
+                             : "Le tappe più lontane le raggiungi con i mezzi o in auto, al massimo mezz'ora per tratto.")
                     }
-                    .pickerStyle(.segmented)
-                } header: {
-                    Text("Come ti muovi?")
-                } footer: {
-                    Text(travel == .walking
-                         ? "Tutte le tappe a piedi, vicine tra loro."
-                         : "Le tappe più lontane le raggiungi con i mezzi o in auto, al massimo mezz'ora per tratto.")
-                }
 
-                // Menu a tendina: tutto sta a metà schermo e dietro si vede il giro che cambia.
-                Section {
-                    Picker("Tra le tappe", selection: $spacing) {
-                        ForEach(ItineraryPreferences.Spacing.allCases) { option in
-                            Text(option.label).tag(option)
+                    // Menu a tendina: tutto sta a metà schermo e dietro si vede il giro che cambia.
+                    Section {
+                        Picker("Tra le tappe", selection: $spacing) {
+                            ForEach(ItineraryPreferences.Spacing.allCases) { option in
+                                Text(option.label).tag(option)
+                            }
                         }
-                    }
-                    Picker("Tempo", selection: $length) {
-                        ForEach(ItineraryPreferences.Length.allCases) { option in
-                            Text(option.label).tag(option)
+                        Picker("Tempo", selection: $length) {
+                            ForEach(ItineraryPreferences.Length.allCases) { option in
+                                Text(option.label).tag(option)
+                            }
                         }
+                    } footer: {
+                        Text("I tempi tengono conto delle visite e degli spostamenti.")
                     }
-                } footer: {
-                    Text("I tempi tengono conto delle visite e degli spostamenti.")
                 }
+                .listRowBackground(Theme.raised)
             }
+            .themedList()
             .tint(Theme.accent)
             .navigationTitle("Filtri degli itinerari")
             .navigationBarTitleDisplayMode(.inline)

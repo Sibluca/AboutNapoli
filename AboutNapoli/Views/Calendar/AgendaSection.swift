@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 /// "In programma" nell'Elenco, dopo i Salvati (prima era la scheda Calendario): le uscite da oggi in poi, giorno per giorno.
-/// I posti hanno l'orario scelto in arancio, gli eventi a orario fisso in arancio chiaro (fiamma).
+/// I posti hanno l'orario scelto in pervinca (`Theme.accent`), gli eventi a orario fisso in azzurro (`Theme.secondary`).
 /// "Aggiungi" sceglie un posto salvato e poi quando andarci; le uscite dei giorni passati restano in fondo, chiuse.
 /// Ogni uscita si apre sulla scheda del posto e ha il menu ••• (sposta, a piedi, informazioni, togli).
 struct AgendaSection: View {
@@ -56,7 +56,7 @@ struct AgendaSection: View {
         var color: Color {
             switch kind {
             case .place: Theme.accent
-            case .event: Theme.flame
+            case .event: Theme.secondary
             }
         }
     }
@@ -169,7 +169,7 @@ struct AgendaSection: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(DateFormatting.agendaDay(day.date))
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Calendar.current.isDateInToday(day.date) ? Theme.accent : Theme.secondaryText)
+                .foregroundStyle(Calendar.current.isDateInToday(day.date) ? Theme.accent : Theme.secondary)
                 .padding(.leading, 4)
                 .accessibilityAddTraits(.isHeader)
 

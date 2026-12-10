@@ -82,46 +82,50 @@ struct NewMemorySheet: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    photoStrip
-                } footer: {
-                    Text(stripFooter)
-                }
-
-                Section {
-                    NavigationLink {
-                        MemorySubjectPicker(
-                            selection: Binding(get: { subject }, set: { subject = $0; subjectChosen = true }),
-                            suggestions: suggestions
-                        )
-                    } label: {
-                        MemorySubjectRow(subject: subject, detail: suggestionReason)
+                Group {
+                    Section {
+                        photoStrip
+                    } footer: {
+                        Text(stripFooter)
                     }
-                } header: {
-                    Text("Dove")
-                }
 
-                Section {
-                    if spansDays {
-                        Toggle("Usa la data di ogni foto", isOn: $useOwnDates)
+                    Section {
+                        NavigationLink {
+                            MemorySubjectPicker(
+                                selection: Binding(get: { subject }, set: { subject = $0; subjectChosen = true }),
+                                suggestions: suggestions
+                            )
+                        } label: {
+                            MemorySubjectRow(subject: subject, detail: suggestionReason)
+                        }
+                    } header: {
+                        Text("Dove")
+                    }
+
+                    Section {
+                        if spansDays {
+                            Toggle("Usa la data di ogni foto", isOn: $useOwnDates)
+                                .tint(Theme.accent)
+                        }
+                        if !keepsOwnDates {
+                            DatePicker(
+                                "Giorno",
+                                selection: Binding(get: { day }, set: { day = Calendar.current.startOfDay(for: $0); dayChosen = true }),
+                                in: ...Date.now,
+                                displayedComponents: .date
+                            )
                             .tint(Theme.accent)
+                            .environment(\.locale, Locale(identifier: "it_IT"))
+                        }
+                    } header: {
+                        Text("Quando")
+                    } footer: {
+                        Text(whenFooter)
                     }
-                    if !keepsOwnDates {
-                        DatePicker(
-                            "Giorno",
-                            selection: Binding(get: { day }, set: { day = Calendar.current.startOfDay(for: $0); dayChosen = true }),
-                            in: ...Date.now,
-                            displayedComponents: .date
-                        )
-                        .tint(Theme.accent)
-                        .environment(\.locale, Locale(identifier: "it_IT"))
-                    }
-                } header: {
-                    Text("Quando")
-                } footer: {
-                    Text(whenFooter)
                 }
+                .listRowBackground(Theme.raised)
             }
+            .themedList()
             .listStyle(.insetGrouped)
             .navigationTitle("Nuovo ricordo")
             .navigationBarTitleDisplayMode(.inline)

@@ -10,7 +10,7 @@ enum PinState {
         switch self {
         case .saved: Theme.accent
         case .visited: Theme.visited
-        case .nearby: Theme.flame
+        case .nearby: Theme.secondary
         }
     }
 

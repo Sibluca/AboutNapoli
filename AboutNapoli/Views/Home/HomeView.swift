@@ -153,7 +153,7 @@ private struct StreakButton: View {
             HStack(spacing: 6) {
                 Image(systemName: count > 0 ? "flame.fill" : "trophy.fill")
                     .font(.title3)
-                    .foregroundStyle(Color(hex: 0xFB7606))
+                    .foregroundStyle(Theme.flame)
                 if count > 0 {
                     Text("\(count)")
                         .font(.headline.monospacedDigit())

@@ -32,21 +32,25 @@ struct AddToCalendarSheet: View {
                     }
                 } else {
                     List {
-                        if !unscheduled.isEmpty {
-                            Section("Da programmare") {
-                                ForEach(unscheduled) { item in row(item) }
+                        Group {
+                            if !unscheduled.isEmpty {
+                                Section("Da programmare") {
+                                    ForEach(unscheduled) { item in row(item) }
+                                }
+                            }
+                            if !scheduled.isEmpty {
+                                Section {
+                                    ForEach(scheduled) { item in row(item) }
+                                } header: {
+                                    Text("Già in calendario")
+                                } footer: {
+                                    Text("Sceglierne uno lo sposta al giorno nuovo.")
+                                }
                             }
                         }
-                        if !scheduled.isEmpty {
-                            Section {
-                                ForEach(scheduled) { item in row(item) }
-                            } header: {
-                                Text("Già in calendario")
-                            } footer: {
-                                Text("Sceglierne uno lo sposta al giorno nuovo.")
-                            }
-                        }
+                        .listRowBackground(Theme.raised)
                     }
+                    .themedList()
                     .listStyle(.insetGrouped)
                 }
             }
@@ -68,6 +72,7 @@ struct AddToCalendarSheet: View {
                     onScheduled(date)
                     dismiss()
                 }
+                .background(Theme.background)
             } label: {
                 PlaceRow(place: place, detail: item.scheduledDate.map { .scheduled($0) } ?? .subtitle)
             }

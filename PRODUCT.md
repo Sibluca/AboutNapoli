@@ -37,7 +37,7 @@ Uso in mobilità, spesso per strada, con una mano e luce variabile; momenti brev
 
 - Nome: About Napoli. Lingua: italiano.
 - Mascotte: Pulcì, Pulcinella stilizzato (cappello bianco a cono, maschera nera, camiciotto bianco con bottoni neri). Parla a schermo, in prima persona, con frasi brevi e calde ("Dammi il 5 e scopriamo posti nuovi!").
-- Colore di marca esistente: arancio mattone `#C4552B`.
+- Colore di marca: pervinca `#5650D9`, tra l'azzurro e il viola (prima arancio mattone `#C4552B`, poi terracotta `#B34A22`), dentro la palette 70/20/10 presa dalla scena di Discover: cielo lavanda / blu notte, lavanda e azzurro del mare, pervinca.
 
 ## Evidence on Hand
 

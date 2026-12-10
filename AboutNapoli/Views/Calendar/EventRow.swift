@@ -37,7 +37,7 @@ struct EventRow: View {
         VStack(spacing: 0) {
             Text(DateFormatting.weekdayShort(event.start))
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(Theme.flame)
+                .foregroundStyle(Theme.secondary)
             Text("\(Calendar.current.component(.day, from: event.start))")
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()
@@ -45,7 +45,7 @@ struct EventRow: View {
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .frame(width: 44, height: 44)
-        .background(Theme.flame.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         .accessibilityHidden(true)
     }
 

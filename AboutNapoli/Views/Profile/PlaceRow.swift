@@ -6,7 +6,7 @@ enum PlaceRowDetail {
     case subtitle
     /// "Arte · 45 min": dove la zona è già scritta sopra (i salvati raggruppati per zona).
     case categorySubtitle
-    /// "📅 sab 5 dic · 15:00" in arancio
+    /// "📅 sab 5 dic · 15:00" nella tinta (pervinca)
     case scheduled(Date)
     /// "✓ Visitato il 3 dic"
     case visited(Date)

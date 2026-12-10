@@ -17,6 +17,7 @@ struct ScheduleSheetView: View {
                 onScheduled(date)
                 dismiss()
             }
+            .background(Theme.background)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Annulla") { dismiss() }

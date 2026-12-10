@@ -46,38 +46,42 @@ struct MemorySubjectPicker: View {
 
     var body: some View {
         List {
-            if query.isEmpty {
-                if !suggestions.isEmpty {
-                    Section("Suggeriti") {
-                        ForEach(suggestions) { suggestion in
-                            row(suggestion.subject, detail: suggestion.reason)
+            Group {
+                if query.isEmpty {
+                    if !suggestions.isEmpty {
+                        Section("Suggeriti") {
+                            ForEach(suggestions) { suggestion in
+                                row(suggestion.subject, detail: suggestion.reason)
+                            }
                         }
                     }
-                }
-                if !itineraryZones.isEmpty {
-                    Section("I tuoi itinerari") {
-                        let current = itineraries
-                        ForEach(itineraryZones, id: \.self) { zone in
-                            row(.itinerary(zone), detail: current[zone]?.subtitle ?? "Giro con le tue foto")
+                    if !itineraryZones.isEmpty {
+                        Section("I tuoi itinerari") {
+                            let current = itineraries
+                            ForEach(itineraryZones, id: \.self) { zone in
+                                row(.itinerary(zone), detail: current[zone]?.subtitle ?? "Giro con le tue foto")
+                            }
                         }
                     }
-                }
-                Section {
-                    row(.city, detail: "Foto senza un posto preciso")
-                }
-                Section("Tutti i posti") {
-                    ForEach(allPlaces) { place in
+                    Section {
+                        row(.city, detail: "Foto senza un posto preciso")
+                    }
+                    Section("Tutti i posti") {
+                        ForEach(allPlaces) { place in
+                            row(.place(place.id), detail: place.zone.name)
+                        }
+                    }
+                } else if results.isEmpty {
+                    ContentUnavailableView.search(text: query)
+                } else {
+                    ForEach(results) { place in
                         row(.place(place.id), detail: place.zone.name)
                     }
                 }
-            } else if results.isEmpty {
-                ContentUnavailableView.search(text: query)
-            } else {
-                ForEach(results) { place in
-                    row(.place(place.id), detail: place.zone.name)
-                }
             }
+            .listRowBackground(Theme.raised)
         }
+        .themedList()
         .listStyle(.insetGrouped)
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Cerca un posto o una zona")
         .navigationTitle("Dove")

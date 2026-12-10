@@ -36,59 +36,63 @@ struct EditMemorySheet: View {
     var body: some View {
         NavigationStack {
             List {
-                Section {
-                    ScrollView(.horizontal) {
-                        HStack(spacing: 8) {
-                            ForEach(memories.prefix(12)) { memory in
-                                MemoryPhoto(fileName: memory.fileName)
-                                    .frame(width: 64, height: 64)
-                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                Group {
+                    Section {
+                        ScrollView(.horizontal) {
+                            HStack(spacing: 8) {
+                                ForEach(memories.prefix(12)) { memory in
+                                    MemoryPhoto(fileName: memory.fileName)
+                                        .frame(width: 64, height: 64)
+                                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                }
                             }
+                            .padding(.vertical, 4)
                         }
-                        .padding(.vertical, 4)
+                        .scrollIndicators(.hidden)
+                        .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(memories.count == 1 ? "1 foto" : "\(memories.count) foto")
                     }
-                    .scrollIndicators(.hidden)
-                    .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(memories.count == 1 ? "1 foto" : "\(memories.count) foto")
-                }
 
-                Section("Dove") {
-                    NavigationLink {
-                        MemorySubjectPicker(
-                            selection: $subject,
-                            suggestions: MemorySuggester.suggestions(
-                                coordinate: nil, day: day, store: store, visits: visits, saved: saved
+                    Section("Dove") {
+                        NavigationLink {
+                            MemorySubjectPicker(
+                                selection: $subject,
+                                suggestions: MemorySuggester.suggestions(
+                                    coordinate: nil, day: day, store: store, visits: visits, saved: saved
+                                )
                             )
-                        )
-                    } label: {
-                        MemorySubjectRow(subject: subject)
+                        } label: {
+                            MemorySubjectRow(subject: subject)
+                        }
                     }
-                }
 
-                Section {
-                    if spansDays {
-                        Toggle("Metti tutte nello stesso giorno", isOn: $sameDay)
+                    Section {
+                        if spansDays {
+                            Toggle("Metti tutte nello stesso giorno", isOn: $sameDay)
+                                .tint(Theme.accent)
+                        }
+                        if sameDay {
+                            DatePicker(
+                                "Giorno",
+                                selection: Binding(get: { day }, set: { day = Calendar.current.startOfDay(for: $0) }),
+                                in: ...Date.now,
+                                displayedComponents: .date
+                            )
                             .tint(Theme.accent)
-                    }
-                    if sameDay {
-                        DatePicker(
-                            "Giorno",
-                            selection: Binding(get: { day }, set: { day = Calendar.current.startOfDay(for: $0) }),
-                            in: ...Date.now,
-                            displayedComponents: .date
-                        )
-                        .tint(Theme.accent)
-                        .environment(\.locale, Locale(identifier: "it_IT"))
-                    }
-                } header: {
-                    Text("Quando")
-                } footer: {
-                    if spansDays && !sameDay {
-                        Text("Le foto sono di \(days.count) giorni diversi e restano ognuna nel suo giorno.")
+                            .environment(\.locale, Locale(identifier: "it_IT"))
+                        }
+                    } header: {
+                        Text("Quando")
+                    } footer: {
+                        if spansDays && !sameDay {
+                            Text("Le foto sono di \(days.count) giorni diversi e restano ognuna nel suo giorno.")
+                        }
                     }
                 }
+                .listRowBackground(Theme.raised)
             }
+            .themedList()
             .listStyle(.insetGrouped)
             .navigationTitle(memories.count == 1 ? "Modifica foto" : "Modifica ricordo")
             .navigationBarTitleDisplayMode(.inline)

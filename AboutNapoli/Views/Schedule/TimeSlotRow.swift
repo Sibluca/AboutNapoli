@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Riga "◉ Pomeriggio      15:00" con bordo arancio se selezionata.
+/// Riga "◉ Pomeriggio      15:00" con bordo pervinca (la tinta) se selezionata.
 struct TimeSlotRow: View {
     let slot: TimeSlot
     let isSelected: Bool

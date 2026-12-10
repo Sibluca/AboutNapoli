@@ -52,6 +52,7 @@ struct HistorySheetView: View {
                 .padding(.horizontal, Theme.screenMargin)
                 .padding(.vertical, 8)
             }
+            .background(Theme.background)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
