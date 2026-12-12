@@ -1,10 +1,11 @@
 import Foundation
 
-/// Formati delle date in italiano usati nell'app.
+/// Formati delle date usati nell'app, nella lingua dell'app (italiano o inglese, vedi `AppLanguage`).
+/// Gli stessi schemi funzionano nelle due lingue: "giovedì 10 dicembre" / "Thursday 10 December".
 enum DateFormatting {
     private static func string(_ date: Date, _ format: String) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "it_IT")
+        formatter.locale = AppLanguage.locale
         formatter.dateFormat = format
         return formatter.string(from: date)
     }
@@ -12,9 +13,9 @@ enum DateFormatting {
     /// "Buongiorno" / "Buon pomeriggio" / "Buonasera"
     static func greeting(now: Date = .now) -> String {
         switch Calendar.current.component(.hour, from: now) {
-        case 5..<13: "Buongiorno"
-        case 13..<18: "Buon pomeriggio"
-        default: "Buonasera"
+        case 5..<13: String(localized: "Buongiorno")
+        case 13..<18: String(localized: "Buon pomeriggio")
+        default: String(localized: "Buonasera")
         }
     }
 
@@ -24,10 +25,10 @@ enum DateFormatting {
         let rest = minutes % 60
         switch (hours, rest) {
         case (0, _): return "\(minutes) min"
-        case (1, 0): return "1 ora"
-        case (1, _): return "1 ora \(rest)"
-        case (_, 0): return "\(hours) ore"
-        default: return "\(hours) ore \(rest)"
+        case (1, 0): return String(localized: "1 ora")
+        case (1, _): return String(localized: "1 ora \(rest)")
+        case (_, 0): return String(localized: "\(hours) ore")
+        default: return String(localized: "\(hours) ore \(rest)")
         }
     }
 
@@ -37,7 +38,8 @@ enum DateFormatting {
             return "\(Int((meters / 10).rounded()) * 10) m"
         }
         let km = (meters / 100).rounded() / 10
-        return String(format: "%.1f km", km).replacingOccurrences(of: ".", with: ",")
+        let text = String(format: "%.1f km", km)
+        return AppLanguage.isEnglish ? text : text.replacingOccurrences(of: ".", with: ",")
     }
 
     /// "3 dic"
@@ -53,9 +55,9 @@ enum DateFormatting {
     /// "oggi", "ieri", "sabato 5 dicembre"
     static func relativeDay(_ date: Date, now: Date = .now) -> String {
         let calendar = Calendar.current
-        if calendar.isDate(date, inSameDayAs: now) { return "oggi" }
+        if calendar.isDate(date, inSameDayAs: now) { return String(localized: "oggi") }
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now), calendar.isDate(date, inSameDayAs: yesterday) {
-            return "ieri"
+            return String(localized: "ieri")
         }
         return string(date, "EEEE d MMMM")
     }
@@ -65,8 +67,8 @@ enum DateFormatting {
     static func agendaDay(_ date: Date) -> String {
         let calendar = Calendar.current
         let long = string(date, "EEEE d MMMM")
-        if calendar.isDateInToday(date) { return "Oggi · \(long)" }
-        if calendar.isDateInTomorrow(date) { return "Domani · \(long)" }
+        if calendar.isDateInToday(date) { return String(localized: "Oggi · \(long)") }
+        if calendar.isDateInTomorrow(date) { return String(localized: "Domani · \(long)") }
         return long.capitalizedFirstLetter
     }
 
@@ -102,8 +104,8 @@ enum DateFormatting {
     /// Chip del giorno: "Oggi", "Domani", "Sab 5"
     static func dayChip(_ date: Date) -> String {
         let calendar = Calendar.current
-        if calendar.isDateInToday(date) { return "Oggi" }
-        if calendar.isDateInTomorrow(date) { return "Domani" }
+        if calendar.isDateInToday(date) { return String(localized: "Oggi") }
+        if calendar.isDateInTomorrow(date) { return String(localized: "Domani") }
         return string(date, "EEE d").capitalizedFirstLetter
     }
 
@@ -117,9 +119,9 @@ enum DateFormatting {
         let calendar = Calendar.current
         let day: String
         if calendar.isDateInToday(date) {
-            day = "oggi"
+            day = String(localized: "oggi")
         } else if calendar.isDateInTomorrow(date) {
-            day = "domani"
+            day = String(localized: "domani")
         } else {
             day = string(date, "EEE d")
         }

@@ -20,7 +20,7 @@ struct ScheduleSheetView: View {
             .background(Theme.background)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annulla") { dismiss() }
+                    Button(String(localized: "Annulla")) { dismiss() }
                 }
             }
         }
@@ -83,7 +83,7 @@ struct ScheduleForm: View {
             VStack(alignment: .leading, spacing: 0) {
                 PlaceRow(place: place, detail: .subtitle)
 
-                sectionTitle("Giorno")
+                sectionTitle(String(localized: "Giorno"))
 
                 if isLargeType {
                     VStack(alignment: .leading, spacing: 8) { dayChips }
@@ -97,7 +97,7 @@ struct ScheduleForm: View {
 
                 if showsCalendar {
                     DatePicker(
-                        "Giorno",
+                        String(localized: "Giorno"),
                         selection: Binding(
                             get: { day },
                             set: { day = Calendar.current.startOfDay(for: $0); fixPastSlot() }
@@ -112,7 +112,7 @@ struct ScheduleForm: View {
                     .transition(.opacity.combined(with: .move(edge: .top)))
                 }
 
-                sectionTitle("Orario")
+                sectionTitle(String(localized: "Orario"))
 
                 VStack(spacing: 8) {
                     ForEach(TimeSlot.allCases) { option in
@@ -142,7 +142,7 @@ struct ScheduleForm: View {
                     .background(.bar)
             }
         }
-        .navigationTitle("Quando ci vai?")
+        .navigationTitle(String(localized: "Quando ci vai?"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: fixPastSlot)
     }
@@ -152,8 +152,8 @@ struct ScheduleForm: View {
     private var reminderPulci: some View {
         let mascot = PulciMascot(pose: .reminder)
         let note = Text(phone.isSyncOn
-                        ? "Il promemoria arriva il giorno prima e l'uscita va anche nel calendario dell'iPhone."
-                        : "Il promemoria arriva il giorno prima.")
+                        ? String(localized: "Il promemoria arriva il giorno prima e l'uscita va anche nel calendario dell'iPhone.")
+                        : String(localized: "Il promemoria arriva il giorno prima."))
             .font(.footnote)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
@@ -174,7 +174,7 @@ struct ScheduleForm: View {
         }
     }
 
-    private static let reminderLine = "Tu aggiungilo, poi te lo ricordo io!"
+    private static let reminderLine = String(localized: "Tu aggiungilo, poi te lo ricordo io!")
 
     @ViewBuilder
     private var dayChips: some View {
@@ -190,7 +190,7 @@ struct ScheduleForm: View {
                 }
             }
         }
-        DayChip(title: isQuickDay ? "Altro giorno" : DateFormatting.dayChip(day), isSelected: showsCalendar || !isQuickDay) {
+        DayChip(title: isQuickDay ? String(localized: "Altro giorno") : DateFormatting.dayChip(day), isSelected: showsCalendar || !isQuickDay) {
             withAnimation(.snappy) { showsCalendar.toggle() }
         }
     }
@@ -203,9 +203,9 @@ struct ScheduleForm: View {
                 if isSaving {
                     ProgressView()
                 } else if isLargeType {
-                    Text("Aggiungi al calendario")
+                    Text(String(localized: "Aggiungi al calendario"))
                 } else {
-                    Label("Aggiungi al calendario", systemImage: "calendar.badge.plus")
+                    Label(String(localized: "Aggiungi al calendario"), systemImage: "calendar.badge.plus")
                 }
             }
             .font(.headline)

@@ -48,8 +48,8 @@ enum BadgeCatalog {
 
         badges.append(Badge(
             id: "first",
-            title: "Prima scoperta",
-            detail: "Visita il tuo primo posto",
+            title: String(localized: "Prima scoperta"),
+            detail: String(localized: "Visita il tuo primo posto"),
             symbol: "flag.fill",
             progress: visited.count,
             goal: 1
@@ -62,8 +62,8 @@ enum BadgeCatalog {
             if category == .misteri {
                 badges.append(Badge(
                     id: "cat-misteri",
-                    title: "Tutti i misteri",
-                    detail: "Visita tutti i \(total) posti misteriosi",
+                    title: String(localized: "Tutti i misteri"),
+                    detail: String(localized: "Visita tutti i \(total) posti misteriosi"),
                     symbol: category.symbol,
                     progress: progress,
                     goal: total
@@ -73,7 +73,7 @@ enum BadgeCatalog {
                 badges.append(Badge(
                     id: "cat-\(category.rawValue)",
                     title: "\(goal) \(category.badgeNoun)",
-                    detail: "Visita \(goal) \(category.badgeNoun)",
+                    detail: String(localized: "Visita \(goal) \(category.badgeNoun)"),
                     symbol: category.symbol,
                     progress: progress,
                     goal: goal
@@ -83,8 +83,8 @@ enum BadgeCatalog {
 
         badges.append(Badge(
             id: "honorary",
-            title: "Napoletano onorario",
-            detail: "Visita 25 posti",
+            title: String(localized: "Napoletano onorario"),
+            detail: String(localized: "Visita 25 posti"),
             symbol: "star.fill",
             progress: visited.count,
             goal: min(25, places.count)

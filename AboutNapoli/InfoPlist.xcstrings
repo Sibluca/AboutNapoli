@@ -1,0 +1,70 @@
+{
+  "sourceLanguage": "it",
+  "version": "1.0",
+  "strings": {
+    "NSCalendarsFullAccessUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Napoli puts your outings in the «About Napoli» calendar on your iPhone and updates them if you move or remove them in the app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Napoli mette le tue uscite nel calendario «About Napoli» dell'iPhone e le aggiorna se le sposti o le togli nell'app."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "During a tour About Napoli uses the camera for the quick shot: the place and then you, in a photo that stays in your Memories."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durante il giro About Napoli usa la fotocamera per lo scatto al volo: il posto e subito dopo te, in una foto che resta nei tuoi Ricordi."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Napoli uses your location only while the app is open, to mark as visited the places you're really at and to plan tours and places near you."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Napoli usa la tua posizione solo mentre l'app è aperta, per segnare come visitati i posti in cui sei davvero e per prepararti giri e posti vicino a te."
+          }
+        }
+      }
+    },
+    "CFBundleDisplayName": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Napoli"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Napoli"
+          }
+        }
+      }
+    }
+  }
+}

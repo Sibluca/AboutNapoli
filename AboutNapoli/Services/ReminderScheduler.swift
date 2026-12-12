@@ -22,10 +22,10 @@ enum ReminderScheduler {
         let isDayBefore = !Calendar.current.isDate(fireDate, inSameDayAs: visitDate)
 
         let content = UNMutableNotificationContent()
-        content.title = "Pulcì ti ricorda…"
+        content.title = String(localized: "Pulcì ti ricorda…")
         content.body = isDayBefore
-            ? "Domani alle \(time) si va a \(title). Ti aspetto!"
-            : "Alle \(time) si va a \(title). È ora di prepararsi!"
+            ? String(localized: "Domani alle \(time) si va a \(title). Ti aspetto!")
+            : String(localized: "Alle \(time) si va a \(title). È ora di prepararsi!")
         content.sound = .default
 
         let components = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fireDate)

@@ -7,21 +7,21 @@ struct HiddenGemChip: View {
 
     @State private var showsInfo = false
 
-    static let explanation = "Un posto che vale la visita ma che pochi turisti conoscono. Pulcì te li propone più spesso."
+    static let explanation = String(localized: "Un posto che vale la visita ma che pochi turisti conoscono. Pulcì te li propone più spesso.")
 
     var body: some View {
         Button {
             showsInfo = true
         } label: {
-            ImageChip(title: "Gemma nascosta", symbol: "sparkles", iconOnly: iconOnly)
+            ImageChip(title: String(localized: "Gemma nascosta"), symbol: "sparkles", iconOnly: iconOnly)
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Gemma nascosta")
+        .accessibilityLabel(String(localized: "Gemma nascosta"))
         .accessibilityHint(Self.explanation)
         .popover(isPresented: $showsInfo) {
             VStack(alignment: .leading, spacing: 6) {
-                Label("Gemma nascosta", systemImage: "sparkles")
+                Label(String(localized: "Gemma nascosta"), systemImage: "sparkles")
                     .font(.headline)
                     .foregroundStyle(Theme.accent)
                 Text(Self.explanation)

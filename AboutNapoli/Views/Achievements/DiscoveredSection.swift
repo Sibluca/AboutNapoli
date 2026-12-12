@@ -14,9 +14,9 @@ struct DiscoveredSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: "Posti scoperti")
+                DetailSectionTitle(text: String(localized: "Posti scoperti"))
                 Spacer()
-                Text("\(visits.count) su \(store.places.count)")
+                Text(String(localized: "\(visits.count) su \(store.places.count)"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -24,14 +24,14 @@ struct DiscoveredSection: View {
             LocationPermissionCard()
 
             if visits.isEmpty {
-                Text("Ancora nessuna visita. Quando sarai in uno dei posti lo segno da solo con la posizione del telefono: comparirà qui e colorerà la sua zona sulla mappa.")
+                Text(String(localized: "Ancora nessuna visita. Quando sarai in uno dei posti lo segno da solo con la posizione del telefono: comparirà qui e colorerà la sua zona sulla mappa."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 ProgressView(value: Double(visitedPlaces.count), total: Double(max(store.places.count, 1)))
                     .tint(Theme.accent)
-                    .accessibilityLabel("\(visitedPlaces.count) posti scoperti su \(store.places.count)")
+                    .accessibilityLabel(String(localized: "\(visitedPlaces.count) posti scoperti su \(store.places.count)"))
 
                 VStack(spacing: 0) {
                     ForEach(visits) { visit in

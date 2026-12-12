@@ -33,7 +33,7 @@ struct PostcardView: View {
                             Image(uiImage: rendered)
                                 .resizable()
                                 .scaledToFit()
-                                .accessibilityLabel("Cartolina del giro: \(itinerary.title)")
+                                .accessibilityLabel(String(localized: "Cartolina del giro: \(itinerary.title)"))
                         } else {
                             ProgressView()
                                 .frame(height: 420)
@@ -47,7 +47,7 @@ struct PostcardView: View {
                             item: Image(uiImage: rendered),
                             preview: SharePreview(itinerary.title, image: Image(uiImage: rendered))
                         ) {
-                            Label("Condividi la cartolina", systemImage: "square.and.arrow.up")
+                            Label(String(localized: "Condividi la cartolina"), systemImage: "square.and.arrow.up")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
@@ -56,7 +56,7 @@ struct PostcardView: View {
                     }
 
                     if chosen.isEmpty {
-                        Text("Non hai ancora foto di queste tappe: scattane una con «Scatta al volo» o aggiungile dai Ricordi, e la cartolina le mostrerà.")
+                        Text(String(localized: "Non hai ancora foto di queste tappe: scattane una con «Scatta al volo» o aggiungile dai Ricordi, e la cartolina le mostrerà."))
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -67,11 +67,11 @@ struct PostcardView: View {
                 .padding(.vertical, 16)
             }
             .background(Theme.background)
-            .navigationTitle("La cartolina")
+            .navigationTitle(String(localized: "La cartolina"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Chiudi") { dismiss() }
+                    Button(String(localized: "Chiudi")) { dismiss() }
                 }
             }
             .task { await render() }
@@ -201,7 +201,7 @@ private struct PostcardCanvas: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("Saluti da Napoli")
+            Text(String(localized: "Saluti da Napoli"))
                 .font(.system(size: 30, weight: .heavy, design: .serif))
                 .italic()
                 .foregroundStyle(Theme.accent)
@@ -227,7 +227,7 @@ private struct PostcardCanvas: View {
                 // L'immagine di Apple ha già il logo "Mappe" in basso a sinistra; quando le polaroid
                 // lo coprono, il credito si ripete in alto a destra.
                 if !photos.isEmpty {
-                    Label("Mappe", systemImage: "apple.logo")
+                    Label(String(localized: "Mappe"), systemImage: "apple.logo")
                         .font(.system(size: 9, weight: .semibold))
                         .foregroundStyle(ink.opacity(0.75))
                         .padding(.horizontal, 6)
@@ -286,7 +286,7 @@ private struct PostcardCanvas: View {
     private var footer: some View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(itinerary.stops.count) tappe · \(DateFormatting.duration(itinerary.totalMinutes))")
+                Text(String(localized: "\(itinerary.stops.count) tappe · \(DateFormatting.duration(itinerary.totalMinutes))"))
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(ink)
                 Text(itinerary.stops.enumerated().prefix(5).map { "\($0.offset + 1).\u{00A0}\($0.element.title)" }.joined(separator: "  ")
@@ -299,7 +299,7 @@ private struct PostcardCanvas: View {
             VStack(spacing: 0) {
                 PulciMascot(pose: .celebrate)
                     .frame(width: 40, height: 40)
-                Text("About Napoli")
+                Text(String(localized: "About Napoli"))
                     .font(.system(size: 8, weight: .bold))
                     .foregroundStyle(ink.opacity(0.7))
             }

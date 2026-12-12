@@ -24,7 +24,7 @@ struct HistorySheetView: View {
                         }
                     }
 
-                    DetailSectionTitle(text: "La storia")
+                    DetailSectionTitle(text: String(localized: "La storia"))
 
                     Text(place.history)
                         .font(.body)
@@ -40,7 +40,7 @@ struct HistorySheetView: View {
                             dismiss()
                             onOpenDetail()
                         } label: {
-                            Label("Vedi mappa e indicazioni", systemImage: "map.fill")
+                            Label(String(localized: "Vedi mappa e indicazioni"), systemImage: "map.fill")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
@@ -61,7 +61,7 @@ struct HistorySheetView: View {
                         Image(systemName: "xmark")
                     }
                     .tint(.primary)
-                    .accessibilityLabel("Chiudi")
+                    .accessibilityLabel(String(localized: "Chiudi"))
                 }
             }
         }

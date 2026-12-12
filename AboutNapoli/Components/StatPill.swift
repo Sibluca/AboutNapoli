@@ -27,9 +27,9 @@ struct StatPill: View {
 
 #Preview {
     HStack {
-        StatPill(value: 4, label: "Salvati", symbol: "heart.fill")
-        StatPill(value: 2, label: "Visitati", symbol: "checkmark.seal.fill")
-        StatPill(value: 1, label: "Badge", symbol: "rosette")
+        StatPill(value: 4, label: String(localized: "Salvati"), symbol: "heart.fill")
+        StatPill(value: 2, label: String(localized: "Visitati"), symbol: "checkmark.seal.fill")
+        StatPill(value: 1, label: String(localized: "Badge"), symbol: "rosette")
     }
     .padding()
 }

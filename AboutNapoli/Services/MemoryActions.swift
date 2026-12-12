@@ -130,23 +130,23 @@ enum MemorySuggester {
                 .filter { $0.1 <= nearbyRadius }
                 .sorted { $0.1 < $1.1 }
                 .prefix(2)
-                .forEach { add($0.0.id, "Le foto sono state scattate qui vicino") }
+                .forEach { add($0.0.id, String(localized: "Le foto sono state scattate qui vicino")) }
         }
 
         let calendar = Calendar.current
         if let day {
             visits.filter { calendar.isDate($0.visitedAt, inSameDayAs: day) }
                 .sorted { $0.visitedAt > $1.visitedAt }
-                .forEach { add($0.placeID, "Ci sei stato quel giorno") }
+                .forEach { add($0.placeID, String(localized: "Ci sei stato quel giorno")) }
             saved.filter { $0.scheduledDate.map { calendar.isDate($0, inSameDayAs: day) } ?? false }
-                .forEach { add($0.placeID, "Era in calendario quel giorno") }
+                .forEach { add($0.placeID, String(localized: "Era in calendario quel giorno")) }
         }
 
         if let weekAgo = calendar.date(byAdding: .day, value: -7, to: now) {
             visits.filter { $0.visitedAt >= weekAgo }
                 .sorted { $0.visitedAt > $1.visitedAt }
                 .prefix(3)
-                .forEach { add($0.placeID, "Visitato \(DateFormatting.relativeDay($0.visitedAt, now: now))") }
+                .forEach { add($0.placeID, String(localized: "Visitato \(DateFormatting.relativeDay($0.visitedAt, now: now))")) }
         }
 
         return Array(result.prefix(5))

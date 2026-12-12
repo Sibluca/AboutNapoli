@@ -38,8 +38,10 @@ enum Streak {
     /// anche quando è cominciata la settimana scorsa.
     static func week(completedDays: Set<Date>, today: Date = .now, calendar: Calendar = .current) -> [WeekDay] {
         let startOfToday = calendar.startOfDay(for: today)
-        // weekday: domenica = 1, lunedì = 2, … sabato = 7
-        let letters = ["D", "L", "M", "M", "G", "V", "S"]
+        // weekday: domenica = 1, lunedì = 2, … sabato = 7. Iniziali nella lingua dell'app (D L M M G V S / S M T W T F S).
+        var symbols = Calendar(identifier: .gregorian)
+        symbols.locale = AppLanguage.locale
+        let letters = symbols.veryShortStandaloneWeekdaySymbols
         return (0..<7).reversed().compactMap { back in
             guard let date = calendar.date(byAdding: .day, value: -back, to: startOfToday) else { return nil }
             let day = calendar.startOfDay(for: date)
@@ -50,6 +52,6 @@ enum Streak {
 
     /// "1 giorno di fila", "4 giorni di fila"
     static func label(_ count: Int) -> String {
-        count == 1 ? "1 giorno di fila" : "\(count) giorni di fila"
+        count == 1 ? String(localized: "1 giorno di fila") : String(localized: "\(count) giorni di fila")
     }
 }

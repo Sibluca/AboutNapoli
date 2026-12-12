@@ -1,0 +1,22 @@
+{
+  "sourceLanguage": "it",
+  "version": "1.0",
+  "strings": {
+    "Dammi un giro vicino a me con ${applicationName}": {
+      "localizations": {
+        "en": {
+          "stringSet": {
+            "state": "translated",
+            "values": [
+              "Give me a tour near me with ${applicationName}",
+              "${applicationName}, give me a tour near me",
+              "Pulcì, give me a tour with ${applicationName}",
+              "A tour near me with ${applicationName}",
+              "What can I see near here with ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -22,6 +22,6 @@ struct PulciTipView: View {
 }
 
 #Preview {
-    PulciTipView(text: "Scorri a destra se ti piace, a sinistra per passare. I posti che ti piacciono finiscono nel tuo profilo.")
+    PulciTipView(text: String(localized: "Scorri a destra se ti piace, a sinistra per passare. I posti che ti piacciono finiscono nel tuo profilo."))
         .padding()
 }

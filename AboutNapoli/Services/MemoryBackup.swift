@@ -31,7 +31,7 @@ enum MemoryBackup {
 
         var errorDescription: String? {
             switch self {
-            case .notACopy: "In questa cartella non c'è una copia dei Ricordi (manca ricordi.json)."
+            case .notACopy: String(localized: "In questa cartella non c'è una copia dei Ricordi (manca ricordi.json).")
             }
         }
     }
@@ -51,7 +51,7 @@ enum MemoryBackup {
             let source = MemoryFiles.url(for: memory.fileName)
             guard FileManager.default.fileExists(atPath: source.path) else { continue }
             let ext = (memory.fileName as NSString).pathExtension
-            let base = "\(day.string(from: memory.takenAt)) \(safe(title(memory)))"
+            let base = String(localized: "\(day.string(from: memory.takenAt)) \(safe(title(memory)))")
             var name = "\(base).\(ext)"
             var counter = 2
             while used.contains(name) {

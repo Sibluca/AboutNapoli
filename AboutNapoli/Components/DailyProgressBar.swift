@@ -16,7 +16,7 @@ struct DailyProgressBar: View {
         }
         .animation(.easeOut(duration: 0.25), value: filled)
         .accessibilityElement()
-        .accessibilityLabel("Posto \(min(filled, total)) di \(total) di oggi")
+        .accessibilityLabel(String(localized: "Posto \(min(filled, total)) di \(total) di oggi"))
     }
 }
 

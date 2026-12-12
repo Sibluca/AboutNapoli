@@ -13,7 +13,10 @@ final class EventStore {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         do {
-            events = try decoder.decode([CityEvent].self, from: data).sorted { $0.start < $1.start }
+            let english: [String: EventTranslation] = ContentTranslations.load(resource + "_en", bundle: bundle)
+            events = try decoder.decode([CityEvent].self, from: data)
+                .map { $0.translated(english[$0.id]) }
+                .sorted { $0.start < $1.start }
         } catch {
             print("⚠️ Errore nel leggere \(resource).json: \(error)")
         }

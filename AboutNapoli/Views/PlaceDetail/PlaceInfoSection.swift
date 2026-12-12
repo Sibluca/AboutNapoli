@@ -21,31 +21,31 @@ struct PlaceInfoSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            DetailSectionTitle(text: "Info utili")
+            DetailSectionTitle(text: String(localized: "Info utili"))
 
             VStack(spacing: 0) {
-                row(symbol: "clock", title: "Orari") { hoursContent }
+                row(symbol: "clock", title: String(localized: "Orari")) { hoursContent }
                 if let entry = info?.entry {
                     divider
-                    row(symbol: "ticket", title: "Ingresso") {
+                    row(symbol: "ticket", title: String(localized: "Ingresso")) {
                         value(entryText(entry), note: info?.price)
                     }
                 }
                 if let booking = info?.booking {
                     divider
-                    row(symbol: "calendar.badge.clock", title: "Prenotazione") {
+                    row(symbol: "calendar.badge.clock", title: String(localized: "Prenotazione")) {
                         value(bookingText(booking))
                     }
                 }
                 if let wheelchair = info?.wheelchair {
                     divider
-                    row(symbol: "figure.roll", title: "Accessibilità") {
+                    row(symbol: "figure.roll", title: String(localized: "Accessibilità")) {
                         value(wheelchairText(wheelchair), note: info?.wheelchairNote)
                     }
                 }
                 if let website {
                     divider
-                    row(symbol: "safari", title: "Sito") {
+                    row(symbol: "safari", title: String(localized: "Sito")) {
                         Link(destination: website) {
                             Text(website.host(percentEncoded: false)?.replacingOccurrences(of: "www.", with: "") ?? website.absoluteString)
                                 .font(.body)
@@ -56,13 +56,13 @@ struct PlaceInfoSection: View {
                 }
                 if let phone, let url = URL(string: "tel:" + phone.filter { $0.isNumber || $0 == "+" }) {
                     divider
-                    row(symbol: "phone", title: "Telefono") {
+                    row(symbol: "phone", title: String(localized: "Telefono")) {
                         Link(destination: url) {
                             Text(phone)
                                 .font(.body)
                                 .foregroundStyle(Theme.accent)
                         }
-                        .accessibilityHint("Chiama")
+                        .accessibilityHint(String(localized: "Chiama"))
                     }
                 }
             }
@@ -96,11 +96,11 @@ struct PlaceInfoSection: View {
             value(text, note: info?.hoursNote)
         } else {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Non li abbiamo ancora verificati.")
+                Text(String(localized: "Non li abbiamo ancora verificati."))
                     .font(.body)
                     .foregroundStyle(.secondary)
                 note(info?.hoursNote)
-                appleMapsButton(title: "Vedi gli orari in Apple Mappe")
+                appleMapsButton(title: String(localized: "Vedi gli orari in Apple Mappe"))
             }
         }
     }
@@ -108,10 +108,10 @@ struct PlaceInfoSection: View {
     @ViewBuilder
     private func statusLabel(_ status: OpeningHours.Status) -> some View {
         let (text, color): (String, Color) = switch status {
-        case .open(let closesAt): ("Aperto ora · chiude alle \(OpeningHours.clock(closesAt))", Theme.visited)
-        case .opensLater(let at): ("Chiuso ora · apre alle \(OpeningHours.clock(at))", .secondary)
-        case .closedNow: ("Chiuso ora", .secondary)
-        case .closedToday: ("Oggi chiuso", Theme.accent)
+        case .open(let closesAt): (String(localized: "Aperto ora · chiude alle \(OpeningHours.clock(closesAt))"), Theme.visited)
+        case .opensLater(let at): (String(localized: "Chiuso ora · apre alle \(OpeningHours.clock(at))"), .secondary)
+        case .closedNow: (String(localized: "Chiuso ora"), .secondary)
+        case .closedToday: (String(localized: "Oggi chiuso"), Theme.accent)
         }
         Text(text)
             .font(.subheadline.weight(.semibold))
@@ -122,27 +122,27 @@ struct PlaceInfoSection: View {
 
     private func entryText(_ entry: PlaceInfo.Entry) -> String {
         switch entry {
-        case .gratuito: "Gratuito"
-        case .pagamento: "A pagamento"
-        case .offerta: "Offerta libera"
-        case .esterno: "Non visitabile all'interno"
-        case .bigliettoMezzi: "Serve il biglietto dei mezzi pubblici"
+        case .gratuito: String(localized: "Gratuito")
+        case .pagamento: String(localized: "A pagamento")
+        case .offerta: String(localized: "Offerta libera")
+        case .esterno: String(localized: "Non visitabile all'interno")
+        case .bigliettoMezzi: String(localized: "Serve il biglietto dei mezzi pubblici")
         }
     }
 
     private func bookingText(_ booking: PlaceInfo.Booking) -> String {
         switch booking {
-        case .obbligatoria: "Obbligatoria"
-        case .consigliata: "Consigliata"
-        case .nonServe: "Non serve"
+        case .obbligatoria: String(localized: "Obbligatoria")
+        case .consigliata: String(localized: "Consigliata")
+        case .nonServe: String(localized: "Non serve")
         }
     }
 
     private func wheelchairText(_ wheelchair: PlaceInfo.Wheelchair) -> String {
         switch wheelchair {
-        case .si: "Accessibile in sedia a rotelle"
-        case .inParte: "In parte accessibile"
-        case .no: "Non accessibile in sedia a rotelle"
+        case .si: String(localized: "Accessibile in sedia a rotelle")
+        case .inParte: String(localized: "In parte accessibile")
+        case .no: String(localized: "Non accessibile in sedia a rotelle")
         }
     }
 
@@ -155,18 +155,18 @@ struct PlaceInfoSection: View {
             case .ufficiale:
                 if let source = info?.sourceURL, let url = URL(string: source) {
                     Link(destination: url) {
-                        Label("Dal sito ufficiale, \(info?.checked ?? "dicembre 2026")", systemImage: "checkmark.seal")
+                        Label(String(localized: "Dal sito ufficiale, \(checkedLabel)"), systemImage: "checkmark.seal")
                     }
-                    .accessibilityHint("Apre la pagina da cui vengono i dati")
+                    .accessibilityHint(String(localized: "Apre la pagina da cui vengono i dati"))
                 }
             case .osm:
-                Label("Da OpenStreetMap (© i suoi contributori), \(info?.checked ?? "dicembre 2026")", systemImage: "map")
+                Label(String(localized: "Da OpenStreetMap (© i suoi contributori), \(checkedLabel)"), systemImage: "map")
             case .luogo, .none:
                 EmptyView()
             }
-            Text("Orari e prezzi possono cambiare: controlla prima di partire.")
+            Text(String(localized: "Orari e prezzi possono cambiare: controlla prima di partire."))
             if info?.openingHours != nil || info?.hoursText != nil {
-                appleMapsButton(title: "Orari e contatti in Apple Mappe")
+                appleMapsButton(title: String(localized: "Orari e contatti in Apple Mappe"))
             }
         }
         .font(.footnote)
@@ -249,5 +249,17 @@ private extension View {
         } else {
             self
         }
+    }
+}
+
+extension PlaceInfoSection {
+    /// "dicembre 2026" / "December 2026": il mese della verifica, nella lingua dell'app.
+    var checkedLabel: String {
+        let text = info?.checked ?? "dicembre 2026"
+        guard AppLanguage.isEnglish else { return text }
+        let months = ["gennaio": "January", "febbraio": "February", "marzo": "March", "aprile": "April", "maggio": "May",
+                      "giugno": "June", "luglio": "July", "agosto": "August", "settembre": "September",
+                      "ottobre": "October", "novembre": "November", "dicembre": "December"]
+        return months.reduce(text) { $0.replacingOccurrences(of: $1.key, with: $1.value) }
     }
 }

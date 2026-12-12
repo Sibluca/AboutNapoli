@@ -13,7 +13,7 @@ struct MapSearchBar: View {
                 Image(systemName: "magnifyingglass")
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
-                TextField("Cerca un posto", text: $query)
+                TextField(String(localized: "Cerca un posto"), text: $query)
                     .focused(isFocused)
                     .submitLabel(.search)
                     .autocorrectionDisabled()
@@ -25,7 +25,7 @@ struct MapSearchBar: View {
                             .foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Cancella la ricerca")
+                    .accessibilityLabel(String(localized: "Cancella la ricerca"))
                 }
             }
             .font(.body)
@@ -38,7 +38,7 @@ struct MapSearchBar: View {
                     query = ""
                     isFocused.wrappedValue = false
                 } label: {
-                    Text("Annulla")
+                    Text(String(localized: "Annulla"))
                         .font(.body)
                         .foregroundStyle(Theme.accent)
                         .padding(.horizontal, 14)
@@ -49,7 +49,7 @@ struct MapSearchBar: View {
                 .transition(.move(edge: .trailing).combined(with: .opacity))
             } else {
                 Button(action: onNearby) {
-                    Label("Vicino a me", systemImage: "location.fill")
+                    Label(String(localized: "Vicino a me"), systemImage: "location.fill")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.accent)
                         .padding(.horizontal, 14)
@@ -57,7 +57,7 @@ struct MapSearchBar: View {
                         .glassSurface(in: Capsule(), interactive: true)
                 }
                 .buttonStyle(.plain)
-                .accessibilityHint("Mostra i posti a pochi minuti a piedi da te")
+                .accessibilityHint(String(localized: "Mostra i posti a pochi minuti a piedi da te"))
             }
         }
         .animation(.easeInOut(duration: 0.2), value: isFocused.wrappedValue)
@@ -73,7 +73,7 @@ struct MapSearchResults: View {
     var body: some View {
         VStack(spacing: 0) {
             if results.isEmpty {
-                Text("Nessun posto con questo nome.")
+                Text(String(localized: "Nessun posto con questo nome."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -114,7 +114,7 @@ struct MapSearchResults: View {
                         if savedIDs.contains(place.id) {
                             Image(systemName: "heart.fill")
                                 .foregroundStyle(Theme.accent)
-                                .accessibilityLabel("Salvato")
+                                .accessibilityLabel(String(localized: "Salvato"))
                         }
                     }
                     .padding(.horizontal, 14)
@@ -175,7 +175,7 @@ struct PinFilterButton: View {
         .buttonStyle(.plain)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .accessibilityLabel("\(title), \(count)")
-        .accessibilityValue(isOn ? "Mostrati sulla mappa" : "Nascosti")
-        .accessibilityHint("Mostra o nasconde questi posti")
+        .accessibilityValue(isOn ? String(localized: "Mostrati sulla mappa") : String(localized: "Nascosti"))
+        .accessibilityHint(String(localized: "Mostra o nasconde questi posti"))
     }
 }

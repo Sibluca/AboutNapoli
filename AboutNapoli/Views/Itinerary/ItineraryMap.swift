@@ -91,7 +91,7 @@ struct ItineraryMapScreen: View {
                             Image(systemName: "xmark")
                         }
                         .tint(.primary)
-                        .accessibilityLabel("Chiudi")
+                        .accessibilityLabel(String(localized: "Chiudi"))
                     }
                 }
         }

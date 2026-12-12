@@ -42,7 +42,7 @@ struct ToastView: View {
                     .padding(.leading, 4)
             }
             if let undo = message.undo {
-                toastButton("Annulla", action: undo)
+                toastButton(String(localized: "Annulla"), action: undo)
                     .padding(.leading, message.actionTitle == nil ? 4 : 0)
             }
         }
@@ -73,10 +73,10 @@ struct ToastView: View {
 #Preview {
     VStack(spacing: 12) {
         ToastView(
-            message: ToastMessage(icon: "heart.fill", iconColor: Theme.accent, text: "Salvato nei tuoi posti", actionTitle: "Vedi", undo: {}),
+            message: ToastMessage(icon: "heart.fill", iconColor: Theme.accent, text: String(localized: "Salvato nei tuoi posti"), actionTitle: String(localized: "Vedi"), undo: {}),
             action: {}
         )
-        ToastView(message: ToastMessage(icon: "trash", text: "Tolto dai salvati", undo: {}))
-        ToastView(message: ToastMessage(icon: "checkmark", text: "Aggiunto al calendario · domani, 15:00"))
+        ToastView(message: ToastMessage(icon: "trash", text: String(localized: "Tolto dai salvati"), undo: {}))
+        ToastView(message: ToastMessage(icon: "checkmark", text: String(localized: "Aggiunto al calendario · domani, 15:00")))
     }
 }

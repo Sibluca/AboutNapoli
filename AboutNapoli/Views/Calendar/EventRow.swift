@@ -68,22 +68,22 @@ struct EventRow: View {
     private var status: some View {
         if isAdded {
             if typeSize.isAccessibilitySize {
-                Label("Già in calendario", systemImage: "checkmark.circle.fill")
+                Label(String(localized: "Già in calendario"), systemImage: "checkmark.circle.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Theme.visited)
             } else {
                 Image(systemName: "checkmark.circle.fill")
                     .font(.title3)
                     .foregroundStyle(Theme.visited)
-                    .accessibilityLabel("Già in calendario")
+                    .accessibilityLabel(String(localized: "Già in calendario"))
             }
         } else if let onAdd {
-            Button("Aggiungi", action: onAdd)
+            Button(String(localized: "Aggiungi"), action: onAdd)
                 .font(.subheadline.weight(.semibold))
                 .buttonStyle(.bordered)
                 .buttonBorderShape(.capsule)
                 .tint(Theme.accent)
-                .accessibilityLabel("Aggiungi \(event.title) al calendario")
+                .accessibilityLabel(String(localized: "Aggiungi \(event.title) al calendario"))
         }
     }
 }

@@ -12,8 +12,8 @@ struct ItineraryPreferences: Equatable {
 
         var label: String {
             switch self {
-            case .walking: "A piedi"
-            case .ride: "Mezzi o auto"
+            case .walking: String(localized: "A piedi")
+            case .ride: String(localized: "Mezzi o auto")
             }
         }
     }
@@ -25,7 +25,7 @@ struct ItineraryPreferences: Equatable {
         case farther = 20
 
         var id: Int { rawValue }
-        var label: String { "Fino a \(rawValue) min a piedi" }
+        var label: String { String(localized: "Fino a \(rawValue) min a piedi") }
     }
 
     /// Quanto tempo hai, in minuti (visite e spostamenti insieme).
@@ -38,9 +38,9 @@ struct ItineraryPreferences: Equatable {
 
         var label: String {
             switch self {
-            case .short: "Un paio d'ore"
-            case .half: "Mezza giornata"
-            case .full: "Una giornata"
+            case .short: String(localized: "Un paio d'ore")
+            case .half: String(localized: "Mezza giornata")
+            case .full: String(localized: "Una giornata")
             }
         }
     }

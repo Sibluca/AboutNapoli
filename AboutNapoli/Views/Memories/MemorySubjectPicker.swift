@@ -49,24 +49,24 @@ struct MemorySubjectPicker: View {
             Group {
                 if query.isEmpty {
                     if !suggestions.isEmpty {
-                        Section("Suggeriti") {
+                        Section(String(localized: "Suggeriti")) {
                             ForEach(suggestions) { suggestion in
                                 row(suggestion.subject, detail: suggestion.reason)
                             }
                         }
                     }
                     if !itineraryZones.isEmpty {
-                        Section("I tuoi itinerari") {
+                        Section(String(localized: "I tuoi itinerari")) {
                             let current = itineraries
                             ForEach(itineraryZones, id: \.self) { zone in
-                                row(.itinerary(zone), detail: current[zone]?.subtitle ?? "Giro con le tue foto")
+                                row(.itinerary(zone), detail: current[zone]?.subtitle ?? String(localized: "Giro con le tue foto"))
                             }
                         }
                     }
                     Section {
-                        row(.city, detail: "Foto senza un posto preciso")
+                        row(.city, detail: String(localized: "Foto senza un posto preciso"))
                     }
-                    Section("Tutti i posti") {
+                    Section(String(localized: "Tutti i posti")) {
                         ForEach(allPlaces) { place in
                             row(.place(place.id), detail: place.zone.name)
                         }
@@ -83,8 +83,8 @@ struct MemorySubjectPicker: View {
         }
         .themedList()
         .listStyle(.insetGrouped)
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Cerca un posto o una zona")
-        .navigationTitle("Dove")
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: String(localized: "Cerca un posto o una zona"))
+        .navigationTitle(String(localized: "Dove"))
         .navigationBarTitleDisplayMode(.inline)
     }
 

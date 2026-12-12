@@ -86,7 +86,7 @@ struct PlaceDetailView: View {
                             HiddenGemChip()
                         }
                         if visit != nil {
-                            ImageChip(title: "Visitato", symbol: "checkmark.seal.fill")
+                            ImageChip(title: String(localized: "Visitato"), symbol: "checkmark.seal.fill")
                         }
                     }
                     .padding(12)
@@ -111,10 +111,10 @@ struct PlaceDetailView: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     Label(positionLine, systemImage: "mappin.and.ellipse")
-                    Label("\(place.category.name) · visita di \(place.durationLabel)", systemImage: place.category.symbol)
+                    Label(String(localized: "\(place.category.name) · visita di \(place.durationLabel)"), systemImage: place.category.symbol)
                     if let visit {
                         // La visita la segna il telefono quando sei sul posto.
-                        Label("Ci sei stato il \(DateFormatting.shortDay(visit.visitedAt))", systemImage: "checkmark.seal.fill")
+                        Label(String(localized: "Ci sei stato il \(DateFormatting.shortDay(visit.visitedAt))"), systemImage: "checkmark.seal.fill")
                             .foregroundStyle(Theme.visited)
                     }
                 }
@@ -138,7 +138,7 @@ struct PlaceDetailView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.top, -6)
-            .accessibilityHint("Apre la foto su Wikimedia Commons")
+            .accessibilityHint(String(localized: "Apre la foto su Wikimedia Commons"))
         }
     }
 
@@ -147,14 +147,14 @@ struct PlaceDetailView: View {
         guard let meters = VisitTracker.distance(to: place, from: location.lastLocation) else {
             return place.zone.name
         }
-        return "\(place.zone.name) · a \(DateFormatting.distance(meters)) da te"
+        return String(localized: "\(place.zone.name) · a \(DateFormatting.distance(meters)) da te")
     }
 
     // MARK: - Dove si trova e Portami lì
 
     private var locationSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            DetailSectionTitle(text: "Dove si trova")
+            DetailSectionTitle(text: String(localized: "Dove si trova"))
 
             VStack(spacing: 0) {
                 // Si ingrandisce e si allontana con due dita (o doppio tocco). Niente spostamento con un dito:
@@ -170,7 +170,7 @@ struct PlaceDetailView: View {
                 .mapStyle(.standard(elevation: .flat, pointsOfInterest: .including([.publicTransport])))
                 .mapConnectionNotice()
                 .frame(height: 170)
-                .accessibilityLabel("Mappa di \(place.title)")
+                .accessibilityLabel(String(localized: "Mappa di \(place.title)"))
 
                 Button {
                     MapsLauncher.openRoute(to: routeItem)
@@ -182,7 +182,7 @@ struct PlaceDetailView: View {
                                 .foregroundStyle(.primary)
                                 .lineLimit(2)
                                 .multilineTextAlignment(.leading)
-                            Text("Apri in Mappe")
+                            Text(String(localized: "Apri in Mappe"))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -195,28 +195,28 @@ struct PlaceDetailView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Dove si trova: \(addressLine)")
-                .accessibilityHint("Apre il percorso in Apple Mappe")
+                .accessibilityLabel(String(localized: "Dove si trova: \(addressLine)"))
+                .accessibilityHint(String(localized: "Apre il percorso in Apple Mappe"))
             }
             .background(Theme.raised)
             .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
 
             // Tre modi per arrivarci: in auto a sinistra, a piedi al centro (il più usato in città), con i mezzi a destra.
             HStack(spacing: 10) {
-                travelCircle(.driving, label: "Portami lì in auto")
+                travelCircle(.driving, label: String(localized: "Portami lì in auto"))
 
                 Button {
                     MapsLauncher.openDirections(to: routeItem, mode: .walking)
                 } label: {
-                    Label("Portami lì", systemImage: "figure.walk")
+                    Label(String(localized: "Portami lì"), systemImage: "figure.walk")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                 }
                 .prominentActionStyle()
                 .controlSize(.large)
-                .accessibilityLabel("Portami lì a piedi")
+                .accessibilityLabel(String(localized: "Portami lì a piedi"))
 
-                travelCircle(.transit, label: "Portami lì con i mezzi")
+                travelCircle(.transit, label: String(localized: "Portami lì con i mezzi"))
             }
         }
     }
@@ -251,7 +251,7 @@ struct PlaceDetailView: View {
 
     private var historySection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            DetailSectionTitle(text: "La storia")
+            DetailSectionTitle(text: String(localized: "La storia"))
 
             Text(place.history)
                 .font(.body)
@@ -261,7 +261,7 @@ struct PlaceDetailView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             if place.history.count > 280 {
-                Button(isHistoryExpanded ? "Mostra meno" : "Continua a leggere") {
+                Button(isHistoryExpanded ? String(localized: "Mostra meno") : String(localized: "Continua a leggere")) {
                     withAnimation(.easeInOut(duration: 0.25)) { isHistoryExpanded.toggle() }
                 }
                 .font(.subheadline.weight(.semibold))
@@ -291,12 +291,12 @@ struct PlaceDetailView: View {
                 .symbolEffect(.bounce, value: savedEntry != nil)
         }
         .tint(Theme.accent)
-        .accessibilityLabel(savedEntry == nil ? "Salva" : "Rimuovi dai salvati")
+        .accessibilityLabel(savedEntry == nil ? String(localized: "Salva") : String(localized: "Rimuovi dai salvati"))
     }
 
     /// Togliere il cuore cancella anche l'uscita in calendario: per qualche secondo si può tornare indietro.
     private func showRemovedToast(_ removed: CalendarActions.RemovedSaved) {
-        let text = removed.scheduledDate == nil ? "Tolto dai salvati" : "Tolto dai salvati e dal calendario"
+        let text = removed.scheduledDate == nil ? String(localized: "Tolto dai salvati") : String(localized: "Tolto dai salvati e dal calendario")
         let message = ToastMessage(icon: "heart.slash", text: text, undo: {
             hideToast()
             Task { @MainActor in
@@ -354,7 +354,7 @@ struct PlaceDetailSheet: View {
                             Image(systemName: "xmark")
                         }
                         .tint(.primary)
-                        .accessibilityLabel("Chiudi")
+                        .accessibilityLabel(String(localized: "Chiudi"))
                     }
                 }
         }

@@ -7,7 +7,7 @@ struct SwipeActionButton: View {
         case pass, like
 
         var symbol: String { self == .like ? "heart.fill" : "xmark" }
-        var label: String { self == .like ? "Mi piace" : "Passo" }
+        var label: String { self == .like ? String(localized: "Mi piace") : String(localized: "Passo") }
         var size: CGFloat { self == .like ? 76 : 64 }
     }
 

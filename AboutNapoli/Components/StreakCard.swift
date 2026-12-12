@@ -10,7 +10,7 @@ struct StreakCard: View {
             HStack(spacing: 6) {
                 Image(systemName: "flame.fill")
                     .foregroundStyle(Theme.flame)
-                Text(count == 0 ? "Inizia la tua serie oggi" : Streak.label(count))
+                Text(count == 0 ? String(localized: "Inizia la tua serie oggi") : Streak.label(count))
                     .font(.headline)
                     .foregroundStyle(.primary)
             }
@@ -55,7 +55,7 @@ private struct StreakDayDot: View {
             }
         }
         .accessibilityElement()
-        .accessibilityLabel("\(DateFormatting.weekday(day.date)): \(day.isDone ? "fatto" : "non fatto")")
+        .accessibilityLabel("\(DateFormatting.weekday(day.date)): \(day.isDone ? String(localized: "fatto") : String(localized: "non fatto"))")
     }
 }
 

@@ -30,12 +30,12 @@ struct QuickShotView: View {
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
                     .padding(.horizontal, 12)
-                    .accessibilityLabel("La foto appena scattata a \(place.title)")
+                    .accessibilityLabel(String(localized: "La foto appena scattata a \(place.title)"))
             case .unavailable:
                 ContentUnavailableView(
-                    "Fotocamera non disponibile",
+                    String(localized: "Fotocamera non disponibile"),
                     systemImage: "camera.fill",
-                    description: Text("Permetti ad About Napoli di usare la fotocamera in Impostazioni, oppure aggiungi le foto dai Ricordi.")
+                    description: Text(String(localized: "Permetti ad About Napoli di usare la fotocamera in Impostazioni, oppure aggiungi le foto dai Ricordi."))
                 )
                 .foregroundStyle(.white)
             default:
@@ -44,7 +44,7 @@ struct QuickShotView: View {
                     .padding(.horizontal, 12)
                     .overlay {
                         if case .front = step {
-                            Text("Ora sorridi!")
+                            Text(String(localized: "Ora sorridi!"))
                                 .font(.title.bold())
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 22)
@@ -80,10 +80,10 @@ struct QuickShotView: View {
                     .glassSurface(in: Circle(), interactive: true)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Chiudi")
+            .accessibilityLabel(String(localized: "Chiudi"))
             Spacer()
             VStack(spacing: 2) {
-                Text("Al volo")
+                Text(String(localized: "Al volo"))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
                 Text(place.title)
@@ -104,7 +104,7 @@ struct QuickShotView: View {
             switch step {
             case .review(let image):
                 HStack(spacing: 12) {
-                    Button("Rifai") { step = .ready }
+                    Button(String(localized: "Rifai")) { step = .ready }
                         .buttonStyle(.bordered)
                         .buttonBorderShape(.capsule)
                         .controlSize(.large)
@@ -112,7 +112,7 @@ struct QuickShotView: View {
                     Button {
                         save(image)
                     } label: {
-                        Label("Salva nei Ricordi", systemImage: "checkmark")
+                        Label(String(localized: "Salva nei Ricordi"), systemImage: "checkmark")
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                     }
@@ -120,7 +120,7 @@ struct QuickShotView: View {
                     .controlSize(.large)
                 }
             case .unavailable:
-                Button("Chiudi") { dismiss() }
+                Button(String(localized: "Chiudi")) { dismiss() }
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.capsule)
                     .controlSize(.large)
@@ -149,8 +149,8 @@ struct QuickShotView: View {
         .disabled(!isReady)
         .opacity(isReady ? 1 : 0.6)
         .sensoryFeedback(.impact, trigger: isShooting)
-        .accessibilityLabel("Scatta")
-        .accessibilityHint("Scatta il posto e subito dopo te, con la fotocamera davanti")
+        .accessibilityLabel(String(localized: "Scatta"))
+        .accessibilityHint(String(localized: "Scatta il posto e subito dopo te, con la fotocamera davanti"))
     }
 
     private var isReady: Bool {

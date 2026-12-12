@@ -20,7 +20,7 @@ struct PhotoCredit: Codable, Hashable {
     var isPainting: Bool { kind == "dipinto" }
 
     /// "Foto" o "Dipinto", per l'etichetta sull'immagine.
-    var kindLabel: String { isPainting ? "Dipinto" : "Foto" }
+    var kindLabel: String { isPainting ? String(localized: "Dipinto") : String(localized: "Foto") }
 
     /// Nome breve per l'etichetta sull'immagine.
     var shortAuthor: String {
@@ -31,8 +31,8 @@ struct PhotoCredit: Codable, Hashable {
 
     /// "Foto di Mario Rossi · CC BY-SA 4.0 · colori adattati" ("Dipinto di Caravaggio · …" per i quadri)
     var fullLine: String {
-        var parts = ["\(kindLabel) di \(author)", license]
-        if edited { parts.append("colori adattati") }
+        var parts = [String(localized: "\(kindLabel) di \(author)"), license]
+        if edited { parts.append(String(localized: "colori adattati")) }
         return parts.joined(separator: " · ")
     }
 }

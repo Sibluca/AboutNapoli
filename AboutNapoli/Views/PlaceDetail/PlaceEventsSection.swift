@@ -17,7 +17,7 @@ struct PlaceEventsSection: View {
         if !events.isEmpty {
             let added = Set(scheduledEvents.map(\.eventID))
             VStack(alignment: .leading, spacing: 12) {
-                DetailSectionTitle(text: "Prossimi appuntamenti")
+                DetailSectionTitle(text: String(localized: "Prossimi appuntamenti"))
                 VStack(spacing: 0) {
                     ForEach(events) { event in
                         EventRow(event: event, isAdded: added.contains(event.id)) {

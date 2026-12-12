@@ -105,21 +105,21 @@ struct AgendaSection: View {
         let days = days
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: "In programma")
+                DetailSectionTitle(text: String(localized: "In programma"))
                 Spacer()
                 Button {
                     sheet = .add
                 } label: {
-                    Label("Aggiungi", systemImage: "plus")
+                    Label(String(localized: "Aggiungi"), systemImage: "plus")
                 }
                 .font(.subheadline.weight(.semibold))
                 .tint(Theme.accent)
                 .frame(minHeight: 44)
-                .accessibilityLabel("Aggiungi un'uscita")
+                .accessibilityLabel(String(localized: "Aggiungi un'uscita"))
             }
 
             if days.upcoming.isEmpty {
-                Text("Niente in programma. Tocca il calendario accanto a un posto salvato, o «Aggiungi», e scegli quando andarci.")
+                Text(String(localized: "Niente in programma. Tocca il calendario accanto a un posto salvato, o «Aggiungi», e scegli quando andarci."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -136,7 +136,7 @@ struct AgendaSection: View {
                     Button {
                         withAnimation(.snappy(duration: 0.3)) { showsAllUpcoming.toggle() }
                     } label: {
-                        Text(showsAllUpcoming ? "Mostra meno" : "Mostra tutte le \(count) uscite")
+                        Text(showsAllUpcoming ? String(localized: "Mostra meno") : String(localized: "Mostra tutte le \(count) uscite"))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.accent)
                             .frame(maxWidth: .infinity, minHeight: 44)
@@ -194,7 +194,7 @@ struct AgendaSection: View {
                 withAnimation(.snappy(duration: 0.3)) { showsPast.toggle() }
             } label: {
                 HStack {
-                    Text("Uscite passate")
+                    Text(String(localized: "Uscite passate"))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                     Text("\(count)")
@@ -212,8 +212,8 @@ struct AgendaSection: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityValue(showsPast ? "Aperte" : "Chiuse")
-            .accessibilityHint(showsPast ? "Nasconde le uscite passate" : "Mostra le uscite passate")
+            .accessibilityValue(showsPast ? String(localized: "Aperte") : String(localized: "Chiuse"))
+            .accessibilityHint(showsPast ? String(localized: "Nasconde le uscite passate") : String(localized: "Mostra le uscite passate"))
 
             if showsPast {
                 ForEach(past) { day in
@@ -241,7 +241,7 @@ struct AgendaSection: View {
                 } label: {
                     menuLabel
                 }
-                .accessibilityLabel("Opzioni per \(place.title)")
+                .accessibilityLabel(String(localized: "Opzioni per \(place.title)"))
             }
             .contextMenu { placeActions(item, place) }
 
@@ -249,7 +249,7 @@ struct AgendaSection: View {
             let place = event.placeID.flatMap { store.place(id: $0) }
             // Giorno e ora d'inizio sono già scritti: qui l'ora di fine e il posto.
             let until = event.end.flatMap { end in
-                Calendar.current.isDate(end, inSameDayAs: event.start) ? "Fino alle \(DateFormatting.time(end))" : nil
+                Calendar.current.isDate(end, inSameDayAs: event.start) ? String(localized: "Fino alle \(DateFormatting.time(end))") : nil
             }
             let detail = [until, place?.title ?? event.address]
                 .compactMap { $0 }
@@ -269,7 +269,7 @@ struct AgendaSection: View {
                 } label: {
                     menuLabel
                 }
-                .accessibilityLabel("Opzioni per \(event.title)")
+                .accessibilityLabel(String(localized: "Opzioni per \(event.title)"))
             }
             .contextMenu { eventActions(item, event) }
         }
@@ -317,11 +317,11 @@ struct AgendaSection: View {
 
     @ViewBuilder
     private func placeActions(_ item: SavedPlace, _ place: Place) -> some View {
-        Button("Sposta", systemImage: "calendar.badge.clock") { sheet = .move(item, place) }
-        Button("Portami lì a piedi", systemImage: "figure.walk") {
+        Button(String(localized: "Sposta"), systemImage: "calendar.badge.clock") { sheet = .move(item, place) }
+        Button(String(localized: "Portami lì a piedi"), systemImage: "figure.walk") {
             MapsLauncher.openDirections(to: place, mode: .walking)
         }
-        Button("Togli dal calendario", systemImage: "calendar.badge.minus", role: .destructive) {
+        Button(String(localized: "Togli dal calendario"), systemImage: "calendar.badge.minus", role: .destructive) {
             withAnimation { CalendarActions.unschedule(item, phone: phone) }
         }
     }
@@ -329,9 +329,9 @@ struct AgendaSection: View {
     @ViewBuilder
     private func eventActions(_ item: ScheduledEvent, _ event: CityEvent) -> some View {
         if let url = event.url {
-            Button("Informazioni e biglietti", systemImage: "safari") { openURL(url) }
+            Button(String(localized: "Informazioni e biglietti"), systemImage: "safari") { openURL(url) }
         }
-        Button("Togli dal calendario", systemImage: "calendar.badge.minus", role: .destructive) {
+        Button(String(localized: "Togli dal calendario"), systemImage: "calendar.badge.minus", role: .destructive) {
             withAnimation { CalendarActions.remove(item, context: context, phone: phone) }
         }
     }

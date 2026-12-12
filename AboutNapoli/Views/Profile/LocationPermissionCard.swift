@@ -23,7 +23,7 @@ struct LocationPermissionCard: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if !location.isAuthorized {
-                    Button(location.isDenied ? "Apri Impostazioni" : "Attiva la posizione") {
+                    Button(location.isDenied ? String(localized: "Apri Impostazioni") : String(localized: "Attiva la posizione")) {
                         if location.isDenied {
                             if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                         } else {
@@ -46,19 +46,19 @@ struct LocationPermissionCard: View {
     }
 
     private var title: String {
-        if location.isAuthorized { return "Rilevamento visite attivo" }
-        if location.isDenied { return "Posizione disattivata" }
-        return "Segna i posti in automatico"
+        if location.isAuthorized { return String(localized: "Rilevamento visite attivo") }
+        if location.isDenied { return String(localized: "Posizione disattivata") }
+        return String(localized: "Segna i posti in automatico")
     }
 
     private var message: String {
         if location.isAuthorized {
-            return "Quando sei in uno dei posti di About Napoli, lo segno come visitato. La posizione si usa solo mentre l'app è aperta."
+            return String(localized: "Quando sei in uno dei posti di About Napoli, lo segno come visitato. La posizione si usa solo mentre l'app è aperta.")
         }
         if location.isDenied {
-            return "Per segnare le visite e sbloccare i badge, consenti la posizione nelle Impostazioni."
+            return String(localized: "Per segnare le visite e sbloccare i badge, consenti la posizione nelle Impostazioni.")
         }
-        return "Con il tuo permesso uso la posizione, solo mentre l'app è aperta, per capire quando sei davvero in un posto."
+        return String(localized: "Con il tuo permesso uso la posizione, solo mentre l'app è aperta, per capire quando sei davvero in un posto.")
     }
 }
 

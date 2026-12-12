@@ -18,11 +18,11 @@ struct ScheduleButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Scegli quando andare a \(placeTitle)")
+        .accessibilityLabel(String(localized: "Scegli quando andare a \(placeTitle)"))
     }
 }
 
 #Preview {
-    ScheduleButton(placeTitle: "Cimitero delle Fontanelle") {}
+    ScheduleButton(placeTitle: String(localized: "Cimitero delle Fontanelle")) {}
         .padding()
 }

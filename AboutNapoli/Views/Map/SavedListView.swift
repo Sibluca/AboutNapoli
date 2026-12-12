@@ -46,8 +46,8 @@ struct SavedListView: View {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .zone: "Per zona"
-            case .category: "Per tipo"
+            case .zone: String(localized: "Per zona")
+            case .category: String(localized: "Per tipo")
             }
         }
     }
@@ -105,7 +105,7 @@ struct SavedListView: View {
                 savedSection
 
                 if !hasScheduledOnce && !unscheduled.isEmpty {
-                    PulciTipView(text: "Tocca il calendario accanto a un posto: scegli quando andarci e ti ricordo io di partire. Con ••• leggi la storia e apri la mappa.")
+                    PulciTipView(text: String(localized: "Tocca il calendario accanto a un posto: scegli quando andarci e ti ricordo io di partire. Con ••• leggi la storia e apri la mappa."))
                 }
             }
         }
@@ -120,14 +120,14 @@ struct SavedListView: View {
         VStack(spacing: 14) {
             PulciMascot(pose: .tip)
                 .frame(width: 96, height: 96)
-            Text("Ancora nessun posto salvato")
+            Text(String(localized: "Ancora nessun posto salvato"))
                 .font(.title3.bold())
-            Text("Metti «Mi piace» ai posti in Scopri e li ritrovi qui, pronti da mettere in calendario.")
+            Text(String(localized: "Metti «Mi piace» ai posti in Scopri e li ritrovi qui, pronti da mettere in calendario."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Vai a Scopri") { navigation.openDiscover() }
+            Button(String(localized: "Vai a Scopri")) { navigation.openDiscover() }
                 .font(.headline)
                 .tint(Theme.accent)
                 .frame(minHeight: 44)
@@ -138,13 +138,13 @@ struct SavedListView: View {
 
     private var savedSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Salvati", count: unscheduled.count)
+            sectionTitle(String(localized: "Salvati"), count: unscheduled.count)
             if unscheduled.isEmpty {
-                Text("Tutti i tuoi posti salvati sono già in programma.")
+                Text(String(localized: "Tutti i tuoi posti salvati sono già in programma."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                Picker("Raggruppa", selection: $grouping) {
+                Picker(String(localized: "Raggruppa"), selection: $grouping) {
                     ForEach(SavedGrouping.allCases) { option in
                         Text(option.title).tag(option)
                     }
@@ -194,7 +194,7 @@ struct SavedListView: View {
                                 .font(.headline)
                                 .foregroundStyle(.primary)
                         }
-                        Text(group.items.count == 1 ? "1 posto" : "\(group.items.count) posti")
+                        Text(group.items.count == 1 ? String(localized: "1 posto") : String(localized: "\(group.items.count) posti"))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -209,9 +209,9 @@ struct SavedListView: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(group.title), \(group.items.count == 1 ? "1 posto" : "\(group.items.count) posti")")
-            .accessibilityValue(isOpen ? "Aperto" : "Chiuso")
-            .accessibilityHint(isOpen ? "Nasconde i posti" : "Mostra i posti")
+            .accessibilityLabel("\(group.title), \(group.items.count == 1 ? String(localized: "1 posto") : String(localized: "\(group.items.count) posti"))")
+            .accessibilityValue(isOpen ? String(localized: "Aperto") : String(localized: "Chiuso"))
+            .accessibilityHint(isOpen ? String(localized: "Nasconde i posti") : String(localized: "Mostra i posti"))
             .accessibilityAddTraits(.isButton)
 
             if isOpen {
@@ -228,7 +228,7 @@ struct SavedListView: View {
                             if showsEverything { showsAll.remove(group.id) } else { showsAll.insert(group.id) }
                         }
                     } label: {
-                        Text(showsEverything ? "Mostra meno" : "Mostra tutti i \(all.count)")
+                        Text(showsEverything ? String(localized: "Mostra meno") : String(localized: "Mostra tutti i \(all.count)"))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.accent)
                             .frame(maxWidth: .infinity, minHeight: 48)

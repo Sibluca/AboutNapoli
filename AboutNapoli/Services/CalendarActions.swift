@@ -21,7 +21,7 @@ enum CalendarActions {
                 end: date.addingTimeInterval(TimeInterval(max(place.minutes, 30) * 60)),
                 location: "\(place.title), \(place.zone.name)",
                 coordinate: place.coordinate,
-                notes: "\(place.summary)\n\nDa About Napoli",
+                notes: String(localized: "\(place.summary)\n\nDa About Napoli"),
                 url: mapsURL(title: place.title, latitude: place.latitude, longitude: place.longitude)
             )
         }
@@ -112,7 +112,7 @@ enum CalendarActions {
                 end: date.addingTimeInterval(TimeInterval(max(place.minutes, 30) * 60)),
                 location: "\(place.title), \(place.zone.name)",
                 coordinate: place.coordinate,
-                notes: "\(place.summary)\n\nDa About Napoli",
+                notes: String(localized: "\(place.summary)\n\nDa About Napoli"),
                 url: mapsURL(title: place.title, latitude: place.latitude, longitude: place.longitude)
             )
         }
@@ -136,7 +136,7 @@ enum CalendarActions {
             end: event.endDate,
             location: location,
             coordinate: coordinate,
-            notes: "\(event.summary)\n\nDa About Napoli",
+            notes: String(localized: "\(event.summary)\n\nDa About Napoli"),
             url: event.url ?? coordinate.flatMap { mapsURL(title: event.title, latitude: $0.latitude, longitude: $0.longitude) }
         )
     }

@@ -102,7 +102,7 @@ final class PhoneCalendar {
             return calendar
         }
         let calendar = EKCalendar(for: .event, eventStore: store)
-        calendar.title = "About Napoli"
+        calendar.title = String(localized: "About Napoli")
         calendar.cgColor = UIColor(Color(hex: Theme.brandHex)).cgColor
         let sources = store.sources
         calendar.source = sources.first { $0.sourceType == .calDAV && $0.title == "iCloud" }

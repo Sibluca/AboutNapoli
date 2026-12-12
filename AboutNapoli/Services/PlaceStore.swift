@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Carica i posti da `places.json` (nel bundle dell'app).
+/// Carica i posti da `places.json` (nel bundle dell'app); in inglese con i testi di `places_en.json`.
 @Observable
 final class PlaceStore {
     private(set) var places: [Place] = []
@@ -14,7 +14,8 @@ final class PlaceStore {
             return
         }
         do {
-            load(try JSONDecoder().decode([Place].self, from: data))
+            let english: [String: PlaceTranslation] = ContentTranslations.load(resource + "_en", bundle: bundle)
+            load(try JSONDecoder().decode([Place].self, from: data).map { $0.translated(english[$0.id]) })
         } catch {
             print("⚠️ Errore nel leggere \(resource).json: \(error)")
         }

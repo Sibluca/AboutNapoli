@@ -17,8 +17,8 @@ enum PulciItineraries {
 
         var label: String {
             switch self {
-            case .surprise: "A sorpresa"
-            case .nearby: "Vicino a me"
+            case .surprise: String(localized: "A sorpresa")
+            case .nearby: String(localized: "Vicino a me")
             }
         }
     }

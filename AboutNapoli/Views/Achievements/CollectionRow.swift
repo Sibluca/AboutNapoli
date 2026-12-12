@@ -47,16 +47,16 @@ struct CollectionRow: View {
         }
         .padding(.vertical, 10)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(badge.title): \(min(badge.progress, badge.goal)) su \(badge.goal)\(badge.isUnlocked ? ", completata" : "")")
+        .accessibilityLabel(String(localized: "\(badge.title): \(min(badge.progress, badge.goal)) su \(badge.goal)\(badge.isUnlocked ? String(localized: ", completata") : "")"))
         .accessibilityHint(badge.detail)
     }
 }
 
 #Preview {
     VStack(spacing: 0) {
-        CollectionRow(badge: Badge(id: "a", title: "Prima scoperta", detail: "Visita il tuo primo posto", symbol: "flag.fill", progress: 1, goal: 1))
+        CollectionRow(badge: Badge(id: "a", title: String(localized: "Prima scoperta"), detail: String(localized: "Visita il tuo primo posto"), symbol: "flag.fill", progress: 1, goal: 1))
         Divider()
-        CollectionRow(badge: Badge(id: "b", title: "10 panorami", detail: "Visita 10 panorami", symbol: "binoculars.fill", progress: 4, goal: 10))
+        CollectionRow(badge: Badge(id: "b", title: String(localized: "10 panorami"), detail: String(localized: "Visita 10 panorami"), symbol: "binoculars.fill", progress: 4, goal: 10))
     }
     .padding()
 }

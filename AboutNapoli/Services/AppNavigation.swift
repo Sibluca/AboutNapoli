@@ -117,7 +117,7 @@ private struct AppDestinations: ViewModifier {
                 PlaceDetailView(place: place)
                     .zoomTransition(sourceID: ZoomSource.place(id), in: namespace)
             } else {
-                ContentUnavailableView("Posto non trovato", systemImage: "mappin.slash")
+                ContentUnavailableView(String(localized: "Posto non trovato"), systemImage: "mappin.slash")
             }
         case .achievements:
             AchievementsView()

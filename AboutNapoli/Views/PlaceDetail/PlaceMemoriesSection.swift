@@ -22,11 +22,11 @@ struct PlaceMemoriesSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: "I tuoi ricordi")
+                DetailSectionTitle(text: String(localized: "I tuoi ricordi"))
                 Spacer()
                 if !memories.isEmpty {
                     NavigationLink(value: album) {
-                        Text("Vedi tutte")
+                        Text(String(localized: "Vedi tutte"))
                             .font(.subheadline.weight(.semibold))
                     }
                     .tint(Theme.accent)
@@ -54,10 +54,10 @@ struct PlaceMemoriesSection: View {
                     .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Aggiungi le tue foto")
+                    Text(String(localized: "Aggiungi le tue foto"))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
-                    Text("Restano solo su questo iPhone, nei Ricordi.")
+                    Text(String(localized: "Restano solo su questo iPhone, nei Ricordi."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -83,7 +83,7 @@ struct PlaceMemoriesSection: View {
                         .background(Theme.accentSoft, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Aggiungi foto")
+                .accessibilityLabel(String(localized: "Aggiungi foto"))
 
                 ForEach(memories.prefix(12)) { memory in
                     NavigationLink(value: album) {
@@ -92,7 +92,7 @@ struct PlaceMemoriesSection: View {
                             .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Foto del \(DateFormatting.longDay(memory.takenAt))")
+                    .accessibilityLabel(String(localized: "Foto del \(DateFormatting.longDay(memory.takenAt))"))
                 }
             }
         }

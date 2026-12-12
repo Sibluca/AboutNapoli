@@ -35,13 +35,13 @@ struct AchievementsView: View {
                     )
 
                     HStack(spacing: 10) {
-                        StatPill(value: saved.count, label: "Salvati", symbol: "heart.fill")
-                        StatPill(value: visits.count, label: "Visitati", symbol: "checkmark.seal.fill")
-                        StatPill(value: zones.filter(\.isExplored).count, label: "Esplorate", symbol: "map.fill")
+                        StatPill(value: saved.count, label: String(localized: "Salvati"), symbol: "heart.fill")
+                        StatPill(value: visits.count, label: String(localized: "Visitati"), symbol: "checkmark.seal.fill")
+                        StatPill(value: zones.filter(\.isExplored).count, label: String(localized: "Esplorate"), symbol: "map.fill")
                     }
 
                     if !favorites.isEmpty {
-                        Label("Ti piacciono: " + favorites.map(\.name).joined(separator: ", "), systemImage: "heart")
+                        Label(String(localized: "Ti piacciono: ") + favorites.map(\.name).joined(separator: ", "), systemImage: "heart")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -64,7 +64,7 @@ struct AchievementsView: View {
         }
         .scrollIndicators(.hidden)
         .background(Theme.background)
-        .navigationTitle("Traguardi")
+        .navigationTitle(String(localized: "Traguardi"))
         .navigationBarTitleDisplayMode(.large)
     }
 
@@ -72,9 +72,9 @@ struct AchievementsView: View {
     private func collectionsSection(_ badges: [Badge]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: "Collezioni")
+                DetailSectionTitle(text: String(localized: "Collezioni"))
                 Spacer()
-                Text("\(badges.filter(\.isUnlocked).count) su \(badges.count)")
+                Text(String(localized: "\(badges.filter(\.isUnlocked).count) su \(badges.count)"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -104,10 +104,10 @@ struct AchievementsView: View {
                     .foregroundStyle(Theme.accent)
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("I tuoi posti salvati")
+                    Text(String(localized: "I tuoi posti salvati"))
                         .font(.headline)
                         .foregroundStyle(.primary)
-                    Text(saved.isEmpty ? "Metti «Mi piace» in Scopri" : "\(saved.count) nella scheda Mappa")
+                    Text(saved.isEmpty ? String(localized: "Metti «Mi piace» in Scopri") : String(localized: "\(saved.count) nella scheda Mappa"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }

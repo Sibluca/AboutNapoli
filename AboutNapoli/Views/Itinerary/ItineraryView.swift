@@ -65,27 +65,27 @@ struct ItineraryView: View {
                         Image(systemName: "xmark")
                     }
                     .tint(.primary)
-                    .accessibilityLabel("Chiudi")
+                    .accessibilityLabel(String(localized: "Chiudi"))
                 }
                 if another != nil {
                     ToolbarItem(placement: .topBarTrailing) {
                         Button {
                             showAnother()
                         } label: {
-                            Label("Un altro giro", systemImage: "shuffle")
+                            Label(String(localized: "Un altro giro"), systemImage: "shuffle")
                         }
                         .tint(.primary)
-                        .accessibilityHint("Pulcì prepara un giro diverso")
+                        .accessibilityHint(String(localized: "Pulcì prepara un giro diverso"))
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showsFilters = true
                     } label: {
-                        Label("Filtri", systemImage: "slider.horizontal.3")
+                        Label(String(localized: "Filtri"), systemImage: "slider.horizontal.3")
                     }
                     .tint(.primary)
-                    .accessibilityHint("Come ti muovi, distanza tra le tappe e durata del giro")
+                    .accessibilityHint(String(localized: "Come ti muovi, distanza tra le tappe e durata del giro"))
                 }
             }
             .sheet(item: $detailPlace) { place in
@@ -121,7 +121,7 @@ struct ItineraryView: View {
                 if let savedPhotos {
                     ToastView(message: ToastMessage(
                         icon: "checkmark",
-                        text: savedPhotos == 1 ? "1 foto salvata nei Ricordi" : "\(savedPhotos) foto salvate nei Ricordi"
+                        text: savedPhotos == 1 ? String(localized: "1 foto salvata nei Ricordi") : String(localized: "\(savedPhotos) foto salvate nei Ricordi")
                     ))
                     .padding(.bottom, 12)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -152,7 +152,7 @@ struct ItineraryView: View {
                     .accessibilityAddTraits(.isHeader)
             }
 
-            Text("Te lo propone Pulcì: \(itinerary.subtitle), \(itinerary.travelSummary).")
+            Text(String(localized: "Te lo propone Pulcì: \(itinerary.subtitle), \(itinerary.travelSummary)."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -179,19 +179,19 @@ struct ItineraryView: View {
             Button {
                 showsTour = true
             } label: {
-                Label("Inizia il giro", systemImage: "figure.walk.motion")
+                Label(String(localized: "Inizia il giro"), systemImage: "figure.walk.motion")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
             }
             .prominentActionStyle()
             .controlSize(.large)
-            .accessibilityHint("Segni le tappe fatte e vedi quanto manca alla prossima")
+            .accessibilityHint(String(localized: "Segni le tappe fatte e vedi quanto manca alla prossima"))
 
             addPhotosButton
 
             Text(itinerary.hasRides
-                 ? "I tempi sono stime: tocca un tratto con i mezzi o in auto per vederlo in Apple Mappe."
-                 : "I tempi a piedi sono stime: Apple Mappe ti darà il percorso preciso.")
+                 ? String(localized: "I tempi sono stime: tocca un tratto con i mezzi o in auto per vederlo in Apple Mappe.")
+                 : String(localized: "I tempi a piedi sono stime: Apple Mappe ti darà il percorso preciso."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -203,10 +203,10 @@ struct ItineraryView: View {
             PulciMascot(pose: .search)
                 .frame(width: 120, height: 120)
                 .accessibilityHidden(true)
-            Text("Nessun giro con questi filtri")
+            Text(String(localized: "Nessun giro con questi filtri"))
                 .font(.title3.bold())
                 .multilineTextAlignment(.center)
-            Text("Qui le tappe sono troppo lontane o il tempo non basta. Prova con più tempo, tappe un po' più distanti o con i mezzi.")
+            Text(String(localized: "Qui le tappe sono troppo lontane o il tempo non basta. Prova con più tempo, tappe un po' più distanti o con i mezzi."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -214,7 +214,7 @@ struct ItineraryView: View {
             Button {
                 showsFilters = true
             } label: {
-                Label("Cambia i filtri", systemImage: "slider.horizontal.3")
+                Label(String(localized: "Cambia i filtri"), systemImage: "slider.horizontal.3")
                     .font(.headline)
                     .padding(.horizontal, 8)
             }
@@ -230,7 +230,7 @@ struct ItineraryView: View {
         Button {
             showsPicker = true
         } label: {
-            Label("Aggiungi foto del giro", systemImage: "photo.badge.plus")
+            Label(String(localized: "Aggiungi foto del giro"), systemImage: "photo.badge.plus")
                 .font(.headline)
                 .frame(maxWidth: .infinity)
         }
@@ -253,7 +253,7 @@ struct ItineraryView: View {
     private func legRow(_ leg: ItineraryLeg, from origin: Place, to destination: Place) -> some View {
         switch leg.mode {
         case .walking:
-            Label("\(leg.minutes) min a piedi", systemImage: "figure.walk")
+            Label(String(localized: "\(leg.minutes) min a piedi"), systemImage: "figure.walk")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.leading, 40)
@@ -264,7 +264,7 @@ struct ItineraryView: View {
             } label: {
                 HStack(spacing: 6) {
                     Label(
-                        "circa \(DateFormatting.duration(leg.minutes)) con i mezzi o in auto · \(DateFormatting.distance(leg.meters))",
+                        String(localized: "circa \(DateFormatting.duration(leg.minutes)) con i mezzi o in auto · \(DateFormatting.distance(leg.meters))"),
                         systemImage: "car.fill"
                     )
                     Image(systemName: "arrow.up.right")
@@ -278,8 +278,8 @@ struct ItineraryView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Da \(origin.title) a \(destination.title): circa \(DateFormatting.duration(leg.minutes)) con i mezzi o in auto")
-            .accessibilityHint("Apre il percorso in Apple Mappe")
+            .accessibilityLabel(String(localized: "Da \(origin.title) a \(destination.title): circa \(DateFormatting.duration(leg.minutes)) con i mezzi o in auto"))
+            .accessibilityHint(String(localized: "Apre il percorso in Apple Mappe"))
         }
     }
 
@@ -300,7 +300,7 @@ struct ItineraryView: View {
                 }
                 .buttonStyle(.plain)
                 .padding(8)
-                .accessibilityLabel("Mappa a tutto schermo")
+                .accessibilityLabel(String(localized: "Mappa a tutto schermo"))
             }
     }
 }

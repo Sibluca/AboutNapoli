@@ -33,66 +33,66 @@ enum Zone: String, Codable, CaseIterable, Identifiable {
     /// "Rione Sanità"
     var name: String {
         switch self {
-        case .sanita: "Rione Sanità"
-        case .centro: "Centro storico"
-        case .toledo: "Toledo e Quartieri"
-        case .pizzofalcone: "Pizzofalcone e Santa Lucia"
-        case .chiaia: "Chiaia e Mergellina"
-        case .posillipo: "Posillipo"
-        case .vomero: "Vomero"
-        case .capodimonte: "Capodimonte"
-        case .porto: "Porto e Mercato"
-        case .flegrei: "Campi Flegrei"
-        case .ercolano: "Ercolano e Miglio d'Oro"
-        case .vesuvio: "Vesuvio"
-        case .pompei: "Pompei e dintorni"
-        case .procida: "Procida"
-        case .ischia: "Ischia"
-        case .capri: "Capri"
+        case .sanita: String(localized: "Rione Sanità")
+        case .centro: String(localized: "Centro storico")
+        case .toledo: String(localized: "Toledo e Quartieri")
+        case .pizzofalcone: String(localized: "Pizzofalcone e Santa Lucia")
+        case .chiaia: String(localized: "Chiaia e Mergellina")
+        case .posillipo: String(localized: "Posillipo")
+        case .vomero: String(localized: "Vomero")
+        case .capodimonte: String(localized: "Capodimonte")
+        case .porto: String(localized: "Porto e Mercato")
+        case .flegrei: String(localized: "Campi Flegrei")
+        case .ercolano: String(localized: "Ercolano e Miglio d'Oro")
+        case .vesuvio: String(localized: "Vesuvio")
+        case .pompei: String(localized: "Pompei e dintorni")
+        case .procida: String(localized: "Procida")
+        case .ischia: String(localized: "Ischia")
+        case .capri: String(localized: "Capri")
         }
     }
 
     /// "alla Sanità" → "Mezza giornata alla Sanità"
     var inPhrase: String {
         switch self {
-        case .sanita: "alla Sanità"
-        case .centro: "nel Centro storico"
-        case .toledo: "tra Toledo e i Quartieri"
-        case .pizzofalcone: "a Pizzofalcone e Santa Lucia"
-        case .chiaia: "tra Chiaia e Mergellina"
-        case .posillipo: "a Posillipo"
-        case .vomero: "al Vomero"
-        case .capodimonte: "a Capodimonte"
-        case .porto: "tra Porto e Mercato"
-        case .flegrei: "nei Campi Flegrei"
-        case .ercolano: "tra Ercolano e il Miglio d'Oro"
-        case .vesuvio: "sul Vesuvio"
-        case .pompei: "a Pompei e dintorni"
-        case .procida: "a Procida"
-        case .ischia: "a Ischia"
-        case .capri: "a Capri"
+        case .sanita: String(localized: "alla Sanità")
+        case .centro: String(localized: "nel Centro storico")
+        case .toledo: String(localized: "tra Toledo e i Quartieri")
+        case .pizzofalcone: String(localized: "a Pizzofalcone e Santa Lucia")
+        case .chiaia: String(localized: "tra Chiaia e Mergellina")
+        case .posillipo: String(localized: "a Posillipo")
+        case .vomero: String(localized: "al Vomero")
+        case .capodimonte: String(localized: "a Capodimonte")
+        case .porto: String(localized: "tra Porto e Mercato")
+        case .flegrei: String(localized: "nei Campi Flegrei")
+        case .ercolano: String(localized: "tra Ercolano e il Miglio d'Oro")
+        case .vesuvio: String(localized: "sul Vesuvio")
+        case .pompei: String(localized: "a Pompei e dintorni")
+        case .procida: String(localized: "a Procida")
+        case .ischia: String(localized: "a Ischia")
+        case .capri: String(localized: "a Capri")
         }
     }
 
     /// "della Sanità" → "Esploratore della Sanità"
     var ofPhrase: String {
         switch self {
-        case .sanita: "della Sanità"
-        case .centro: "del Centro storico"
-        case .toledo: "di Toledo"
-        case .pizzofalcone: "di Pizzofalcone"
-        case .chiaia: "di Chiaia"
-        case .posillipo: "di Posillipo"
-        case .vomero: "del Vomero"
-        case .capodimonte: "di Capodimonte"
-        case .porto: "del Porto"
-        case .flegrei: "dei Campi Flegrei"
-        case .ercolano: "di Ercolano"
-        case .vesuvio: "del Vesuvio"
-        case .pompei: "di Pompei"
-        case .procida: "di Procida"
-        case .ischia: "di Ischia"
-        case .capri: "di Capri"
+        case .sanita: String(localized: "della Sanità")
+        case .centro: String(localized: "del Centro storico")
+        case .toledo: String(localized: "di Toledo")
+        case .pizzofalcone: String(localized: "di Pizzofalcone")
+        case .chiaia: String(localized: "di Chiaia")
+        case .posillipo: String(localized: "di Posillipo")
+        case .vomero: String(localized: "del Vomero")
+        case .capodimonte: String(localized: "di Capodimonte")
+        case .porto: String(localized: "del Porto")
+        case .flegrei: String(localized: "dei Campi Flegrei")
+        case .ercolano: String(localized: "di Ercolano")
+        case .vesuvio: String(localized: "del Vesuvio")
+        case .pompei: String(localized: "di Pompei")
+        case .procida: String(localized: "di Procida")
+        case .ischia: String(localized: "di Ischia")
+        case .capri: String(localized: "di Capri")
         }
     }
 }

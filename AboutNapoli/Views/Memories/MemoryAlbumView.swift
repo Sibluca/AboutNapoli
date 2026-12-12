@@ -32,10 +32,10 @@ struct MemoryAlbumView: View {
     }
 
     private var summary: String {
-        let count = memories.count == 1 ? "1 foto" : "\(memories.count) foto"
+        let count = memories.count == 1 ? String(localized: "1 foto") : String(localized: "\(memories.count) foto")
         if let day = key.day { return "\(DateFormatting.longDay(day)) · \(count)" }
         let days = daySections.count
-        return days == 1 ? count : "\(count) in \(days) giorni"
+        return days == 1 ? count : String(localized: "\(count) in \(days) giorni")
     }
 
     var body: some View {
@@ -64,7 +64,7 @@ struct MemoryAlbumView: View {
         .background(Theme.background)
         .overlay {
             if memories.isEmpty {
-                ContentUnavailableView("Nessuna foto", systemImage: "photo", description: Text("Le foto di questo ricordo non ci sono più."))
+                ContentUnavailableView(String(localized: "Nessuna foto"), systemImage: "photo", description: Text("Le foto di questo ricordo non ci sono più."))
             }
         }
         // Come nella scheda del posto: barra vuota e nome intero nella pagina (i nomi lunghi non entrano nel titolo grande).
@@ -84,20 +84,20 @@ struct MemoryAlbumView: View {
                 } label: {
                     Image(systemName: "plus")
                 }
-                .accessibilityLabel("Aggiungi foto a questo ricordo")
+                .accessibilityLabel(String(localized: "Aggiungi foto a questo ricordo"))
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
-                    Button("Modifica posto e giorno", systemImage: "pencil") {
+                    Button(String(localized: "Modifica posto e giorno"), systemImage: "pencil") {
                         editing = MemoryEditTarget(memories: memories)
                     }
-                    Button("Elimina il ricordo", systemImage: "trash", role: .destructive) {
+                    Button(String(localized: "Elimina il ricordo"), systemImage: "trash", role: .destructive) {
                         confirmsDeleteAll = true
                     }
                 } label: {
                     Image(systemName: "ellipsis")
                 }
-                .accessibilityLabel("Altre azioni")
+                .accessibilityLabel(String(localized: "Altre azioni"))
                 .disabled(memories.isEmpty)
             }
         }
@@ -110,23 +110,23 @@ struct MemoryAlbumView: View {
             EditMemorySheet(memories: target.memories)
         }
         .confirmationDialog(
-            "Eliminare la foto?",
+            String(localized: "Eliminare la foto?"),
             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
             titleVisibility: .visible,
             presenting: pendingDelete
         ) { memory in
-            Button("Elimina foto", role: .destructive) {
+            Button(String(localized: "Elimina foto"), role: .destructive) {
                 withAnimation { MemoryActions.delete([memory], context: context) }
             }
         } message: { _ in
-            Text("Sparisce da About Napoli. Se è anche in Foto, lì resta.")
+            Text(String(localized: "Sparisce da About Napoli. Se è anche in Foto, lì resta."))
         }
-        .confirmationDialog("Eliminare il ricordo?", isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
-            Button(memories.count == 1 ? "Elimina 1 foto" : "Elimina \(memories.count) foto", role: .destructive) {
+        .confirmationDialog(String(localized: "Eliminare il ricordo?"), isPresented: $confirmsDeleteAll, titleVisibility: .visible) {
+            Button(memories.count == 1 ? String(localized: "Elimina 1 foto") : String(localized: "Elimina \(memories.count) foto"), role: .destructive) {
                 MemoryActions.delete(memories, context: context)
             }
         } message: {
-            Text("Le foto spariscono da About Napoli. Quelle in Foto restano.")
+            Text(String(localized: "Le foto spariscono da About Napoli. Quelle in Foto restano."))
         }
     }
 
@@ -148,7 +148,7 @@ struct MemoryAlbumView: View {
                     HStack(spacing: 12) {
                         PlaceThumbnail(place: place, size: 40)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Scheda del posto")
+                            Text(String(localized: "Scheda del posto"))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.primary)
                             Text(place.subtitle)
@@ -185,17 +185,17 @@ struct MemoryAlbumView: View {
                 .zoomTransitionSource(id: memory.id, in: photoZoom)
                 .contextMenu {
                     ShareLink(item: MemoryFiles.url(for: memory.fileName)) {
-                        Label("Condividi", systemImage: "square.and.arrow.up")
+                        Label(String(localized: "Condividi"), systemImage: "square.and.arrow.up")
                     }
-                    Button("Modifica posto e giorno", systemImage: "pencil") {
+                    Button(String(localized: "Modifica posto e giorno"), systemImage: "pencil") {
                         editing = MemoryEditTarget(memories: [memory])
                     }
-                    Button("Elimina", systemImage: "trash", role: .destructive) {
+                    Button(String(localized: "Elimina"), systemImage: "trash", role: .destructive) {
                         pendingDelete = memory
                     }
                 }
-                .accessibilityLabel("Foto \(index + 1) di \(items.count)")
-                .accessibilityHint("Apre la foto a tutto schermo")
+                .accessibilityLabel(String(localized: "Foto \(index + 1) di \(items.count)"))
+                .accessibilityHint(String(localized: "Apre la foto a tutto schermo"))
             }
         }
     }

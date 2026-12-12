@@ -71,8 +71,8 @@ struct PulciHighFive: View {
             }
             .buttonStyle(.plain)
             .disabled(isWaiting)
-            .accessibilityLabel("Batti il 5 a Pulcì")
-            .accessibilityHint("Apre Scopri: scorri i posti a destra se ti piacciono, a sinistra per passare")
+            .accessibilityLabel(String(localized: "Batti il 5 a Pulcì"))
+            .accessibilityHint(String(localized: "Apre Scopri: scorri i posti a destra se ti piacciono, a sinistra per passare"))
             .zoomSource(.today, in: zoomNamespace)
             .position(palm)
 
@@ -293,7 +293,7 @@ private struct BubbleShape: Shape {
 
 #Preview {
     GeometryReader { proxy in
-        PulciHighFive(message: "Dammi il 5 e scopriamo posti nuovi!", onHighFive: {},
+        PulciHighFive(message: String(localized: "Dammi il 5 e scopriamo posti nuovi!"), onHighFive: {},
                       frame: PulciHighFive.frame(filling: proxy.size))
     }
         .padding()

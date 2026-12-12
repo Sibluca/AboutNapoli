@@ -11,9 +11,9 @@ enum TravelMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .driving: "In auto"
-        case .walking: "A piedi"
-        case .transit: "Con i mezzi"
+        case .driving: String(localized: "In auto")
+        case .walking: String(localized: "A piedi")
+        case .transit: String(localized: "Con i mezzi")
         }
     }
 

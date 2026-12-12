@@ -34,7 +34,7 @@ struct PlaceCardView: View {
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.window, style: .continuous))
         .shadow(color: .black.opacity(0.10), radius: 20, y: 10)
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Tocca due volte per aprire la scheda del posto")
+        .accessibilityHint(String(localized: "Tocca due volte per aprire la scheda del posto"))
     }
 
     /// Etichette sulla foto. Se non c'è spazio per entrambe, "Gemma nascosta" resta solo come icona.
@@ -120,7 +120,7 @@ private struct ChipLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         if iconOnly {
             configuration.icon
-                .accessibilityLabel(Text("Gemma nascosta"))
+                .accessibilityLabel(Text(String(localized: "Gemma nascosta")))
         } else {
             HStack(spacing: 6) {
                 configuration.icon
@@ -156,7 +156,7 @@ struct SwipeFeedback: View {
 
 #Preview {
     if let place = PreviewData.store.places.first {
-        PlaceCardView(place: place, reason: "Ti piacciono i misteri", distance: "a 1,2 km", swipeProgress: 0)
+        PlaceCardView(place: place, reason: String(localized: "Ti piacciono i misteri"), distance: String(localized: "a 1,2 km"), swipeProgress: 0)
             .frame(height: 520)
             .padding()
             .background(Theme.background)

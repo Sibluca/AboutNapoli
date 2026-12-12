@@ -26,6 +26,7 @@ struct ListTab: View {
                     AgendaSection(onScheduled: showScheduledToast)
                     CityEventsSection(onAdded: showScheduledToast)
                     PhoneCalendarSection()
+                    AppLanguageSection()
                 }
                 .padding(.horizontal, Theme.screenMargin)
                 .padding(.top, 8)
@@ -33,7 +34,7 @@ struct ListTab: View {
             }
             .scrollIndicators(.hidden)
             .background(Theme.background)
-            .navigationTitle("Elenco")
+            .navigationTitle(String(localized: "Elenco"))
             .appDestinations(zoom: zoom)
             .overlay(alignment: .bottom) {
                 if let toast {
@@ -46,12 +47,12 @@ struct ListTab: View {
     }
 
     private func showScheduledToast(_ date: Date) {
-        showToast(ToastMessage(icon: "checkmark", text: "Aggiunto al calendario · \(DateFormatting.toast(date))"))
+        showToast(ToastMessage(icon: "checkmark", text: String(localized: "Aggiunto al calendario · \(DateFormatting.toast(date))")))
     }
 
     /// "Tolto dai salvati · Annulla": il posto torna con la sua uscita in calendario.
     private func showRemovedToast(_ removed: CalendarActions.RemovedSaved) {
-        let text = removed.scheduledDate == nil ? "Tolto dai salvati" : "Tolto dai salvati e dal calendario"
+        let text = removed.scheduledDate == nil ? String(localized: "Tolto dai salvati") : String(localized: "Tolto dai salvati e dal calendario")
         showToast(ToastMessage(icon: "trash", text: text, undo: {
             withAnimation(.easeOut(duration: 0.2)) { toast = nil }
             Task { @MainActor in

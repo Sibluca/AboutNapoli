@@ -21,7 +21,7 @@ struct PlaceArtwork: View {
     private var attribution: String? {
         guard image != nil, showsAttribution else { return nil }
         if let credit { return "\(credit.kindLabel): \(credit.shortAuthor)" }
-        return isLookAround ? "Look Around · Mappe" : nil
+        return isLookAround ? String(localized: "Look Around · Mappe") : nil
     }
 
     var body: some View {

@@ -77,25 +77,25 @@ struct TourView: View {
                 .padding(.vertical, 8)
             }
             .background(Theme.background)
-            .navigationTitle("Sto girando")
+            .navigationTitle(String(localized: "Sto girando"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Fine") { dismiss() }
-                        .accessibilityHint("Le tappe fatte restano segnate per oggi")
+                    Button(String(localized: "Fine")) { dismiss() }
+                        .accessibilityHint(String(localized: "Le tappe fatte restano segnate per oggi"))
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showsPostcard = true
                     } label: {
-                        Label("Cartolina", systemImage: "rectangle.portrait.on.rectangle.portrait.angled")
+                        Label(String(localized: "Cartolina"), systemImage: "rectangle.portrait.on.rectangle.portrait.angled")
                     }
-                    .accessibilityHint("La cartolina del giro con le tue foto, da condividere")
+                    .accessibilityHint(String(localized: "La cartolina del giro con le tue foto, da condividere"))
                 }
             }
             .fullScreenCover(item: $shotPlace) { place in
                 QuickShotView(place: place) {
-                    show(ToastMessage(icon: "camera.fill", text: "Foto salvata nei Ricordi"))
+                    show(ToastMessage(icon: "camera.fill", text: String(localized: "Foto salvata nei Ricordi")))
                 }
             }
             .sheet(item: $detailPlace) { place in
@@ -129,8 +129,8 @@ struct TourView: View {
                 }
             }
             .accessibilityElement()
-            .accessibilityLabel("\(done.count) tappe fatte su \(itinerary.stops.count)")
-            Text(currentIndex.map { "Tappa \($0 + 1) di \(itinerary.stops.count)" } ?? "Tutte le \(itinerary.stops.count) tappe fatte")
+            .accessibilityLabel(String(localized: "\(done.count) tappe fatte su \(itinerary.stops.count)"))
+            Text(currentIndex.map { String(localized: "Tappa \($0 + 1) di \(itinerary.stops.count)") } ?? String(localized: "Tutte le \(itinerary.stops.count) tappe fatte"))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -147,7 +147,7 @@ struct TourView: View {
                 HStack(spacing: 14) {
                     PlaceThumbnail(place: place, size: 64)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(isHere ? "Sei qui" : (index == 0 ? "Prima tappa" : "Prossima tappa"))
+                        Text(isHere ? String(localized: "Sei qui") : (index == 0 ? String(localized: "Prima tappa") : String(localized: "Prossima tappa")))
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(isHere ? Theme.visited : Theme.accent)
                         Text(place.title)
@@ -168,14 +168,14 @@ struct TourView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Apre la scheda del posto")
+            .accessibilityHint(String(localized: "Apre la scheda del posto"))
 
             if isHere {
                 if QuickShotCamera.isAvailable {
                     Button {
                         shotPlace = place
                     } label: {
-                        Label("Scatta al volo", systemImage: "camera.fill")
+                        Label(String(localized: "Scatta al volo"), systemImage: "camera.fill")
                             .font(.headline)
                             .frame(maxWidth: .infinity)
                     }
@@ -190,7 +190,7 @@ struct TourView: View {
                         MapsLauncher.openDirections(to: place, mode: .walking)
                     }
                 } label: {
-                    Label("Portami lì", systemImage: "figure.walk")
+                    Label(String(localized: "Portami lì"), systemImage: "figure.walk")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                 }
@@ -203,7 +203,7 @@ struct TourView: View {
                     Button {
                         shotPlace = place
                     } label: {
-                        Label("Scatta", systemImage: "camera")
+                        Label(String(localized: "Scatta"), systemImage: "camera")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
@@ -214,7 +214,7 @@ struct TourView: View {
                 Button {
                     toggle(place)
                 } label: {
-                    Label(index == itinerary.stops.count - 1 ? "Fatto, fine del giro" : "Fatto, avanti", systemImage: "checkmark")
+                    Label(index == itinerary.stops.count - 1 ? String(localized: "Fatto, fine del giro") : String(localized: "Fatto, avanti"), systemImage: "checkmark")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -235,8 +235,8 @@ struct TourView: View {
                 } label: {
                     Label(
                         location.isDenied
-                            ? "Per sapere quanto manca, attiva la posizione in Impostazioni"
-                            : "Attiva la posizione: ti dico quanto manca e quando sei arrivato",
+                            ? String(localized: "Per sapere quanto manca, attiva la posizione in Impostazioni")
+                            : String(localized: "Attiva la posizione: ti dico quanto manca e quando sei arrivato"),
                         systemImage: "location"
                     )
                     .font(.footnote)
@@ -252,19 +252,19 @@ struct TourView: View {
 
     /// "a 4 minuti a piedi · 300 m" dal telefono; senza posizione, il tempo dalla tappa prima.
     private func distanceLine(to place: Place, index: Int, distance: CLLocationDistance?, isHere: Bool) -> String? {
-        if isHere { return "Goditela: quando hai finito tocca «Fatto»" }
+        if isHere { return String(localized: "Goditela: quando hai finito tocca «Fatto»") }
         if let distance {
             let minutes = max(1, Int((distance * ItineraryPlanner.detourFactor / ItineraryPlanner.walkingMetersPerMinute).rounded()))
             if distance > 3_000 {
-                return "a \(DateFormatting.distance(distance)) da te"
+                return String(localized: "a \(DateFormatting.distance(distance)) da te")
             }
-            return "a \(minutes) \(minutes == 1 ? "minuto" : "minuti") a piedi · \(DateFormatting.distance(distance))"
+            return String(localized: "a \(minutes) \(minutes == 1 ? String(localized: "minuto") : String(localized: "minuti")) a piedi · \(DateFormatting.distance(distance))")
         }
         guard index > 0, index - 1 < itinerary.legs.count else { return nil }
         let leg = itinerary.legs[index - 1]
         return leg.mode == .walking
-            ? "circa \(leg.minutes) min a piedi dalla tappa prima"
-            : "circa \(DateFormatting.duration(leg.minutes)) con i mezzi o in auto dalla tappa prima"
+            ? String(localized: "circa \(leg.minutes) min a piedi dalla tappa prima")
+            : String(localized: "circa \(DateFormatting.duration(leg.minutes)) con i mezzi o in auto dalla tappa prima")
     }
 
     private var finishedCard: some View {
@@ -272,9 +272,9 @@ struct TourView: View {
             PulciMascot(pose: .celebrate)
                 .frame(width: 120, height: 120)
                 .accessibilityHidden(true)
-            Text("Giro finito!")
+            Text(String(localized: "Giro finito!"))
                 .font(.title2.bold())
-            Text("Hai fatto tutte le \(itinerary.stops.count) tappe. Le foto scattate sono nei Ricordi.")
+            Text(String(localized: "Hai fatto tutte le \(itinerary.stops.count) tappe. Le foto scattate sono nei Ricordi."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -282,7 +282,7 @@ struct TourView: View {
             Button {
                 showsPostcard = true
             } label: {
-                Label("Crea la cartolina del giro", systemImage: "rectangle.portrait.on.rectangle.portrait.angled")
+                Label(String(localized: "Crea la cartolina del giro"), systemImage: "rectangle.portrait.on.rectangle.portrait.angled")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
             }
@@ -298,7 +298,7 @@ struct TourView: View {
     /// Tutte le tappe: si spuntano (o si tolgono) anche a mano, in qualsiasi ordine.
     private var stopsList: some View {
         VStack(alignment: .leading, spacing: 10) {
-            DetailSectionTitle(text: "Le tappe")
+            DetailSectionTitle(text: String(localized: "Le tappe"))
             VStack(spacing: 0) {
                 ForEach(Array(itinerary.stops.enumerated()), id: \.element.id) { index, place in
                     let isDone = done.contains(place.id)
@@ -326,8 +326,8 @@ struct TourView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(index + 1). \(place.title)")
-                    .accessibilityValue(isDone ? "fatta" : "da fare")
-                    .accessibilityHint(isDone ? "Tocca per toglierla dalle fatte" : "Tocca per segnarla come fatta")
+                    .accessibilityValue(isDone ? "fatta" : String(localized: "da fare"))
+                    .accessibilityHint(isDone ? String(localized: "Tocca per toglierla dalle fatte") : String(localized: "Tocca per segnarla come fatta"))
                     if index < itinerary.stops.count - 1 {
                         Divider().padding(.leading, 40)
                     }

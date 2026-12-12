@@ -19,19 +19,19 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $navigation.tab) {
             HomeView()
-                .tabItem { Label("Discover", systemImage: "house") }
+                .tabItem { Label(String(localized: "Discover"), systemImage: "house") }
                 .tag(AppTab.home)
 
             ListTab()
-                .tabItem { Label("Elenco", systemImage: "list.bullet") }
+                .tabItem { Label(String(localized: "Elenco"), systemImage: "list.bullet") }
                 .tag(AppTab.list)
 
             MapTab()
-                .tabItem { Label("Mappa", systemImage: "map") }
+                .tabItem { Label(String(localized: "Mappa"), systemImage: "map") }
                 .tag(AppTab.map)
 
             MemoriesTab()
-                .tabItem { Label("Ricordi", systemImage: "photo.stack") }
+                .tabItem { Label(String(localized: "Ricordi"), systemImage: "photo.stack") }
                 .tag(AppTab.memories)
         }
         .environment(navigation)
@@ -72,7 +72,7 @@ struct RootView: View {
             guard let newLocation else { return }
             let newVisits = VisitTracker.register(newLocation, places: store.places, context: context)
             if let place = newVisits.first {
-                showToast(ToastMessage(icon: "checkmark.seal.fill", iconColor: Theme.accent, text: "Sei a \(place.title)! Segnato come visitato"))
+                showToast(ToastMessage(icon: "checkmark.seal.fill", iconColor: Theme.accent, text: String(localized: "Sei a \(place.title)! Segnato come visitato")))
             }
         }
     }

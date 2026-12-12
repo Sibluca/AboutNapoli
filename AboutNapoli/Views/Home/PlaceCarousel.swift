@@ -64,8 +64,8 @@ struct PlaceCarousel: View {
                         }
                         .buttonStyle(PressableStyle())
                         .containerRelativeFrame(.horizontal)
-                        .accessibilityLabel("I posti di oggi: \(slide.place.title), \(slide.place.zone.name)")
-                        .accessibilityHint("Ti propone un giro che parte da qui")
+                        .accessibilityLabel(String(localized: "I posti di oggi: \(slide.place.title), \(slide.place.zone.name)"))
+                        .accessibilityHint(String(localized: "Ti propone un giro che parte da qui"))
                         .accessibilityHidden(slide.isLoopCopy)
                     }
                 }

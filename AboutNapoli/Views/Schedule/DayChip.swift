@@ -25,8 +25,8 @@ struct DayChip: View {
 
 #Preview {
     HStack {
-        DayChip(title: "Oggi", isSelected: false) {}
-        DayChip(title: "Domani", isSelected: true) {}
-        DayChip(title: "Sab 5", isSelected: false) {}
+        DayChip(title: String(localized: "Oggi"), isSelected: false) {}
+        DayChip(title: String(localized: "Domani"), isSelected: true) {}
+        DayChip(title: String(localized: "Sab 5"), isSelected: false) {}
     }
 }

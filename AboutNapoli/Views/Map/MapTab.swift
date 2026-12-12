@@ -64,7 +64,7 @@ struct MapTab: View {
         @Bindable var navigation = navigation
         NavigationStack(path: $navigation.mapPath) {
             mapContent
-                .navigationTitle("Mappa")
+                .navigationTitle(String(localized: "Mappa"))
                 .navigationBarTitleDisplayMode(.inline)
                 .appDestinations(zoom: zoom)
         }
@@ -81,8 +81,8 @@ struct MapTab: View {
         // Le icone e i risultati stanno nella parte della mappa sotto la barra di ricerca.
         .overlay(alignment: .topLeading) {
             VStack(spacing: 10) {
-                PinFilterButton(state: .saved, title: "Salvati", count: saved.count, isOn: $showSaved)
-                PinFilterButton(state: .visited, title: "Visitati", count: visits.count, isOn: $showVisited)
+                PinFilterButton(state: .saved, title: String(localized: "Salvati"), count: saved.count, isOn: $showSaved)
+                PinFilterButton(state: .visited, title: String(localized: "Visitati"), count: visits.count, isOn: $showVisited)
                 if nearbyPlaces != nil {
                     Button {
                         withAnimation { nearbyPlaces = nil }
@@ -94,7 +94,7 @@ struct MapTab: View {
                             .glassSurface(in: RoundedRectangle(cornerRadius: 18, style: .continuous), interactive: true)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Togli i posti vicini dalla mappa")
+                    .accessibilityLabel(String(localized: "Togli i posti vicini dalla mappa"))
                 }
             }
             .padding(.leading, Theme.screenMargin)
@@ -161,11 +161,11 @@ struct MapTab: View {
             PulciMascot(pose: .tip)
                 .frame(width: 44, height: 44)
             VStack(alignment: .leading, spacing: 8) {
-                Text("Qui compaiono i posti che salvi e quelli che visiti.")
+                Text(String(localized: "Qui compaiono i posti che salvi e quelli che visiti."))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("Inizia da Scopri") {
+                Button(String(localized: "Inizia da Scopri")) {
                     navigation.openDiscover()
                 }
                 .font(.subheadline.weight(.semibold))

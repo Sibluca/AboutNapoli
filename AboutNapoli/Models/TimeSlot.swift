@@ -11,9 +11,9 @@ enum TimeSlot: Int, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .mattina: "Mattina"
-        case .pomeriggio: "Pomeriggio"
-        case .sera: "Sera"
+        case .mattina: String(localized: "Mattina")
+        case .pomeriggio: String(localized: "Pomeriggio")
+        case .sera: String(localized: "Sera")
         }
     }
 

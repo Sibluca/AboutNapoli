@@ -28,11 +28,11 @@ struct NearbySheet: View {
             Group {
                 if isDenied {
                     ContentUnavailableView {
-                        Label("Posizione non disponibile", systemImage: "location.slash")
+                        Label(String(localized: "Posizione non disponibile"), systemImage: "location.slash")
                     } description: {
-                        Text("Per vedere i posti vicino a te, permetti ad About Napoli di usare la posizione mentre usi l'app.")
+                        Text(String(localized: "Per vedere i posti vicino a te, permetti ad About Napoli di usare la posizione mentre usi l'app."))
                     } actions: {
-                        Button("Apri Impostazioni") {
+                        Button(String(localized: "Apri Impostazioni")) {
                             if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                         }
                         .prominentActionStyle()
@@ -40,7 +40,7 @@ struct NearbySheet: View {
                 } else if origin == nil || isLocating {
                     VStack(spacing: 12) {
                         ProgressView()
-                        Text("Cerco dove sei…")
+                        Text(String(localized: "Cerco dove sei…"))
                             .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -48,11 +48,11 @@ struct NearbySheet: View {
                     list(from: origin)
                 }
             }
-            .navigationTitle("Vicino a te")
+            .navigationTitle(String(localized: "Vicino a te"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Fine") { dismiss() }
+                    Button(String(localized: "Fine")) { dismiss() }
                 }
             }
         }
@@ -93,8 +93,8 @@ struct NearbySheet: View {
                     }
                 } footer: {
                     Text(farthest > Self.radius
-                         ? "Qui intorno non ci sono posti a piedi: questi sono i più vicini."
-                         : "I posti a circa 20 minuti a piedi da te. I tempi sono stime in linea d'aria.")
+                         ? String(localized: "Qui intorno non ci sono posti a piedi: questi sono i più vicini.")
+                         : String(localized: "I posti a circa 20 minuti a piedi da te. I tempi sono stime in linea d'aria."))
                 }
             }
             .listRowBackground(Theme.raised)
@@ -106,9 +106,9 @@ struct NearbySheet: View {
     /// "350 m · 5 min a piedi · Centro storico"
     private func detail(for place: Place, from origin: CLLocation) -> String {
         let meters = place.location.distance(from: origin)
-        if meters < 40 { return "Sei qui · \(place.zone.name)" }
+        if meters < 40 { return String(localized: "Sei qui · \(place.zone.name)") }
         let walking = max(1, Int((meters * ItineraryPlanner.detourFactor / ItineraryPlanner.walkingMetersPerMinute).rounded()))
-        let time = walking <= 45 ? "\(walking) min a piedi" : "lontano a piedi"
+        let time = walking <= 45 ? String(localized: "\(walking) min a piedi") : String(localized: "lontano a piedi")
         return "\(DateFormatting.distance(meters)) · \(time) · \(place.zone.name)"
     }
 }

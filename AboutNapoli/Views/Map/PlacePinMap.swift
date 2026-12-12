@@ -26,7 +26,7 @@ enum PinState {
         switch self {
         case .saved: "salvato"
         case .visited: "visitato"
-        case .nearby: "vicino a te"
+        case .nearby: String(localized: "vicino a te")
         }
     }
 }
@@ -73,7 +73,7 @@ struct PlacePinMap: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(pin.place.title), \(pin.state.label)")
-                    .accessibilityHint(selectedID == pin.id ? "Nasconde la foto" : "Mostra la foto")
+                    .accessibilityHint(selectedID == pin.id ? String(localized: "Nasconde la foto") : String(localized: "Mostra la foto"))
                 }
                 .annotationTitles(.hidden)
             }
@@ -180,7 +180,7 @@ private struct PinCallout: View {
                     .zoomSource(.place(pin.place.id), in: zoom)
             }
             .buttonStyle(PressableStyle())
-            .accessibilityLabel("Apri \(pin.place.title)")
+            .accessibilityLabel(String(localized: "Apri \(pin.place.title)"))
 
             // Punta verso il pallino.
             Triangle()

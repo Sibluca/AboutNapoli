@@ -1,0 +1,5246 @@
+{
+  "sourceLanguage": "it",
+  "version": "1.0",
+  "strings": {
+    "%@\n\nDa About Napoli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n\nFrom About Napoli"
+          }
+        }
+      }
+    },
+    "%@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ %@"
+          }
+        }
+      }
+    },
+    "%@ di %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ by %2$@"
+          }
+        }
+      }
+    },
+    "%@ in %lld giorni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ over %2$lld days"
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@ · %lld di %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld of %3$lld"
+          }
+        }
+      }
+    },
+    "%@ · a %@ da te": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ from you"
+          }
+        }
+      }
+    },
+    "%@ · visita di %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ visit"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "%@, %@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@, %@"
+          }
+        }
+      }
+    },
+    "%@, %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %lld"
+          }
+        }
+      }
+    },
+    "%@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: %@"
+          }
+        }
+      }
+    },
+    "%@: %lld posti visitati su %lld%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld of %3$lld places visited%4$@"
+          }
+        }
+      }
+    },
+    "%@: %lld su %lld%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$lld of %3$lld%4$@"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos"
+          }
+        }
+      }
+    },
+    "%lld foto non si sono potute aprire: le altre ci sono.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos couldn't be opened: the others are here."
+          }
+        }
+      }
+    },
+    "%lld foto salvate nei Ricordi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos saved in Memories"
+          }
+        }
+      }
+    },
+    "%lld giorni di fila": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days in a row"
+          }
+        }
+      }
+    },
+    "%lld min a piedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min on foot"
+          }
+        }
+      }
+    },
+    "%lld minuti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld minutes"
+          }
+        }
+      }
+    },
+    "%lld nella scheda Mappa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld in the List tab"
+          }
+        }
+      }
+    },
+    "%lld ore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hours"
+          }
+        }
+      }
+    },
+    "%lld ore %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld hr %2$lld"
+          }
+        }
+      }
+    },
+    "%lld posti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld places"
+          }
+        }
+      }
+    },
+    "%lld posti scoperti su %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld places discovered"
+          }
+        }
+      }
+    },
+    "%lld posti visitati su %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld places visited"
+          }
+        }
+      }
+    },
+    "%lld su %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld tappe fatte su %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld stops done"
+          }
+        }
+      }
+    },
+    "%lld tappe · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld stops · %2$@"
+          }
+        }
+      }
+    },
+    "%lld tappe · circa %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld stops · about %2$@"
+          }
+        }
+      }
+    },
+    "%lld zone su %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld areas"
+          }
+        }
+      }
+    },
+    "%lld. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld. %2$@"
+          }
+        }
+      }
+    },
+    "%lld/%lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    ", completata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", completed"
+          }
+        }
+      }
+    },
+    ", esplorata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", explored"
+          }
+        }
+      }
+    },
+    "1 foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 photo"
+          }
+        }
+      }
+    },
+    "1 foto salvata nei Ricordi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 photo saved in Memories"
+          }
+        }
+      }
+    },
+    "1 giorno di fila": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 day in a row"
+          }
+        }
+      }
+    },
+    "1 ora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 hour"
+          }
+        }
+      }
+    },
+    "1 ora %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 hr %lld"
+          }
+        }
+      }
+    },
+    "1 posto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 place"
+          }
+        }
+      }
+    },
+    "1 posto visitato su %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 of %lld places visited"
+          }
+        }
+      }
+    },
+    "1 zona su %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 of %lld areas"
+          }
+        }
+      }
+    },
+    "10 panorami": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 viewpoints"
+          }
+        }
+      }
+    },
+    "A pagamento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid"
+          }
+        }
+      }
+    },
+    "A piedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On foot"
+          }
+        }
+      }
+    },
+    "A sorpresa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surprise me"
+          }
+        }
+      }
+    },
+    "About Napoli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Napoli"
+          }
+        }
+      }
+    },
+    "Accessibile in sedia a rotelle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheelchair accessible"
+          }
+        }
+      }
+    },
+    "Accessibilità": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility"
+          }
+        }
+      }
+    },
+    "Aggiungi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "Aggiungi %@ al calendario": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add %@ to the calendar"
+          }
+        }
+      }
+    },
+    "Aggiungi a %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to %@"
+          }
+        }
+      }
+    },
+    "Aggiungi al calendario": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to calendar"
+          }
+        }
+      }
+    },
+    "Aggiungi foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photos"
+          }
+        }
+      }
+    },
+    "Aggiungi foto a questo ricordo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photos to this memory"
+          }
+        }
+      }
+    },
+    "Aggiungi foto del giro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add tour photos"
+          }
+        }
+      }
+    },
+    "Aggiungi foto di %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photos of %@"
+          }
+        }
+      }
+    },
+    "Aggiungi le foto dei posti che visiti: le metto in ordine io, per posto e per giorno.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add photos of the places you visit: I'll sort them for you, by place and by day."
+          }
+        }
+      }
+    },
+    "Aggiungi le tue foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your photos"
+          }
+        }
+      }
+    },
+    "Aggiungi un'uscita": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an outing"
+          }
+        }
+      }
+    },
+    "Aggiunto al calendario · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to calendar · %@"
+          }
+        }
+      }
+    },
+    "Aggiunto al calendario · domani, 15:00": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to calendar · tomorrow, 3 pm"
+          }
+        }
+      }
+    },
+    "Al volo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick shot"
+          }
+        }
+      }
+    },
+    "Alla prima uscita che aggiungi, iOS ti chiederà il permesso di usare il calendario.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first time you add an outing, iOS will ask for permission to use the calendar."
+          }
+        }
+      }
+    },
+    "Alle %@ si va a %@. È ora di prepararsi!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At %1$@ we're off to %2$@. Time to get ready!"
+          }
+        }
+      }
+    },
+    "Altre azioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More actions"
+          }
+        }
+      }
+    },
+    "Altro giorno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another day"
+          }
+        }
+      }
+    },
+    "Ancora %lld visite per diventare Esploratore %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld more visits to become Explorer %2$@"
+          }
+        }
+      }
+    },
+    "Ancora 1 visita per diventare Esploratore %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 more visit to become Explorer %@"
+          }
+        }
+      }
+    },
+    "Ancora nessun posto salvato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved places yet"
+          }
+        }
+      }
+    },
+    "Ancora nessuna visita. Quando sarai in uno dei posti lo segno da solo con la posizione del telefono: comparirà qui e colorerà la sua zona sulla mappa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No visits yet. When you're at one of the places, I'll mark it by myself using your phone's location: it will show up here and colour its area on the map."
+          }
+        }
+      }
+    },
+    "Ancora un 5? Ti faccio vedere altri posti.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another high five? I'll show you more places."
+          }
+        }
+      }
+    },
+    "Annulla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Aperte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "Aperto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "Aperto ora · chiude alle %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open now · closes at %@"
+          }
+        }
+      }
+    },
+    "Apre Scopri: scorri i posti a destra se ti piacciono, a sinistra per passare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens Scopri: swipe places right if you like them, left to skip"
+          }
+        }
+      }
+    },
+    "Apre il percorso in Apple Mappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the route in Apple Maps"
+          }
+        }
+      }
+    },
+    "Apre la foto a tutto schermo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the photo full screen"
+          }
+        }
+      }
+    },
+    "Apre la foto su Wikimedia Commons": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the photo on Wikimedia Commons"
+          }
+        }
+      }
+    },
+    "Apre la pagina da cui vengono i dati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the page the data comes from"
+          }
+        }
+      }
+    },
+    "Apre la scheda del posto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the place's page"
+          }
+        }
+      }
+    },
+    "Apre le Impostazioni di About Napoli, dove puoi scegliere la lingua": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens About Napoli's Settings, where you can choose the language"
+          }
+        }
+      }
+    },
+    "Apri %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %@"
+          }
+        }
+      }
+    },
+    "Apri Impostazioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Apri in Mappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Maps"
+          }
+        }
+      }
+    },
+    "Arte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        }
+      }
+    },
+    "Attiva la posizione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on location"
+          }
+        }
+      }
+    },
+    "Attiva la posizione: ti dico quanto manca e quando sei arrivato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on location: I'll tell you how far it is and when you've arrived"
+          }
+        }
+      }
+    },
+    "Badge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Badges"
+          }
+        }
+      }
+    },
+    "Batti il 5 a Pulcì": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High-five Pulcì"
+          }
+        }
+      }
+    },
+    "Buon pomeriggio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good afternoon"
+          }
+        }
+      }
+    },
+    "Buonasera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good evening"
+          }
+        }
+      }
+    },
+    "Buongiorno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning"
+          }
+        }
+      }
+    },
+    "Calendario dell'iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone Calendar"
+          }
+        }
+      }
+    },
+    "Cambia data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change date"
+          }
+        }
+      }
+    },
+    "Cambia i filtri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the filters"
+          }
+        }
+      }
+    },
+    "Campi Flegrei": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phlegraean Fields"
+          }
+        }
+      }
+    },
+    "Cancella la ricerca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear search"
+          }
+        }
+      }
+    },
+    "Capodimonte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capodimonte"
+          }
+        }
+      }
+    },
+    "Capri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capri"
+          }
+        }
+      }
+    },
+    "Cartolina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Postcard"
+          }
+        }
+      }
+    },
+    "Cartolina del giro: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour postcard: %@"
+          }
+        }
+      }
+    },
+    "Centro storico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historic centre"
+          }
+        }
+      }
+    },
+    "Cerca un posto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for a place"
+          }
+        }
+      }
+    },
+    "Cerca un posto o una zona": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for a place or an area"
+          }
+        }
+      }
+    },
+    "Cerco dove sei…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding where you are…"
+          }
+        }
+      }
+    },
+    "Chiaia e Mergellina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiaia and Mergellina"
+          }
+        }
+      }
+    },
+    "Chiama": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call"
+          }
+        }
+      }
+    },
+    "Chiudi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Chiuse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed"
+          }
+        }
+      }
+    },
+    "Chiuso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed"
+          }
+        }
+      }
+    },
+    "Chiuso ora": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed now"
+          }
+        }
+      }
+    },
+    "Chiuso ora · apre alle %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed now · opens at %@"
+          }
+        }
+      }
+    },
+    "Ci sei stato il %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You were there on %@"
+          }
+        }
+      }
+    },
+    "Ci sei stato quel giorno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You were there that day"
+          }
+        }
+      }
+    },
+    "Cimitero delle Fontanelle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fontanelle Cemetery"
+          }
+        }
+      }
+    },
+    "Collezioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collections"
+          }
+        }
+      }
+    },
+    "Come ti muovi, distanza tra le tappe e durata del giro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How you get around, distance between stops and tour length"
+          }
+        }
+      }
+    },
+    "Come ti muovi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do you get around?"
+          }
+        }
+      }
+    },
+    "Con i mezzi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By public transport"
+          }
+        }
+      }
+    },
+    "Con il tuo permesso uso la posizione, solo mentre l'app è aperta, per capire quando sei davvero in un posto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With your permission I use your location, only while the app is open, to know when you're really at a place."
+          }
+        }
+      }
+    },
+    "Con questi filtri Pulcì non trova giri. Prova con più tempo, tappe un po' più distanti o con i mezzi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With these filters Pulcì can't find any tours. Try more time, stops a bit further apart, or public transport."
+          }
+        }
+      }
+    },
+    "Condividi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "Condividi la cartolina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share the postcard"
+          }
+        }
+      }
+    },
+    "Consigliata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended"
+          }
+        }
+      }
+    },
+    "Continua a leggere": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep reading"
+          }
+        }
+      }
+    },
+    "Controlla che places.json sia nel target dell'app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check that places.json is in the app target."
+          }
+        }
+      }
+    },
+    "Copia dei ricordi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memories backup"
+          }
+        }
+      }
+    },
+    "Copia non letta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup not read"
+          }
+        }
+      }
+    },
+    "Copia non preparata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup not prepared"
+          }
+        }
+      }
+    },
+    "Copia non salvata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup not saved"
+          }
+        }
+      }
+    },
+    "Crea la cartolina del giro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make the tour postcard"
+          }
+        }
+      }
+    },
+    "Da %@ a %@: circa %@ con i mezzi o in auto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %1$@ to %2$@: about %3$@ by public transport or car"
+          }
+        }
+      }
+    },
+    "Da OpenStreetMap (© i suoi contributori), %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From OpenStreetMap (© its contributors), %@"
+          }
+        }
+      }
+    },
+    "Da dove parte il giro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where the tour starts"
+          }
+        }
+      }
+    },
+    "Da programmare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To plan"
+          }
+        }
+      }
+    },
+    "Da ricordare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To remember"
+          }
+        }
+      }
+    },
+    "Da scoprire": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To discover"
+          }
+        }
+      }
+    },
+    "Dal sito ufficiale, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the official website, %@"
+          }
+        }
+      }
+    },
+    "Dammi il 5 e scopriamo posti nuovi!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give me a high five and let's discover new places!"
+          }
+        }
+      }
+    },
+    "Dipinto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Painting"
+          }
+        }
+      }
+    },
+    "Discover": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discover"
+          }
+        }
+      }
+    },
+    "Domani": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow"
+          }
+        }
+      }
+    },
+    "Domani alle %@ si va a %@. Ti aspetto!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow at %1$@ we're off to %2$@. See you there!"
+          }
+        }
+      }
+    },
+    "Domani · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow · %@"
+          }
+        }
+      }
+    },
+    "Dove": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where"
+          }
+        }
+      }
+    },
+    "Dove si trova": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where it is"
+          }
+        }
+      }
+    },
+    "Dove si trova: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where it is: %@"
+          }
+        }
+      }
+    },
+    "Elenco": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List"
+          }
+        }
+      }
+    },
+    "Elimina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Elimina %lld foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %lld photos"
+          }
+        }
+      }
+    },
+    "Elimina 1 foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete 1 photo"
+          }
+        }
+      }
+    },
+    "Elimina foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete photo"
+          }
+        }
+      }
+    },
+    "Elimina il ricordo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete memory"
+          }
+        }
+      }
+    },
+    "Eliminare il ricordo?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this memory?"
+          }
+        }
+      }
+    },
+    "Eliminare la foto?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this photo?"
+          }
+        }
+      }
+    },
+    "English": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "Era in calendario quel giorno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was in your calendar that day"
+          }
+        }
+      }
+    },
+    "Ercolano e Miglio d'Oro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herculaneum and the Miglio d'Oro"
+          }
+        }
+      }
+    },
+    "Esplorata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explored"
+          }
+        }
+      }
+    },
+    "Esplorate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explored"
+          }
+        }
+      }
+    },
+    "Esploratore %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorer %@"
+          }
+        }
+      }
+    },
+    "Eventi in arrivo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upcoming events"
+          }
+        }
+      }
+    },
+    "Fatto, avanti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done, next"
+          }
+        }
+      }
+    },
+    "Fatto, fine del giro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done, end of tour"
+          }
+        }
+      }
+    },
+    "Filtri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filters"
+          }
+        }
+      }
+    },
+    "Filtri degli itinerari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour filters"
+          }
+        }
+      }
+    },
+    "Fine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Fino a %lld min a piedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to %lld min on foot"
+          }
+        }
+      }
+    },
+    "Fino alle %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Until %@"
+          }
+        }
+      }
+    },
+    "Foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        }
+      }
+    },
+    "Foto %lld di %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Foto del %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo from %@"
+          }
+        }
+      }
+    },
+    "Foto di %@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo of %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Foto salvata nei Ricordi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo saved in Memories"
+          }
+        }
+      }
+    },
+    "Foto senza un posto preciso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos without a specific place"
+          }
+        }
+      }
+    },
+    "Fotocamera non disponibile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera not available"
+          }
+        }
+      }
+    },
+    "Gemma nascosta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden gem"
+          }
+        }
+      }
+    },
+    "Giorno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "Giro con le tue foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour with your photos"
+          }
+        }
+      }
+    },
+    "Giro finito!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour complete!"
+          }
+        }
+      }
+    },
+    "Giro vicino a me": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour near me"
+          }
+        }
+      }
+    },
+    "Già in calendario": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already in the calendar"
+          }
+        }
+      }
+    },
+    "Goditela: quando hai finito tocca «Fatto»": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enjoy it: when you're done, tap «Done»"
+          }
+        }
+      }
+    },
+    "Golfo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gulf"
+          }
+        }
+      }
+    },
+    "Gratuito": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free"
+          }
+        }
+      }
+    },
+    "Hai fatto tutte le %lld tappe. Le foto scattate sono nei Ricordi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've done all %lld stops. The photos you took are in Memories."
+          }
+        }
+      }
+    },
+    "Ho rimesso %lld foto nei tuoi Ricordi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I put %lld photos back in your Memories."
+          }
+        }
+      }
+    },
+    "Ho rimesso 1 foto nei tuoi Ricordi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I put 1 photo back in your Memories."
+          }
+        }
+      }
+    },
+    "I posti a circa 20 minuti a piedi da te. I tempi sono stime in linea d'aria.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Places about 20 minutes' walk from you. Times are straight-line estimates."
+          }
+        }
+      }
+    },
+    "I posti di oggi: %@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's places: %@, %@"
+          }
+        }
+      }
+    },
+    "I tempi a piedi sono stime: Apple Mappe ti darà il percorso preciso.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking times are estimates: Apple Maps will give you the exact route."
+          }
+        }
+      }
+    },
+    "I tempi sono stime: tocca un tratto con i mezzi o in auto per vederlo in Apple Mappe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Times are estimates: tap a public transport or car leg to see it in Apple Maps."
+          }
+        }
+      }
+    },
+    "I tempi tengono conto delle visite e degli spostamenti.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Times include visits and getting around."
+          }
+        }
+      }
+    },
+    "I tuoi itinerari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your tours"
+          }
+        }
+      }
+    },
+    "I tuoi posti salvati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your saved places"
+          }
+        }
+      }
+    },
+    "I tuoi ricordi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your memories"
+          }
+        }
+      }
+    },
+    "Il promemoria arriva il giorno prima e l'uscita va anche nel calendario dell'iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reminder arrives the day before and the outing also goes into your iPhone's calendar."
+          }
+        }
+      }
+    },
+    "Il promemoria arriva il giorno prima.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reminder arrives the day before."
+          }
+        }
+      }
+    },
+    "In auto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By car"
+          }
+        }
+      }
+    },
+    "In giro per Napoli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Around Naples"
+          }
+        }
+      }
+    },
+    "In parte accessibile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partly accessible"
+          }
+        }
+      }
+    },
+    "In programma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your plan"
+          }
+        }
+      }
+    },
+    "In questa cartella non c'è una copia dei Ricordi (manca ricordi.json).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder doesn't contain a Memories backup (ricordi.json is missing)."
+          }
+        }
+      }
+    },
+    "Info utili": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Useful info"
+          }
+        }
+      }
+    },
+    "Informazioni e biglietti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info and tickets"
+          }
+        }
+      }
+    },
+    "Ingresso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admission"
+          }
+        }
+      }
+    },
+    "Inizia da Scopri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from Scopri"
+          }
+        }
+      }
+    },
+    "Inizia il giro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start the tour"
+          }
+        }
+      }
+    },
+    "Inizia la tua serie oggi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start your streak today"
+          }
+        }
+      }
+    },
+    "Iniziata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started"
+          }
+        }
+      }
+    },
+    "Inquadra %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %@"
+          }
+        }
+      }
+    },
+    "Ischia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ischia"
+          }
+        }
+      }
+    },
+    "Italiano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Italiano"
+          }
+        }
+      }
+    },
+    "Itinerario %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour %@"
+          }
+        }
+      }
+    },
+    "La cartolina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The postcard"
+          }
+        }
+      }
+    },
+    "La cartolina del giro con le tue foto, da condividere": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tour postcard with your photos, to share"
+          }
+        }
+      }
+    },
+    "La foto appena scattata a %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo you just took at %@"
+          }
+        }
+      }
+    },
+    "La storia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The history"
+          }
+        }
+      }
+    },
+    "La storia del posto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The place's history"
+          }
+        }
+      }
+    },
+    "La tua Napoli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Naples"
+          }
+        }
+      }
+    },
+    "Le foto di questo ricordo non ci sono più.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos of this memory are no longer here."
+          }
+        }
+      }
+    },
+    "Le foto sono di %lld giorni diversi e restano ognuna nel suo giorno.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos are from %lld different days and each stays on its own day."
+          }
+        }
+      }
+    },
+    "Le foto sono di %lld giorni diversi: ognuna va nel giorno in cui l'hai scattata. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos are from %1$lld different days: each goes on the day you took it. %2$@"
+          }
+        }
+      }
+    },
+    "Le foto sono solo su questo iPhone: se cancelli l'app si perdono. Tienine una copia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos are only on this iPhone: if you delete the app they're lost. Keep a backup."
+          }
+        }
+      }
+    },
+    "Le foto sono state scattate qui vicino": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos were taken near here"
+          }
+        }
+      }
+    },
+    "Le foto spariscono da About Napoli. Quelle in Foto restano.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos disappear from About Napoli. The ones in Photos stay."
+          }
+        }
+      }
+    },
+    "Le foto vengono copiate in About Napoli e restano solo su questo iPhone. Gli originali restano in Foto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photos are copied into About Napoli and stay only on this iPhone. The originals stay in Photos."
+          }
+        }
+      }
+    },
+    "Le tappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The stops"
+          }
+        }
+      }
+    },
+    "Le tappe fatte restano segnate per oggi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed stops stay marked for today"
+          }
+        }
+      }
+    },
+    "Le tappe più lontane le raggiungi con i mezzi o in auto, al massimo mezz'ora per tratto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reach the furthest stops by public transport or car, half an hour at most per leg."
+          }
+        }
+      }
+    },
+    "Le tue uscite in foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your outings in photos"
+          }
+        }
+      }
+    },
+    "Le uscite che aggiungi compaiono anche nel calendario «About Napoli» dell'iPhone e si aggiornano se le sposti o le togli.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The outings you add also appear in the «About Napoli» calendar on your iPhone and update if you move or remove them."
+          }
+        }
+      }
+    },
+    "Le uscite restano solo nell'app. Quelle già aggiunte all'iPhone restano lì.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outings stay only in the app. The ones already added to the iPhone stay there."
+          }
+        }
+      }
+    },
+    "Lingua dell'app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App language"
+          }
+        }
+      }
+    },
+    "Look Around · Mappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look Around · Maps"
+          }
+        }
+      }
+    },
+    "Mappa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map"
+          }
+        }
+      }
+    },
+    "Mappa a tutto schermo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full-screen map"
+          }
+        }
+      }
+    },
+    "Mappa delle zone: %lld su %lld iniziate. Le zone sono elencate qui sotto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map of the areas: %1$lld of %2$lld started. The areas are listed below."
+          }
+        }
+      }
+    },
+    "Mappa di %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map of %@"
+          }
+        }
+      }
+    },
+    "Mappa e indicazioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map and directions"
+          }
+        }
+      }
+    },
+    "Mappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maps"
+          }
+        }
+      }
+    },
+    "Mare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sea"
+          }
+        }
+      }
+    },
+    "Mattina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning"
+          }
+        }
+      }
+    },
+    "Meteo di Open-Meteo.com": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather from Open-Meteo.com"
+          }
+        }
+      }
+    },
+    "Metti tutte nello stesso giorno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put them all on the same day"
+          }
+        }
+      }
+    },
+    "Metti «Mi piace» ai posti in Scopri e li ritrovi qui, pronti da mettere in calendario.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Like places in Scopri and you'll find them here, ready to schedule."
+          }
+        }
+      }
+    },
+    "Metti «Mi piace» ai posti in Scopri: poi potrai sceglierli qui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Like places in Scopri: then you can choose them here."
+          }
+        }
+      }
+    },
+    "Metti «Mi piace» in Scopri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Like places in Scopri"
+          }
+        }
+      }
+    },
+    "Mezza giornata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Half a day"
+          }
+        }
+      }
+    },
+    "Mezza giornata %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Half a day %@"
+          }
+        }
+      }
+    },
+    "Mezzi o auto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transit or car"
+          }
+        }
+      }
+    },
+    "Mi piace": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Like"
+          }
+        }
+      }
+    },
+    "Misteri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mysteries"
+          }
+        }
+      }
+    },
+    "Modifica foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit photo"
+          }
+        }
+      }
+    },
+    "Modifica posto e giorno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit place and day"
+          }
+        }
+      }
+    },
+    "Modifica ricordo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit memory"
+          }
+        }
+      }
+    },
+    "Mostra i posti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the places"
+          }
+        }
+      }
+    },
+    "Mostra i posti a pochi minuti a piedi da te": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the places a few minutes' walk from you"
+          }
+        }
+      }
+    },
+    "Mostra la foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the photo"
+          }
+        }
+      }
+    },
+    "Mostra le uscite passate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show past outings"
+          }
+        }
+      }
+    },
+    "Mostra meno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show less"
+          }
+        }
+      }
+    },
+    "Mostra o nasconde questi posti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show or hide these places"
+          }
+        }
+      }
+    },
+    "Mostra tutte le %lld uscite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show all %lld outings"
+          }
+        }
+      }
+    },
+    "Mostra tutti i %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show all %lld"
+          }
+        }
+      }
+    },
+    "Mostrati sulla mappa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show me on the map"
+          }
+        }
+      }
+    },
+    "Napoletano onorario": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Honorary Neapolitan"
+          }
+        }
+      }
+    },
+    "Napoli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naples"
+          }
+        }
+      }
+    },
+    "Nasconde i posti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide the places"
+          }
+        }
+      }
+    },
+    "Nasconde la foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide the photo"
+          }
+        }
+      }
+    },
+    "Nasconde le uscite passate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide past outings"
+          }
+        }
+      }
+    },
+    "Nascosti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden"
+          }
+        }
+      }
+    },
+    "Nessun giro con questi filtri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tours with these filters"
+          }
+        }
+      }
+    },
+    "Nessun posto con questo nome.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No place with this name."
+          }
+        }
+      }
+    },
+    "Nessun posto da mostrare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No places to show"
+          }
+        }
+      }
+    },
+    "Nessun posto salvato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved places"
+          }
+        }
+      }
+    },
+    "Nessuna foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos"
+          }
+        }
+      }
+    },
+    "Niente di nuovo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing new"
+          }
+        }
+      }
+    },
+    "Niente in programma. Tocca il calendario accanto a un posto salvato, o «Aggiungi», e scegli quando andarci.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing planned. Tap the calendar next to a saved place, or «Add», and choose when to go."
+          }
+        }
+      }
+    },
+    "Non accessibile in sedia a rotelle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not wheelchair accessible"
+          }
+        }
+      }
+    },
+    "Non hai ancora foto di queste tappe: scattane una con «Scatta al volo» o aggiungile dai Ricordi, e la cartolina le mostrerà.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don't have photos of these stops yet: take one with «Quick shot» or add them from Memories, and the postcard will show them."
+          }
+        }
+      }
+    },
+    "Non li abbiamo ancora verificati.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We haven't checked them yet."
+          }
+        }
+      }
+    },
+    "Non serve": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not needed"
+          }
+        }
+      }
+    },
+    "Non visitabile all'interno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't be visited inside"
+          }
+        }
+      }
+    },
+    "Nuovo ricordo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New memory"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Obbligatoria": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required"
+          }
+        }
+      }
+    },
+    "Offerta libera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donation"
+          }
+        }
+      }
+    },
+    "Oggi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "Oggi chiuso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closed today"
+          }
+        }
+      }
+    },
+    "Oggi · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today · %@"
+          }
+        }
+      }
+    },
+    "Ogni posto che visiti colora la sua zona. Con 3 posti diventi Esploratore della zona.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every place you visit colours its area. With 3 places you become the area's Explorer."
+          }
+        }
+      }
+    },
+    "Opzioni per %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options for %@"
+          }
+        }
+      }
+    },
+    "Ora sorridi!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now smile!"
+          }
+        }
+      }
+    },
+    "Orari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hours"
+          }
+        }
+      }
+    },
+    "Orari e contatti in Apple Mappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hours and contacts in Apple Maps"
+          }
+        }
+      }
+    },
+    "Orari e prezzi possono cambiare: controlla prima di partire.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hours and prices may change: check before you go."
+          }
+        }
+      }
+    },
+    "Orario": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "Panorami": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viewpoints"
+          }
+        }
+      }
+    },
+    "Passo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "Per data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By date"
+          }
+        }
+      }
+    },
+    "Per i giri vicino a te serve la posizione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tours near you need your location"
+          }
+        }
+      }
+    },
+    "Per posto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By place"
+          }
+        }
+      }
+    },
+    "Per sapere quanto manca, attiva la posizione in Impostazioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To know how far it is, turn on location in Settings"
+          }
+        }
+      }
+    },
+    "Per segnare le visite e sbloccare i badge, consenti la posizione nelle Impostazioni.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To mark visits and unlock badges, allow location in Settings."
+          }
+        }
+      }
+    },
+    "Per tipo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By type"
+          }
+        }
+      }
+    },
+    "Per vedere i posti vicino a te, permetti ad About Napoli di usare la posizione mentre usi l'app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To see places near you, allow About Napoli to use your location while using the app."
+          }
+        }
+      }
+    },
+    "Per vedere le uscite sull'iPhone consenti l'accesso completo ai calendari nelle Impostazioni di About Napoli.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To see your outings on the iPhone, allow full access to calendars in About Napoli's Settings."
+          }
+        }
+      }
+    },
+    "Per zona": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By area"
+          }
+        }
+      }
+    },
+    "Permetti ad About Napoli di usare la fotocamera in Impostazioni, oppure aggiungi le foto dai Ricordi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow About Napoli to use the camera in Settings, or add photos from Memories."
+          }
+        }
+      }
+    },
+    "Piove a Napoli: i giri passano per musei, chiese, catacombe e posti al coperto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's raining in Naples: tours go through museums, churches, catacombs and indoor places"
+          }
+        }
+      }
+    },
+    "Pizzofalcone e Santa Lucia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pizzofalcone and Santa Lucia"
+          }
+        }
+      }
+    },
+    "Pomeriggio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afternoon"
+          }
+        }
+      }
+    },
+    "Pompei e dintorni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pompeii and surroundings"
+          }
+        }
+      }
+    },
+    "Portami lì": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take me there"
+          }
+        }
+      }
+    },
+    "Portami lì a piedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walk me there"
+          }
+        }
+      }
+    },
+    "Portami lì con i mezzi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take me there by public transport"
+          }
+        }
+      }
+    },
+    "Portami lì in auto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take me there by car"
+          }
+        }
+      }
+    },
+    "Porto e Mercato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port and Mercato"
+          }
+        }
+      }
+    },
+    "Posillipo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posillipo"
+          }
+        }
+      }
+    },
+    "Posizione disattivata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location off"
+          }
+        }
+      }
+    },
+    "Posizione non disponibile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location not available"
+          }
+        }
+      }
+    },
+    "Posti scoperti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Places discovered"
+          }
+        }
+      }
+    },
+    "Posto %lld di %lld di oggi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place %1$lld of %2$lld today"
+          }
+        }
+      }
+    },
+    "Posto non più in elenco": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place no longer listed"
+          }
+        }
+      }
+    },
+    "Posto non trovato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place not found"
+          }
+        }
+      }
+    },
+    "Prenotazione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Booking"
+          }
+        }
+      }
+    },
+    "Prima scoperta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First discovery"
+          }
+        }
+      }
+    },
+    "Prima tappa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First stop"
+          }
+        }
+      }
+    },
+    "Procida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procida"
+          }
+        }
+      }
+    },
+    "Prossima tappa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next stop"
+          }
+        }
+      }
+    },
+    "Prossimi appuntamenti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upcoming dates"
+          }
+        }
+      }
+    },
+    "Prova con più tempo, tappe un po' più distanti o con i mezzi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try more time, stops a bit further apart, or public transport."
+          }
+        }
+      }
+    },
+    "Pulcì la usa solo per scegliere da dove partire: non esce dal telefono.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulcì only uses it to choose where to start: it never leaves your phone."
+          }
+        }
+      }
+    },
+    "Pulcì prepara un giro a piedi con i posti vicino a dove sei.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulcì plans a walking tour with places near where you are."
+          }
+        }
+      }
+    },
+    "Pulcì prepara un giro diverso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulcì plans a different tour"
+          }
+        }
+      }
+    },
+    "Pulcì ti prepara un giro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulcì plans a tour for you"
+          }
+        }
+      }
+    },
+    "Pulcì ti ricorda…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulcì reminds you…"
+          }
+        }
+      }
+    },
+    "Quando": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When"
+          }
+        }
+      }
+    },
+    "Quando ci vai?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When are you going?"
+          }
+        }
+      }
+    },
+    "Quando sei in uno dei posti di About Napoli, lo segno come visitato. La posizione si usa solo mentre l'app è aperta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you're at one of About Napoli's places, I mark it as visited. Location is used only while the app is open."
+          }
+        }
+      }
+    },
+    "Qui compaiono i posti che salvi e quelli che visiti.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The places you save and visit show up here."
+          }
+        }
+      }
+    },
+    "Qui intorno non ci sono posti a piedi: questi sono i più vicini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no places within walking distance around here: these are the closest."
+          }
+        }
+      }
+    },
+    "Qui le tappe sono troppo lontane o il tempo non basta. Prova con più tempo, tappe un po' più distanti o con i mezzi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Here the stops are too far apart or there isn't enough time. Try more time, stops a bit further apart, or public transport."
+          }
+        }
+      }
+    },
+    "Raggruppa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
+          }
+        }
+      }
+    },
+    "Restano solo su questo iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They stay only on this iPhone"
+          }
+        }
+      }
+    },
+    "Restano solo su questo iPhone, nei Ricordi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They stay only on this iPhone, in Memories."
+          }
+        }
+      }
+    },
+    "Ricordi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memories"
+          }
+        }
+      }
+    },
+    "Ricordi About Napoli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Napoli Memories"
+          }
+        }
+      }
+    },
+    "Ricordi ripresi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memories restored"
+          }
+        }
+      }
+    },
+    "Rifai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retake"
+          }
+        }
+      }
+    },
+    "Rilevamento visite attivo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visit tracking on"
+          }
+        }
+      }
+    },
+    "Rimuovi dai salvati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from saved"
+          }
+        }
+      }
+    },
+    "Rione Sanità": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rione Sanità"
+          }
+        }
+      }
+    },
+    "Riprendi da una copia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore from a backup"
+          }
+        }
+      }
+    },
+    "Sab 5": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sat 5"
+          }
+        }
+      }
+    },
+    "Saluti da Napoli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Greetings from Naples"
+          }
+        }
+      }
+    },
+    "Salva": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Salva nei Ricordi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Memories"
+          }
+        }
+      }
+    },
+    "Salva una copia in File": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a backup to Files"
+          }
+        }
+      }
+    },
+    "Salvati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "Salvato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
+    "Salvato nei tuoi posti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to your places"
+          }
+        }
+      }
+    },
+    "Sapori": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Food"
+          }
+        }
+      }
+    },
+    "Scartato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped"
+          }
+        }
+      }
+    },
+    "Scatta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take photo"
+          }
+        }
+      }
+    },
+    "Scatta al volo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick shot"
+          }
+        }
+      }
+    },
+    "Scatta il posto e subito dopo te, con la fotocamera davanti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take the place and then yourself right after, with the front camera"
+          }
+        }
+      }
+    },
+    "Scegli quando andarci": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose when to go"
+          }
+        }
+      }
+    },
+    "Scegli quando andare a %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose when to go to %@"
+          }
+        }
+      }
+    },
+    "Sceglierne uno lo sposta al giorno nuovo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picking one moves it to the new day."
+          }
+        }
+      }
+    },
+    "Scheda del posto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place page"
+          }
+        }
+      }
+    },
+    "Scopri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scopri"
+          }
+        }
+      }
+    },
+    "Scorri a destra se ti piace, a sinistra per passare. I posti che ti piacciono finiscono nel tuo profilo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe right if you like it, left to skip. The places you like end up in your profile."
+          }
+        }
+      }
+    },
+    "Scorri a destra se ti piace, a sinistra per passare. Tocca la card per la scheda del posto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe right if you like it, left to skip. Tap the card for the place's page."
+          }
+        }
+      }
+    },
+    "Segna i posti in automatico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark places automatically"
+          }
+        }
+      }
+    },
+    "Segni le tappe fatte e vedi quanto manca alla prossima": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark completed stops and see how far the next one is"
+          }
+        }
+      }
+    },
+    "Sei a %@! Segnato come visitato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're at %@! Marked as visited"
+          }
+        }
+      }
+    },
+    "Sei a %lld km da questi posti: sono i più vicini a te.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're %lld km from these places: they're the closest to you."
+          }
+        }
+      }
+    },
+    "Sei offline: la mappa torna quando c'è Internet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're offline: the map will come back when you're online"
+          }
+        }
+      }
+    },
+    "Sei qui": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're here"
+          }
+        }
+      }
+    },
+    "Sei qui · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're here · %@"
+          }
+        }
+      }
+    },
+    "Sera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evening"
+          }
+        }
+      }
+    },
+    "Serve il biglietto dei mezzi pubblici": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You need a public transport ticket"
+          }
+        }
+      }
+    },
+    "Si sceglie in Impostazioni > App > About Napoli > Lingua. La voce compare se sull'iPhone ci sono almeno due lingue (Generali > Lingua e zona); altrimenti l'app segue la lingua dell'iPhone.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose it in Settings > Apps > About Napoli > Language. The option appears if your iPhone has at least two languages (General > Language & Region); otherwise the app follows your iPhone's language."
+          }
+        }
+      }
+    },
+    "Sito": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website"
+          }
+        }
+      }
+    },
+    "Sparisce da About Napoli. Se è anche in Foto, lì resta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It disappears from About Napoli. If it's also in Photos, it stays there."
+          }
+        }
+      }
+    },
+    "Sposta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move"
+          }
+        }
+      }
+    },
+    "Sto copiando %@ in About Napoli…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copying %@ into About Napoli…"
+          }
+        }
+      }
+    },
+    "Sto copiando le foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copying the photos"
+          }
+        }
+      }
+    },
+    "Sto girando": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On tour"
+          }
+        }
+      }
+    },
+    "Storia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
+          }
+        }
+      }
+    },
+    "Suggeriti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested"
+          }
+        }
+      }
+    },
+    "Tappa %lld di %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Te lo propone Pulcì: %@, %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulcì suggests it: %1$@, %2$@."
+          }
+        }
+      }
+    },
+    "Telefono": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone"
+          }
+        }
+      }
+    },
+    "Tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "Ti piacciono i misteri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You like mysteries"
+          }
+        }
+      }
+    },
+    "Ti piacciono i panorami": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You like viewpoints"
+          }
+        }
+      }
+    },
+    "Ti piacciono i sapori": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You like food"
+          }
+        }
+      }
+    },
+    "Ti piacciono: ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You like: "
+          }
+        }
+      }
+    },
+    "Ti piace il mare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You like the sea"
+          }
+        }
+      }
+    },
+    "Ti piace il verde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You like green places"
+          }
+        }
+      }
+    },
+    "Ti piace l'arte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You like art"
+          }
+        }
+      }
+    },
+    "Ti piace la storia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You like history"
+          }
+        }
+      }
+    },
+    "Ti propone un giro che parte da qui": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggests a tour starting from here"
+          }
+        }
+      }
+    },
+    "Tocca due volte per aprire la scheda del posto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-tap to open the place's page"
+          }
+        }
+      }
+    },
+    "Tocca il calendario accanto a un posto: scegli quando andarci e ti ricordo io di partire. Con ••• leggi la storia e apri la mappa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the calendar next to a place: choose when to go and I'll remind you to set off. With ••• you read the history and open the map."
+          }
+        }
+      }
+    },
+    "Tocca per segnarla come fatta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to mark it as done"
+          }
+        }
+      }
+    },
+    "Tocca per toglierla dalle fatte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to unmark it"
+          }
+        }
+      }
+    },
+    "Togli dal calendario": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from calendar"
+          }
+        }
+      }
+    },
+    "Togli i posti vicini dalla mappa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove nearby places from the map"
+          }
+        }
+      }
+    },
+    "Toledo e Quartieri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toledo and the Quartieri"
+          }
+        }
+      }
+    },
+    "Tolto dai salvati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed from saved"
+          }
+        }
+      }
+    },
+    "Tolto dai salvati e dal calendario": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed from saved and from the calendar"
+          }
+        }
+      }
+    },
+    "Tra le tappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Between stops"
+          }
+        }
+      }
+    },
+    "Traguardi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievements"
+          }
+        }
+      }
+    },
+    "Traguardi. Serie di %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievements. Streak of %@"
+          }
+        }
+      }
+    },
+    "Tu aggiungilo, poi te lo ricordo io!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You add it, I'll remind you!"
+          }
+        }
+      }
+    },
+    "Tutte le %lld tappe fatte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All %lld stops done"
+          }
+        }
+      }
+    },
+    "Tutte le foto di questa copia sono già nei tuoi Ricordi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All the photos in this backup are already in your Memories."
+          }
+        }
+      }
+    },
+    "Tutte le tappe a piedi, vicine tra loro.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All stops on foot, close to each other."
+          }
+        }
+      }
+    },
+    "Tutti i misteri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All the mysteries"
+          }
+        }
+      }
+    },
+    "Tutti i posti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All places"
+          }
+        }
+      }
+    },
+    "Tutti i tuoi posti salvati sono già in programma.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All your saved places are already planned."
+          }
+        }
+      }
+    },
+    "Un altro giro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another tour"
+          }
+        }
+      }
+    },
+    "Un giro breve %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short tour %@"
+          }
+        }
+      }
+    },
+    "Un giro nuovo a sorpresa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new surprise tour"
+          }
+        }
+      }
+    },
+    "Un giro nuovo vicino a te": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new tour near you"
+          }
+        }
+      }
+    },
+    "Un giro vicino a me": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tour near me"
+          }
+        }
+      }
+    },
+    "Un paio d'ore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A couple of hours"
+          }
+        }
+      }
+    },
+    "Un posto che vale la visita ma che pochi turisti conoscono. Pulcì te li propone più spesso.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A place worth visiting that few tourists know about. Pulcì suggests them more often."
+          }
+        }
+      }
+    },
+    "Una foto non si è potuta aprire: le altre ci sono.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One photo couldn't be opened: the others are here."
+          }
+        }
+      }
+    },
+    "Una giornata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A whole day"
+          }
+        }
+      }
+    },
+    "Una giornata %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A day %@"
+          }
+        }
+      }
+    },
+    "Usa la data di ogni foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use each photo's date"
+          }
+        }
+      }
+    },
+    "Uscite passate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Past outings"
+          }
+        }
+      }
+    },
+    "Vai a Scopri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Scopri"
+          }
+        }
+      }
+    },
+    "Vedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        }
+      }
+    },
+    "Vedi gli orari in Apple Mappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the hours in Apple Maps"
+          }
+        }
+      }
+    },
+    "Vedi mappa e indicazioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See map and directions"
+          }
+        }
+      }
+    },
+    "Vedi tutte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See all"
+          }
+        }
+      }
+    },
+    "Verde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Green"
+          }
+        }
+      }
+    },
+    "Vesuvio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vesuvius"
+          }
+        }
+      }
+    },
+    "Vicino a me": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Near me"
+          }
+        }
+      }
+    },
+    "Vicino a te": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Near you"
+          }
+        }
+      }
+    },
+    "Visita %lld %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visit %1$lld %2$@"
+          }
+        }
+      }
+    },
+    "Visita 10 panorami": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visit 10 viewpoints"
+          }
+        }
+      }
+    },
+    "Visita 25 posti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visit 25 places"
+          }
+        }
+      }
+    },
+    "Visita il tuo primo posto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visit your first place"
+          }
+        }
+      }
+    },
+    "Visita tutti i %lld posti misteriosi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visit all %lld mysterious places"
+          }
+        }
+      }
+    },
+    "Visita: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visit: %@"
+          }
+        }
+      }
+    },
+    "Visitati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visited"
+          }
+        }
+      }
+    },
+    "Visitato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visited"
+          }
+        }
+      }
+    },
+    "Visitato %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visited %@"
+          }
+        }
+      }
+    },
+    "Visitato il %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visited on %@"
+          }
+        }
+      }
+    },
+    "Vomero": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vomero"
+          }
+        }
+      }
+    },
+    "Zone disegnate intorno ai posti dell'app · coste © OpenStreetMap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Areas drawn around the app's places · coastlines © OpenStreetMap"
+          }
+        }
+      }
+    },
+    "a %@ da te": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ from you"
+          }
+        }
+      }
+    },
+    "a %lld %@ a piedi · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld %2$@ on foot · %3$@"
+          }
+        }
+      }
+    },
+    "a 1,2 km": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1.2 km away"
+          }
+        }
+      }
+    },
+    "a Capodimonte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Capodimonte"
+          }
+        }
+      }
+    },
+    "a Capri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Capri"
+          }
+        }
+      }
+    },
+    "a Ischia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Ischia"
+          }
+        }
+      }
+    },
+    "a Pizzofalcone e Santa Lucia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Pizzofalcone and Santa Lucia"
+          }
+        }
+      }
+    },
+    "a Pompei e dintorni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Pompeii and surroundings"
+          }
+        }
+      }
+    },
+    "a Posillipo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Posillipo"
+          }
+        }
+      }
+    },
+    "a Procida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Procida"
+          }
+        }
+      }
+    },
+    "al Vomero": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in the Vomero"
+          }
+        }
+      }
+    },
+    "alla Sanità": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in the Sanità"
+          }
+        }
+      }
+    },
+    "angoli verdi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "green places"
+          }
+        }
+      }
+    },
+    "circa %@ con i mezzi o in auto dalla tappa prima": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "about %@ by public transport or car from the previous stop"
+          }
+        }
+      }
+    },
+    "circa %@ con i mezzi o in auto · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "about %1$@ by public transport or car · %2$@"
+          }
+        }
+      }
+    },
+    "circa %lld min a piedi dalla tappa prima": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "about %lld min on foot from the previous stop"
+          }
+        }
+      }
+    },
+    "colori adattati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "colours adjusted"
+          }
+        }
+      }
+    },
+    "da fare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to do"
+          }
+        }
+      }
+    },
+    "dei Campi Flegrei": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of the Phlegraean Fields"
+          }
+        }
+      }
+    },
+    "del Centro storico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of the Historic centre"
+          }
+        }
+      }
+    },
+    "del Porto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of the Port"
+          }
+        }
+      }
+    },
+    "del Vesuvio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Vesuvius"
+          }
+        }
+      }
+    },
+    "del Vomero": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of the Vomero"
+          }
+        }
+      }
+    },
+    "della Sanità": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of the Sanità"
+          }
+        }
+      }
+    },
+    "di Capodimonte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Capodimonte"
+          }
+        }
+      }
+    },
+    "di Capri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Capri"
+          }
+        }
+      }
+    },
+    "di Chiaia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Chiaia"
+          }
+        }
+      }
+    },
+    "di Ercolano": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Herculaneum"
+          }
+        }
+      }
+    },
+    "di Ischia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Ischia"
+          }
+        }
+      }
+    },
+    "di Pizzofalcone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Pizzofalcone"
+          }
+        }
+      }
+    },
+    "di Pompei": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Pompeii"
+          }
+        }
+      }
+    },
+    "di Posillipo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Posillipo"
+          }
+        }
+      }
+    },
+    "di Procida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Procida"
+          }
+        }
+      }
+    },
+    "di Toledo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of Toledo"
+          }
+        }
+      }
+    },
+    "di cui circa %@ con i mezzi o in auto tra le tappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "including about %@ by public transport or car between stops"
+          }
+        }
+      }
+    },
+    "di cui circa %lld minuti a piedi e %@ con i mezzi o in auto tra le tappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "including about %1$lld minutes on foot and %2$@ by public transport or car between stops"
+          }
+        }
+      }
+    },
+    "di cui circa %lld minuti a piedi tra le tappe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "including about %lld minutes on foot between stops"
+          }
+        }
+      }
+    },
+    "domani": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tomorrow"
+          }
+        }
+      }
+    },
+    "fatto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done"
+          }
+        }
+      }
+    },
+    "ieri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yesterday"
+          }
+        }
+      }
+    },
+    "la città": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the city"
+          }
+        }
+      }
+    },
+    "la foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the photo"
+          }
+        }
+      }
+    },
+    "le %lld foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the %lld photos"
+          }
+        }
+      }
+    },
+    "lontano a piedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too far on foot"
+          }
+        }
+      }
+    },
+    "luoghi d'arte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "art places"
+          }
+        }
+      }
+    },
+    "luoghi della storia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "historic places"
+          }
+        }
+      }
+    },
+    "mercati e sapori": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "markets and food"
+          }
+        }
+      }
+    },
+    "minuti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minutes"
+          }
+        }
+      }
+    },
+    "minuto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minute"
+          }
+        }
+      }
+    },
+    "misteri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mysteries"
+          }
+        }
+      }
+    },
+    "nei Campi Flegrei": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in the Phlegraean Fields"
+          }
+        }
+      }
+    },
+    "nel Centro storico": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in the Historic centre"
+          }
+        }
+      }
+    },
+    "non fatto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not done"
+          }
+        }
+      }
+    },
+    "oggi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "today"
+          }
+        }
+      }
+    },
+    "panorami": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "viewpoints"
+          }
+        }
+      }
+    },
+    "posti di mare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seaside places"
+          }
+        }
+      }
+    },
+    "sul Vesuvio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on Vesuvius"
+          }
+        }
+      }
+    },
+    "tra Chiaia e Mergellina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "between Chiaia and Mergellina"
+          }
+        }
+      }
+    },
+    "tra Ercolano e il Miglio d'Oro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "between Herculaneum and the Miglio d'Oro"
+          }
+        }
+      }
+    },
+    "tra Porto e Mercato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "between Port and Mercato"
+          }
+        }
+      }
+    },
+    "tra Toledo e i Quartieri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "between Toledo and the Quartieri"
+          }
+        }
+      }
+    },
+    "tutto il golfo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the whole gulf"
+          }
+        }
+      }
+    },
+    "vicino a te": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "near you"
+          }
+        }
+      }
+    }
+  }
+}

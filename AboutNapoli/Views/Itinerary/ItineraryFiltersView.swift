@@ -14,45 +14,45 @@ struct ItineraryFiltersView: View {
             Form {
                 Group {
                     Section {
-                        Picker("Come ti muovi?", selection: $travel) {
+                        Picker(String(localized: "Come ti muovi?"), selection: $travel) {
                             ForEach(ItineraryPreferences.Travel.allCases) { option in
                                 Text(option.label).tag(option)
                             }
                         }
                         .pickerStyle(.segmented)
                     } header: {
-                        Text("Come ti muovi?")
+                        Text(String(localized: "Come ti muovi?"))
                     } footer: {
                         Text(travel == .walking
-                             ? "Tutte le tappe a piedi, vicine tra loro."
-                             : "Le tappe più lontane le raggiungi con i mezzi o in auto, al massimo mezz'ora per tratto.")
+                             ? String(localized: "Tutte le tappe a piedi, vicine tra loro.")
+                             : String(localized: "Le tappe più lontane le raggiungi con i mezzi o in auto, al massimo mezz'ora per tratto."))
                     }
 
                     // Menu a tendina: tutto sta a metà schermo e dietro si vede il giro che cambia.
                     Section {
-                        Picker("Tra le tappe", selection: $spacing) {
+                        Picker(String(localized: "Tra le tappe"), selection: $spacing) {
                             ForEach(ItineraryPreferences.Spacing.allCases) { option in
                                 Text(option.label).tag(option)
                             }
                         }
-                        Picker("Tempo", selection: $length) {
+                        Picker(String(localized: "Tempo"), selection: $length) {
                             ForEach(ItineraryPreferences.Length.allCases) { option in
                                 Text(option.label).tag(option)
                             }
                         }
                     } footer: {
-                        Text("I tempi tengono conto delle visite e degli spostamenti.")
+                        Text(String(localized: "I tempi tengono conto delle visite e degli spostamenti."))
                     }
                 }
                 .listRowBackground(Theme.raised)
             }
             .themedList()
             .tint(Theme.accent)
-            .navigationTitle("Filtri degli itinerari")
+            .navigationTitle(String(localized: "Filtri degli itinerari"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Fine") { dismiss() }
+                    Button(String(localized: "Fine")) { dismiss() }
                 }
             }
         }
@@ -69,9 +69,9 @@ struct ItineraryFiltersButton: View {
         Button {
             showsFilters = true
         } label: {
-            Label("Filtri", systemImage: "slider.horizontal.3")
+            Label(String(localized: "Filtri"), systemImage: "slider.horizontal.3")
         }
-        .accessibilityHint("Come ti muovi, distanza tra le tappe e durata del giro")
+        .accessibilityHint(String(localized: "Come ti muovi, distanza tra le tappe e durata del giro"))
         .sheet(isPresented: $showsFilters) {
             ItineraryFiltersView()
         }

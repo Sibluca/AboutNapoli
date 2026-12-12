@@ -41,7 +41,7 @@ struct MemoryViewer: View {
                 ForEach(memories) { memory in
                     ZoomablePhoto(
                         memory: memory,
-                        label: "Foto di \(memory.subject.title(in: store)), \(DateFormatting.longDay(memory.takenAt))",
+                        label: String(localized: "Foto di \(memory.subject.title(in: store)), \(DateFormatting.longDay(memory.takenAt))"),
                         isZoomed: $isZoomed
                     )
                     .tag(memory.id)
@@ -69,10 +69,10 @@ struct MemoryViewer: View {
         .sheet(item: $editing) { target in
             EditMemorySheet(memories: target.memories)
         }
-        .confirmationDialog("Eliminare la foto?", isPresented: $confirmsDelete, titleVisibility: .visible) {
-            Button("Elimina foto", role: .destructive) { deleteCurrent() }
+        .confirmationDialog(String(localized: "Eliminare la foto?"), isPresented: $confirmsDelete, titleVisibility: .visible) {
+            Button(String(localized: "Elimina foto"), role: .destructive) { deleteCurrent() }
         } message: {
-            Text("Sparisce da About Napoli. Se è anche in Foto, lì resta.")
+            Text(String(localized: "Sparisce da About Napoli. Se è anche in Foto, lì resta."))
         }
         .onChange(of: memories.map(\.id)) { _, ids in
             // La foto è stata spostata in un altro ricordo o eliminata.
@@ -86,14 +86,14 @@ struct MemoryViewer: View {
     private var chrome: some View {
         VStack(spacing: 0) {
             HStack(alignment: .center, spacing: 12) {
-                circleButton("xmark", label: "Chiudi") { dismiss() }
+                circleButton("xmark", label: String(localized: "Chiudi")) { dismiss() }
                 Spacer(minLength: 0)
                 VStack(spacing: 2) {
                     Text(key.subject.title(in: store))
                         .font(.headline)
                         .lineLimit(1)
                     if let current {
-                        Text("\(DateFormatting.longDay(current.takenAt)) · \(currentIndex + 1) di \(memories.count)")
+                        Text(String(localized: "\(DateFormatting.longDay(current.takenAt)) · \(currentIndex + 1) di \(memories.count)"))
                             .font(.footnote)
                             .foregroundStyle(.white.opacity(0.8))
                             .monospacedDigit()
@@ -118,13 +118,13 @@ struct MemoryViewer: View {
                     ShareLink(item: MemoryFiles.url(for: current.fileName)) {
                         circleIcon("square.and.arrow.up")
                     }
-                    .accessibilityLabel("Condividi")
+                    .accessibilityLabel(String(localized: "Condividi"))
                     Spacer()
-                    circleButton("pencil", label: "Modifica posto e giorno") {
+                    circleButton("pencil", label: String(localized: "Modifica posto e giorno")) {
                         editing = MemoryEditTarget(memories: [current])
                     }
                     Spacer()
-                    circleButton("trash", label: "Elimina") { confirmsDelete = true }
+                    circleButton("trash", label: String(localized: "Elimina")) { confirmsDelete = true }
                 }
                 .padding(.horizontal, 28)
                 .padding(.top, 24)

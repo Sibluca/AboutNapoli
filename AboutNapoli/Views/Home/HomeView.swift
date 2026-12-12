@@ -30,8 +30,8 @@ struct HomeView: View {
 
     private var pulciMessage: String {
         highFives == 0
-            ? "Dammi il 5 e scopriamo posti nuovi!"
-            : "Ancora un 5? Ti faccio vedere altri posti."
+            ? String(localized: "Dammi il 5 e scopriamo posti nuovi!")
+            : String(localized: "Ancora un 5? Ti faccio vedere altri posti.")
     }
 
     // MARK: - Body
@@ -58,7 +58,7 @@ struct HomeView: View {
                     .padding(.horizontal, Theme.screenMargin)
                     .padding(.top, 8)
             }
-            .navigationTitle("Discover")
+            .navigationTitle(String(localized: "Discover"))
             .toolbar(.hidden, for: .navigationBar)
             .appDestinations(zoom: zoom)
             .sheet(item: $itinerary) { itinerary in
@@ -167,7 +167,7 @@ private struct StreakButton: View {
             .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(count > 0 ? "Traguardi. Serie di \(Streak.label(count))" : "Traguardi")
+        .accessibilityLabel(count > 0 ? String(localized: "Traguardi. Serie di \(Streak.label(count))") : String(localized: "Traguardi"))
     }
 }
 

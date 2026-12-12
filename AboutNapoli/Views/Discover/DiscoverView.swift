@@ -89,14 +89,14 @@ struct DiscoverView: View {
     var body: some View {
         discoverContent
         .background(Theme.background)
-        .navigationTitle("Scopri")
+        .navigationTitle(String(localized: "Scopri"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink(value: AppRoute.achievements) {
                     Image(systemName: "trophy.fill")
                 }
-                .accessibilityLabel("Traguardi")
+                .accessibilityLabel(String(localized: "Traguardi"))
             }
         }
         .onAppear(perform: loadToday)
@@ -134,9 +134,9 @@ struct DiscoverView: View {
     private var cardStack: some View {
         if visiblePlaces.isEmpty {
             ContentUnavailableView(
-                "Nessun posto da mostrare",
+                String(localized: "Nessun posto da mostrare"),
                 systemImage: "map",
-                description: Text("Controlla che places.json sia nel target dell'app.")
+                description: Text(String(localized: "Controlla che places.json sia nel target dell'app."))
             )
             .frame(maxHeight: .infinity)
         } else {
@@ -205,7 +205,7 @@ struct DiscoverView: View {
                 ToastView(message: toast) { navigation.show(.list) }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             } else if !hasSeenSwipeTip {
-                PulciTipView(text: "Scorri a destra se ti piace, a sinistra per passare. Tocca la card per la scheda del posto.")
+                PulciTipView(text: String(localized: "Scorri a destra se ti piace, a sinistra per passare. Tocca la card per la scheda del posto."))
                     .transition(.opacity)
             }
         }
@@ -321,9 +321,9 @@ struct DiscoverView: View {
             )
             let undo: @MainActor () -> Void = { undoSwipe(step) }
             if decision == .like {
-                showToast(ToastMessage(icon: "heart.fill", iconColor: Theme.accent, text: "Salvato nei tuoi posti", actionTitle: "Vedi", undo: undo))
+                showToast(ToastMessage(icon: "heart.fill", iconColor: Theme.accent, text: String(localized: "Salvato nei tuoi posti"), actionTitle: String(localized: "Vedi"), undo: undo))
             } else {
-                showToast(ToastMessage(icon: "xmark", text: "Scartato", undo: undo))
+                showToast(ToastMessage(icon: "xmark", text: String(localized: "Scartato"), undo: undo))
             }
 
             refill()

@@ -20,11 +20,11 @@ struct AddToCalendarSheet: View {
             Group {
                 if saved.isEmpty {
                     ContentUnavailableView {
-                        Label("Nessun posto salvato", systemImage: "heart")
+                        Label(String(localized: "Nessun posto salvato"), systemImage: "heart")
                     } description: {
-                        Text("Metti «Mi piace» ai posti in Scopri: poi potrai sceglierli qui.")
+                        Text(String(localized: "Metti «Mi piace» ai posti in Scopri: poi potrai sceglierli qui."))
                     } actions: {
-                        Button("Vai a Scopri") {
+                        Button(String(localized: "Vai a Scopri")) {
                             dismiss()
                             navigation.openDiscover()
                         }
@@ -34,7 +34,7 @@ struct AddToCalendarSheet: View {
                     List {
                         Group {
                             if !unscheduled.isEmpty {
-                                Section("Da programmare") {
+                                Section(String(localized: "Da programmare")) {
                                     ForEach(unscheduled) { item in row(item) }
                                 }
                             }
@@ -42,9 +42,9 @@ struct AddToCalendarSheet: View {
                                 Section {
                                     ForEach(scheduled) { item in row(item) }
                                 } header: {
-                                    Text("Già in calendario")
+                                    Text(String(localized: "Già in calendario"))
                                 } footer: {
-                                    Text("Sceglierne uno lo sposta al giorno nuovo.")
+                                    Text(String(localized: "Sceglierne uno lo sposta al giorno nuovo."))
                                 }
                             }
                         }
@@ -54,11 +54,11 @@ struct AddToCalendarSheet: View {
                     .listStyle(.insetGrouped)
                 }
             }
-            .navigationTitle(day.map { "Aggiungi a \(DateFormatting.dayChip($0).lowercasedFirstLetterIfRelative)" } ?? "Aggiungi un'uscita")
+            .navigationTitle(day.map { String(localized: "Aggiungi a \(DateFormatting.dayChip($0).lowercasedFirstLetterIfRelative)") } ?? String(localized: "Aggiungi un'uscita"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annulla") { dismiss() }
+                    Button(String(localized: "Annulla")) { dismiss() }
                 }
             }
         }
@@ -83,6 +83,6 @@ struct AddToCalendarSheet: View {
 private extension String {
     /// "Oggi" → "oggi", "Sab 12" resta com'è.
     var lowercasedFirstLetterIfRelative: String {
-        (self == "Oggi" || self == "Domani") ? lowercased() : self
+        (self == String(localized: "Oggi") || self == String(localized: "Domani")) ? lowercased() : self
     }
 }

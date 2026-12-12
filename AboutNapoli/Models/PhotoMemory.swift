@@ -77,9 +77,9 @@ enum MemorySubject: Hashable {
     /// "Cimitero delle Fontanelle", "Itinerario alla Sanità", "In giro per Napoli".
     func title(in store: PlaceStore) -> String {
         switch self {
-        case .place(let id): store.place(id: id)?.title ?? "Posto non più in elenco"
-        case .itinerary(let zone): "Itinerario \(zone.inPhrase)"
-        case .city: "In giro per Napoli"
+        case .place(let id): store.place(id: id)?.title ?? String(localized: "Posto non più in elenco")
+        case .itinerary(let zone): String(localized: "Itinerario \(zone.inPhrase)")
+        case .city: String(localized: "In giro per Napoli")
         }
     }
 }

@@ -13,6 +13,13 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
 
 ## Cosa fa
 
+- **Lingua**: l'app è in italiano e in inglese. Segue la lingua dell'iPhone; si può scegliere solo per l'app in
+  Impostazioni > App > About Napoli > Lingua (la voce compare se sull'iPhone ci sono almeno due lingue). In fondo
+  all'Elenco, "Lingua dell'app" apre quella pagina. Testi dell'interfaccia in `Localizable.xcstrings`, permessi in
+  `InfoPlist.xcstrings`, frasi di Siri in `AppShortcuts.xcstrings`; i contenuti inglesi di posti ed eventi sono in
+  `Resources/places_en.json` ed `events_en.json` (stesso `id`; quello che manca resta in italiano). Le date e gli orari
+  di apertura seguono la lingua (`AppLanguage`). Per aggiungere un testo nel codice usare `String(localized:)` o un
+  `Text("...")` e aggiungerne la traduzione nel catalogo.
 - **Apertura**: niente schermata di benvenuto, si apre direttamente Discover. In basso la **tab bar** sempre visibile con
   quattro schede: Discover, Elenco, Mappa, Ricordi (Liquid Glass su iOS 26 e successivi). Il calendario è dentro l'Elenco.
 - **Discover** (la prima scheda, prima si chiamava Home) a tutto schermo: Napoli disegnata con Pulcì davanti al golfo, di

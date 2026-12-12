@@ -111,19 +111,39 @@ struct OpeningHours: Hashable {
 
     private static let shortDays = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"]
     private static let longDays = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
+    private static let englishShortDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    private static let englishLongDays = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
+    private static let englishMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+    /// "Closed on Tuesdays and on 25 December", "Closed on Saturdays and Sundays", o nil.
+    private var englishClosedLine: String? {
+        var items: [String] = []
+        let closedDays = (0..<7).filter { week[$0].isEmpty }
+        if !closedDays.isEmpty && closedDays.count < 7 {
+            let names = closedDays.map { Self.englishLongDays[$0] }
+            items.append(names.count == 1 ? names[0] : names.dropLast().joined(separator: ", ") + " and " + names.last!)
+        }
+        items += closedDates.map { "\($0.day) \(Self.englishMonths[$0.month - 1])" }
+        guard !items.isEmpty else { return nil }
+        let joined = items.count == 1 ? items[0] : items.dropLast().joined(separator: ", ") + " and on " + items.last!
+        return "Closed on " + joined
+    }
+
     private static let months = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
     static func clock(_ minutes: Int) -> String {
         String(format: "%d:%02d", minutes / 60, minutes % 60)
     }
 
-    private static func spansText(_ spans: [Span]) -> String {
+    private static func spansText(_ spans: [Span], english: Bool = false) -> String {
         let parts = spans.map { "\(clock($0.start))–\(clock($0.end))" }
-        return parts.count > 1 ? parts.dropLast().joined(separator: ", ") + " e " + parts.last! : parts[0]
+        let and = english ? " and " : " e "
+        return parts.count > 1 ? parts.dropLast().joined(separator: ", ") + and + parts.last! : parts[0]
     }
 
     /// "lun, mer–dom": i giorni consecutivi diventano un intervallo.
-    private static func daysText(_ days: [Int]) -> String {
+    private static func daysText(_ days: [Int], english: Bool = false) -> String {
+        let shortDays = english ? englishShortDays : shortDays
         var runs: [[Int]] = []
         for day in days.sorted() {
             if let last = runs.last?.last, last + 1 == day {
@@ -149,14 +169,17 @@ struct OpeningHours: Hashable {
                 groups.append((week[day], [day]))
             }
         }
+        let english = AppLanguage.isEnglish
         return groups.map { group in
-            let days = group.days.count == 7 ? "Tutti i giorni" : Self.daysText(group.days).capitalizedFirst
-            return "\(days) \(Self.spansText(group.spans))"
+            let days = group.days.count == 7 ? (english ? "Every day" : "Tutti i giorni")
+                : Self.daysText(group.days, english: english).capitalizedFirst
+            return "\(days) \(Self.spansText(group.spans, english: english))"
         }
     }
 
     /// "Chiuso il martedì e il 25 dicembre", "Chiuso la domenica", "Chiuso sabato e domenica", o nil.
     var closedLine: String? {
+        if AppLanguage.isEnglish { return englishClosedLine }
         var items: [String] = []
         let closedDays = (0..<7).filter { week[$0].isEmpty }
         if !closedDays.isEmpty && closedDays.count < 7 {

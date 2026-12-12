@@ -56,9 +56,9 @@ struct ZoneMapSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: "La tua Napoli")
+                DetailSectionTitle(text: String(localized: "La tua Napoli"))
                 Spacer()
-                Text(started == 1 ? "1 zona su \(progress.count)" : "\(started) zone su \(progress.count)")
+                Text(started == 1 ? String(localized: "1 zona su \(progress.count)") : String(localized: "\(started) zone su \(progress.count)"))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -70,7 +70,7 @@ struct ZoneMapSection: View {
             zoneChips
 
             // Le forme non sono confini ufficiali: lo diciamo, insieme al credito della costa.
-            Text("Zone disegnate intorno ai posti dell'app · coste © OpenStreetMap")
+            Text(String(localized: "Zone disegnate intorno ai posti dell'app · coste © OpenStreetMap"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
@@ -119,7 +119,7 @@ struct ZoneMapSection: View {
         } action: { aspect = $0 }
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Mappa delle zone: \(started) su \(progress.count) iniziate. Le zone sono elencate qui sotto.")
+        .accessibilityLabel(String(localized: "Mappa delle zone: \(started) su \(progress.count) iniziate. Le zone sono elencate qui sotto."))
     }
 
     /// Le zone da scoprire sono tessere grigie divise da un filo bianco, come un mosaico da colorare.
@@ -141,7 +141,7 @@ struct ZoneMapSection: View {
     private var framingButtons: some View {
         HStack(spacing: 6) {
             ForEach(Framing.allCases) { framing in
-                Button(framing.rawValue) {
+                Button(String(localized: String.LocalizationValue(framing.rawValue))) {
                     withAnimation(.easeInOut(duration: 0.5)) {
                         position = .region(fitted(framing.region))
                     }
@@ -152,7 +152,7 @@ struct ZoneMapSection: View {
                 .frame(minHeight: 32)
                 .glassSurface(in: Capsule())
                 .contentShape(Capsule())
-                .accessibilityHint("Inquadra \(framing == .city ? "la città" : "tutto il golfo")")
+                .accessibilityHint(String(localized: "Inquadra \(framing == .city ? String(localized: "la città") : String(localized: "tutto il golfo"))"))
             }
         }
     }
@@ -169,19 +169,19 @@ struct ZoneMapSection: View {
                         Text(selected.name)
                             .font(.headline)
                         Text(zoneProgress.visited == 1
-                             ? "1 posto visitato su \(zoneProgress.total)"
-                             : "\(zoneProgress.visited) posti visitati su \(zoneProgress.total)")
+                             ? String(localized: "1 posto visitato su \(zoneProgress.total)")
+                             : String(localized: "\(zoneProgress.visited) posti visitati su \(zoneProgress.total)"))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                         if zoneProgress.isExplored {
-                            Label("Esploratore \(selected.ofPhrase)", systemImage: "checkmark.seal.fill")
+                            Label(String(localized: "Esploratore \(selected.ofPhrase)"), systemImage: "checkmark.seal.fill")
                                 .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Theme.visited)
                         } else {
                             let missing = zoneProgress.goal - zoneProgress.visited
                             Text(missing == 1
-                                 ? "Ancora 1 visita per diventare Esploratore \(selected.ofPhrase)"
-                                 : "Ancora \(missing) visite per diventare Esploratore \(selected.ofPhrase)")
+                                 ? String(localized: "Ancora 1 visita per diventare Esploratore \(selected.ofPhrase)")
+                                 : String(localized: "Ancora \(missing) visite per diventare Esploratore \(selected.ofPhrase)"))
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -190,14 +190,14 @@ struct ZoneMapSection: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Ogni posto che visiti colora la sua zona. Con 3 posti diventi Esploratore della zona.")
+                    Text(String(localized: "Ogni posto che visiti colora la sua zona. Con 3 posti diventi Esploratore della zona."))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: 16) {
-                        legendItem("Da scoprire", fill: Self.undiscoveredFill, stroke: Color.gray.opacity(0.35))
-                        legendItem("Iniziata", fill: Theme.visited.opacity(0.3), stroke: Theme.visited)
-                        legendItem("Esplorata", fill: Theme.visited.opacity(0.65), stroke: Theme.visited)
+                        legendItem(String(localized: "Da scoprire"), fill: Self.undiscoveredFill, stroke: Color.gray.opacity(0.35))
+                        legendItem(String(localized: "Iniziata"), fill: Theme.visited.opacity(0.3), stroke: Theme.visited)
+                        legendItem(String(localized: "Esplorata"), fill: Theme.visited.opacity(0.65), stroke: Theme.visited)
                     }
                     .font(.footnote)
                 }
@@ -326,7 +326,7 @@ private struct ZoneChip: View {
             .contentShape(Capsule())
         }
         .buttonStyle(PressableStyle())
-        .accessibilityLabel("\(progress.zone.name): \(progress.visited) posti visitati su \(progress.total)\(progress.isExplored ? ", esplorata" : "")")
+        .accessibilityLabel(String(localized: "\(progress.zone.name): \(progress.visited) posti visitati su \(progress.total)\(progress.isExplored ? String(localized: ", esplorata") : "")"))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

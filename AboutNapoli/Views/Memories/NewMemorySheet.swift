@@ -99,17 +99,17 @@ struct NewMemorySheet: View {
                             MemorySubjectRow(subject: subject, detail: suggestionReason)
                         }
                     } header: {
-                        Text("Dove")
+                        Text(String(localized: "Dove"))
                     }
 
                     Section {
                         if spansDays {
-                            Toggle("Usa la data di ogni foto", isOn: $useOwnDates)
+                            Toggle(String(localized: "Usa la data di ogni foto"), isOn: $useOwnDates)
                                 .tint(Theme.accent)
                         }
                         if !keepsOwnDates {
                             DatePicker(
-                                "Giorno",
+                                String(localized: "Giorno"),
                                 selection: Binding(get: { day }, set: { day = Calendar.current.startOfDay(for: $0); dayChosen = true }),
                                 in: ...Date.now,
                                 displayedComponents: .date
@@ -118,7 +118,7 @@ struct NewMemorySheet: View {
                             .environment(\.locale, Locale(identifier: "it_IT"))
                         }
                     } header: {
-                        Text("Quando")
+                        Text(String(localized: "Quando"))
                     } footer: {
                         Text(whenFooter)
                     }
@@ -127,14 +127,14 @@ struct NewMemorySheet: View {
             }
             .themedList()
             .listStyle(.insetGrouped)
-            .navigationTitle("Nuovo ricordo")
+            .navigationTitle(String(localized: "Nuovo ricordo"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annulla") { dismiss() }
+                    Button(String(localized: "Annulla")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Aggiungi") { save() }
+                    Button(String(localized: "Aggiungi")) { save() }
                         .disabled(isLoading || imports.isEmpty)
                 }
             }
@@ -160,7 +160,7 @@ struct NewMemorySheet: View {
         .scrollIndicators(.hidden)
         .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(isLoading ? "Sto copiando le foto" : "\(imports.count) foto")
+        .accessibilityLabel(isLoading ? String(localized: "Sto copiando le foto") : String(localized: "\(imports.count) foto"))
     }
 
     @ViewBuilder
@@ -185,20 +185,20 @@ struct NewMemorySheet: View {
     private var stripFooter: String {
         let total = session.items.count
         if isLoading {
-            return "Sto copiando \(total == 1 ? "la foto" : "le \(total) foto") in About Napoli…"
+            return String(localized: "Sto copiando \(total == 1 ? String(localized: "la foto") : String(localized: "le \(total) foto")) in About Napoli…")
         }
         if failedCount > 0 {
             return failedCount == 1
-                ? "Una foto non si è potuta aprire: le altre ci sono."
-                : "\(failedCount) foto non si sono potute aprire: le altre ci sono."
+                ? String(localized: "Una foto non si è potuta aprire: le altre ci sono.")
+                : String(localized: "\(failedCount) foto non si sono potute aprire: le altre ci sono.")
         }
-        return imports.count == 1 ? "1 foto" : "\(imports.count) foto"
+        return imports.count == 1 ? String(localized: "1 foto") : String(localized: "\(imports.count) foto")
     }
 
     private var whenFooter: String {
-        let privacy = "Le foto vengono copiate in About Napoli e restano solo su questo iPhone. Gli originali restano in Foto."
+        let privacy = String(localized: "Le foto vengono copiate in About Napoli e restano solo su questo iPhone. Gli originali restano in Foto.")
         if keepsOwnDates {
-            return "Le foto sono di \(shotDays.count) giorni diversi: ognuna va nel giorno in cui l'hai scattata. \(privacy)"
+            return String(localized: "Le foto sono di \(shotDays.count) giorni diversi: ognuna va nel giorno in cui l'hai scattata. \(privacy)")
         }
         return privacy
     }

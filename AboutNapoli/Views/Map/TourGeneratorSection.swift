@@ -39,7 +39,7 @@ struct TourGeneratorSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: "Pulcì ti prepara un giro")
+                DetailSectionTitle(text: String(localized: "Pulcì ti prepara un giro"))
                 Spacer()
                 ItineraryFiltersButton()
                     .font(.subheadline.weight(.semibold))
@@ -47,7 +47,7 @@ struct TourGeneratorSection: View {
                     .frame(minHeight: 44)
             }
 
-            Picker("Da dove parte il giro", selection: $mode) {
+            Picker(String(localized: "Da dove parte il giro"), selection: $mode) {
                 ForEach(PulciItineraries.Mode.allCases) { mode in
                     Text(mode.label).tag(mode)
                 }
@@ -78,10 +78,10 @@ struct TourGeneratorSection: View {
                 another: { nextItinerary() }
             )
         }
-        .alert("Nessun giro con questi filtri", isPresented: $showsNoTour) {
-            Button("OK", role: .cancel) {}
+        .alert(String(localized: "Nessun giro con questi filtri"), isPresented: $showsNoTour) {
+            Button(String(localized: "OK"), role: .cancel) {}
         } message: {
-            Text("Prova con più tempo, tappe un po' più distanti o con i mezzi.")
+            Text(String(localized: "Prova con più tempo, tappe un po' più distanti o con i mezzi."))
         }
     }
 
@@ -92,12 +92,12 @@ struct TourGeneratorSection: View {
         if mode == .nearby && !location.isAuthorized {
             locationNeeded
         } else if mode == .nearby && location.lastLocation == nil {
-            Label("Cerco dove sei…", systemImage: "location")
+            Label(String(localized: "Cerco dove sei…"), systemImage: "location")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, minHeight: 120)
         } else if startPlaces.isEmpty {
-            Text("Con questi filtri Pulcì non trova giri. Prova con più tempo, tappe un po' più distanti o con i mezzi.")
+            Text(String(localized: "Con questi filtri Pulcì non trova giri. Prova con più tempo, tappe un po' più distanti o con i mezzi."))
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -120,7 +120,7 @@ struct TourGeneratorSection: View {
                     showsNoTour = true
                 }
             } label: {
-                Label("Un altro giro", systemImage: "shuffle")
+                Label(String(localized: "Un altro giro"), systemImage: "shuffle")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
             }
@@ -128,7 +128,7 @@ struct TourGeneratorSection: View {
             .buttonBorderShape(.capsule)
             .controlSize(.large)
             .tint(Theme.accent)
-            .accessibilityHint(mode == .nearby ? "Un giro nuovo vicino a te" : "Un giro nuovo a sorpresa")
+            .accessibilityHint(mode == .nearby ? String(localized: "Un giro nuovo vicino a te") : String(localized: "Un giro nuovo a sorpresa"))
         }
     }
 
@@ -140,13 +140,13 @@ struct TourGeneratorSection: View {
                 .foregroundStyle(Theme.accent)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 6) {
-                Text("Per i giri vicino a te serve la posizione")
+                Text(String(localized: "Per i giri vicino a te serve la posizione"))
                     .font(.subheadline.weight(.semibold))
-                Text("Pulcì la usa solo per scegliere da dove partire: non esce dal telefono.")
+                Text(String(localized: "Pulcì la usa solo per scegliere da dove partire: non esce dal telefono."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(location.isDenied ? "Apri Impostazioni" : "Attiva la posizione") {
+                Button(location.isDenied ? String(localized: "Apri Impostazioni") : String(localized: "Attiva la posizione")) {
                     if location.isDenied {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     } else {
@@ -166,11 +166,11 @@ struct TourGeneratorSection: View {
     /// Con la pioggia i giri sono fatti di posti al chiuso: lo si dice, con il credito dei dati meteo.
     private var rainNote: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Label("Piove a Napoli: i giri passano per musei, chiese, catacombe e posti al coperto", systemImage: "cloud.rain.fill")
+            Label(String(localized: "Piove a Napoli: i giri passano per musei, chiese, catacombe e posti al coperto"), systemImage: "cloud.rain.fill")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Meteo di Open-Meteo.com")
+            Text(String(localized: "Meteo di Open-Meteo.com"))
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
                 .padding(.leading, 30)
@@ -184,7 +184,7 @@ struct TourGeneratorSection: View {
         let meters = first.location.distance(from: here)
         guard meters > Self.farAway else { return nil }
         let kilometers = Int((meters / 1000).rounded())
-        return "Sei a \(kilometers) km da questi posti: sono i più vicini a te."
+        return String(localized: "Sei a \(kilometers) km da questi posti: sono i più vicini a te.")
     }
 
     // MARK: - Azioni

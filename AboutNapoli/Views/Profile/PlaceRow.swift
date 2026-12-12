@@ -47,7 +47,7 @@ struct PlaceRow<Trailing: View>: View {
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(Theme.accent)
                 case .visited(let date):
-                    Label("Visitato il \(DateFormatting.shortDay(date))", systemImage: "checkmark.seal.fill")
+                    Label(String(localized: "Visitato il \(DateFormatting.shortDay(date))"), systemImage: "checkmark.seal.fill")
                         .labelStyle(CompactLabelStyle())
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(Theme.visited)

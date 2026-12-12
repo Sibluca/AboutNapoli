@@ -13,34 +13,44 @@ enum PlaceCategory: String, Codable, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     /// Testo dell'etichetta, es. "PANORAMI".
-    var label: String { rawValue.uppercased() }
+    var label: String { name.uppercased(with: AppLanguage.locale) }
 
     /// "Panorami", "Misteri"…
-    var name: String { rawValue.capitalizedFirstLetter }
+    var name: String {
+        switch self {
+        case .panorami: String(localized: "Panorami")
+        case .misteri: String(localized: "Misteri")
+        case .mare: String(localized: "Mare")
+        case .storia: String(localized: "Storia")
+        case .arte: String(localized: "Arte")
+        case .sapori: String(localized: "Sapori")
+        case .verde: String(localized: "Verde")
+        }
+    }
 
     /// Usato nei badge: "10 panorami", "5 posti di mare"…
     var badgeNoun: String {
         switch self {
-        case .panorami: "panorami"
-        case .misteri: "misteri"
-        case .mare: "posti di mare"
-        case .storia: "luoghi della storia"
-        case .arte: "luoghi d'arte"
-        case .sapori: "mercati e sapori"
-        case .verde: "angoli verdi"
+        case .panorami: String(localized: "panorami")
+        case .misteri: String(localized: "misteri")
+        case .mare: String(localized: "posti di mare")
+        case .storia: String(localized: "luoghi della storia")
+        case .arte: String(localized: "luoghi d'arte")
+        case .sapori: String(localized: "mercati e sapori")
+        case .verde: String(localized: "angoli verdi")
         }
     }
 
     /// Usato sulla card quando l'app ha capito i tuoi gusti.
     var likePhrase: String {
         switch self {
-        case .panorami: "Ti piacciono i panorami"
-        case .misteri: "Ti piacciono i misteri"
-        case .mare: "Ti piace il mare"
-        case .storia: "Ti piace la storia"
-        case .arte: "Ti piace l'arte"
-        case .sapori: "Ti piacciono i sapori"
-        case .verde: "Ti piace il verde"
+        case .panorami: String(localized: "Ti piacciono i panorami")
+        case .misteri: String(localized: "Ti piacciono i misteri")
+        case .mare: String(localized: "Ti piace il mare")
+        case .storia: String(localized: "Ti piace la storia")
+        case .arte: String(localized: "Ti piace l'arte")
+        case .sapori: String(localized: "Ti piacciono i sapori")
+        case .verde: String(localized: "Ti piace il verde")
         }
     }
 

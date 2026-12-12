@@ -14,7 +14,7 @@ struct ItineraryStopRow: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(2)
-                Text("Visita: \(place.durationLabel)")
+                Text(String(localized: "Visita: \(place.durationLabel)"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

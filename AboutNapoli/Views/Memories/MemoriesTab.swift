@@ -33,8 +33,8 @@ struct MemoriesTab: View {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .date: "Per data"
-            case .place: "Per posto"
+            case .date: String(localized: "Per data")
+            case .place: String(localized: "Per posto")
             }
         }
     }
@@ -107,7 +107,7 @@ struct MemoriesTab: View {
                 .padding(.bottom, 32)
             }
             .background(Theme.background)
-            .navigationTitle("Ricordi")
+            .navigationTitle(String(localized: "Ricordi"))
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     backupMenu
@@ -118,25 +118,25 @@ struct MemoriesTab: View {
                     } label: {
                         Image(systemName: "plus")
                     }
-                    .accessibilityLabel("Aggiungi foto")
+                    .accessibilityLabel(String(localized: "Aggiungi foto"))
                 }
             }
             .fileExporter(
                 isPresented: $showsExporter,
                 document: backup,
                 contentType: .folder,
-                defaultFilename: "Ricordi About Napoli"
+                defaultFilename: String(localized: "Ricordi About Napoli")
             ) { result in
                 backup = nil
                 if case .failure(let error) = result {
-                    backupMessage = BackupMessage(title: "Copia non salvata", text: error.localizedDescription)
+                    backupMessage = BackupMessage(title: String(localized: "Copia non salvata"), text: error.localizedDescription)
                 }
             }
             .fileImporter(isPresented: $showsImporter, allowedContentTypes: [.folder]) { result in
                 switch result {
                 case .success(let url): restore(from: url)
                 case .failure(let error):
-                    backupMessage = BackupMessage(title: "Copia non letta", text: error.localizedDescription)
+                    backupMessage = BackupMessage(title: String(localized: "Copia non letta"), text: error.localizedDescription)
                 }
             }
             .alert(item: $backupMessage) { message in
@@ -154,12 +154,12 @@ struct MemoriesTab: View {
     /// "Salva una copia in File" e "Riprendi da una copia": le foto sono solo su questo iPhone.
     private var backupMenu: some View {
         Menu {
-            Section("Le foto sono solo su questo iPhone: se cancelli l'app si perdono. Tienine una copia.") {
-                Button("Salva una copia in File", systemImage: "folder.badge.plus") {
+            Section(String(localized: "Le foto sono solo su questo iPhone: se cancelli l'app si perdono. Tienine una copia.")) {
+                Button(String(localized: "Salva una copia in File"), systemImage: "folder.badge.plus") {
                     exportCopy()
                 }
                 .disabled(memories.isEmpty)
-                Button("Riprendi da una copia", systemImage: "arrow.down.doc") {
+                Button(String(localized: "Riprendi da una copia"), systemImage: "arrow.down.doc") {
                     showsImporter = true
                 }
                 .disabled(isRestoring)
@@ -171,7 +171,7 @@ struct MemoriesTab: View {
                 Image(systemName: "ellipsis")
             }
         }
-        .accessibilityLabel("Copia dei ricordi")
+        .accessibilityLabel(String(localized: "Copia dei ricordi"))
     }
 
     private func exportCopy() {
@@ -179,7 +179,7 @@ struct MemoriesTab: View {
             backup = MemoriesFolder(wrapper: try MemoryBackup.folder(for: memories) { $0.subject.title(in: store) })
             showsExporter = true
         } catch {
-            backupMessage = BackupMessage(title: "Copia non preparata", text: error.localizedDescription)
+            backupMessage = BackupMessage(title: String(localized: "Copia non preparata"), text: error.localizedDescription)
         }
     }
 
@@ -198,13 +198,13 @@ struct MemoriesTab: View {
             case .success(let restored):
                 MemoryBackup.insert(restored, into: context)
                 backupMessage = BackupMessage(
-                    title: restored.isEmpty ? "Niente di nuovo" : "Ricordi ripresi",
+                    title: restored.isEmpty ? String(localized: "Niente di nuovo") : String(localized: "Ricordi ripresi"),
                     text: restored.isEmpty
-                        ? "Tutte le foto di questa copia sono già nei tuoi Ricordi."
-                        : (restored.count == 1 ? "Ho rimesso 1 foto nei tuoi Ricordi." : "Ho rimesso \(restored.count) foto nei tuoi Ricordi.")
+                        ? String(localized: "Tutte le foto di questa copia sono già nei tuoi Ricordi.")
+                        : (restored.count == 1 ? String(localized: "Ho rimesso 1 foto nei tuoi Ricordi.") : String(localized: "Ho rimesso \(restored.count) foto nei tuoi Ricordi."))
                 )
             case .failure(let error):
-                backupMessage = BackupMessage(title: "Copia non letta", text: error.localizedDescription)
+                backupMessage = BackupMessage(title: String(localized: "Copia non letta"), text: error.localizedDescription)
             }
         }
     }
@@ -217,10 +217,10 @@ struct MemoriesTab: View {
             PulciMascot(pose: .napoli)
                 .frame(width: 220, height: 204)
                 .accessibilityHidden(true)
-            Text("Le tue uscite in foto")
+            Text(String(localized: "Le tue uscite in foto"))
                 .font(.title2.bold())
                 .multilineTextAlignment(.center)
-            Text("Aggiungi le foto dei posti che visiti: le metto in ordine io, per posto e per giorno.")
+            Text(String(localized: "Aggiungi le foto dei posti che visiti: le metto in ordine io, per posto e per giorno."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -228,14 +228,14 @@ struct MemoriesTab: View {
             Button {
                 addPhotos()
             } label: {
-                Label("Aggiungi foto", systemImage: "photo.badge.plus")
+                Label(String(localized: "Aggiungi foto"), systemImage: "photo.badge.plus")
                     .font(.headline)
                     .padding(.horizontal, 8)
             }
             .prominentActionStyle()
             .controlSize(.large)
             .padding(.top, 6)
-            Label("Restano solo su questo iPhone", systemImage: "lock")
+            Label(String(localized: "Restano solo su questo iPhone"), systemImage: "lock")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -247,7 +247,7 @@ struct MemoriesTab: View {
 
     private var rememberSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Da ricordare")
+            Text(String(localized: "Da ricordare"))
                 .font(.title2.bold())
                 .accessibilityAddTraits(.isHeader)
             VStack(spacing: 0) {
@@ -277,13 +277,13 @@ struct MemoriesTab: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
-                    Label("Visitato \(DateFormatting.relativeDay(visit.visitedAt))", systemImage: "checkmark.seal.fill")
+                    Label(String(localized: "Visitato \(DateFormatting.relativeDay(visit.visitedAt))"), systemImage: "checkmark.seal.fill")
                         .font(.footnote)
                         .foregroundStyle(Theme.visited)
                 }
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
-            Button("Aggiungi") {
+            Button(String(localized: "Aggiungi")) {
                 preset = MemoryPreset(subject: .place(place.id), day: Calendar.current.startOfDay(for: visit.visitedAt))
                 showsPicker = true
             }
@@ -291,7 +291,7 @@ struct MemoriesTab: View {
             .buttonStyle(.bordered)
             .buttonBorderShape(.capsule)
             .tint(Theme.accent)
-            .accessibilityLabel("Aggiungi foto di \(place.title)")
+            .accessibilityLabel(String(localized: "Aggiungi foto di \(place.title)"))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 10)
@@ -301,7 +301,7 @@ struct MemoriesTab: View {
 
     private var albumsSection: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Picker("Raggruppa", selection: $grouping) {
+            Picker(String(localized: "Raggruppa"), selection: $grouping) {
                 ForEach(Grouping.allCases) { option in
                     Text(option.title).tag(option)
                 }
@@ -355,7 +355,7 @@ private struct AlbumCard: View {
     let detail: String
     let memories: [PhotoMemory]
 
-    private var countText: String { memories.count == 1 ? "1 foto" : "\(memories.count) foto" }
+    private var countText: String { memories.count == 1 ? String(localized: "1 foto") : String(localized: "\(memories.count) foto") }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -389,7 +389,7 @@ private struct PlaceTile: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.modelContext) private var context
 
-    private var countText: String { memories.count == 1 ? "1 foto" : "\(memories.count) foto" }
+    private var countText: String { memories.count == 1 ? String(localized: "1 foto") : String(localized: "\(memories.count) foto") }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

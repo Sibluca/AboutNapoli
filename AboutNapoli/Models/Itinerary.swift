@@ -34,30 +34,29 @@ struct Itinerary: Identifiable, Hashable {
 
     /// "Un giro breve alla Sanità", "Mezza giornata alla Sanità" oppure "Una giornata nel Centro storico"
     var title: String {
-        let length = switch totalMinutes {
-        case ...150: "Un giro breve "
-        case ...270: "Mezza giornata "
-        default: "Una giornata "
+        switch totalMinutes {
+        case ...150: String(localized: "Un giro breve \(zone.inPhrase)")
+        case ...270: String(localized: "Mezza giornata \(zone.inPhrase)")
+        default: String(localized: "Una giornata \(zone.inPhrase)")
         }
-        return length + zone.inPhrase
     }
 
     /// "3 tappe · circa 2 ore 30"
     var subtitle: String {
-        "\(stops.count) tappe · circa \(DateFormatting.duration(totalMinutes))"
+        String(localized: "\(stops.count) tappe · circa \(DateFormatting.duration(totalMinutes))")
     }
 
     /// "di cui circa 52 minuti a piedi tra le tappe", oppure con anche i tratti con i mezzi o in auto.
     var travelSummary: String {
         // "27 minuti", oltre l'ora "1 ora 10": stesso stile della parte a piedi.
-        let ride = rideMinutes < 60 ? "\(rideMinutes) minuti" : DateFormatting.duration(rideMinutes)
+        let ride = rideMinutes < 60 ? String(localized: "\(rideMinutes) minuti") : DateFormatting.duration(rideMinutes)
         switch (walkingMinutes > 0, hasRides) {
         case (true, true):
-            return "di cui circa \(walkingMinutes) minuti a piedi e \(ride) con i mezzi o in auto tra le tappe"
+            return String(localized: "di cui circa \(walkingMinutes) minuti a piedi e \(ride) con i mezzi o in auto tra le tappe")
         case (false, true):
-            return "di cui circa \(ride) con i mezzi o in auto tra le tappe"
+            return String(localized: "di cui circa \(ride) con i mezzi o in auto tra le tappe")
         default:
-            return "di cui circa \(walkingMinutes) minuti a piedi tra le tappe"
+            return String(localized: "di cui circa \(walkingMinutes) minuti a piedi tra le tappe")
         }
     }
 }

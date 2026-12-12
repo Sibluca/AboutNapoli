@@ -25,7 +25,7 @@ struct CityEventsSection: View {
             let visible = isLong && !showsAll ? Array(upcoming.prefix(Self.previewCount)) : upcoming
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
-                    DetailSectionTitle(text: "Eventi in arrivo")
+                    DetailSectionTitle(text: String(localized: "Eventi in arrivo"))
                     Spacer()
                     Text("\(upcoming.count)")
                         .font(.subheadline)
@@ -50,7 +50,7 @@ struct CityEventsSection: View {
                         Button {
                             withAnimation(.snappy(duration: 0.3)) { showsAll.toggle() }
                         } label: {
-                            Text(showsAll ? "Mostra meno" : "Mostra tutti i \(upcoming.count)")
+                            Text(showsAll ? String(localized: "Mostra meno") : String(localized: "Mostra tutti i \(upcoming.count)"))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(Theme.accent)
                                 .frame(maxWidth: .infinity, minHeight: 48)
@@ -90,7 +90,7 @@ struct PhoneCalendarSection: View {
                         if newValue { Task { await enableSync() } }
                     }
                 )) {
-                    Label("Calendario dell'iPhone", systemImage: "calendar.badge.checkmark")
+                    Label(String(localized: "Calendario dell'iPhone"), systemImage: "calendar.badge.checkmark")
                         .font(.body)
                 }
                 .tint(Theme.accent)
@@ -98,7 +98,7 @@ struct PhoneCalendarSection: View {
 
                 if phone.isSyncOn && phone.needsSettings {
                     Divider()
-                    Button("Apri Impostazioni") {
+                    Button(String(localized: "Apri Impostazioni")) {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
                     .tint(Theme.accent)
@@ -118,15 +118,15 @@ struct PhoneCalendarSection: View {
 
     private var footer: String {
         guard phone.isSyncOn else {
-            return "Le uscite restano solo nell'app. Quelle già aggiunte all'iPhone restano lì."
+            return String(localized: "Le uscite restano solo nell'app. Quelle già aggiunte all'iPhone restano lì.")
         }
         if phone.hasAccess {
-            return "Le uscite che aggiungi compaiono anche nel calendario «About Napoli» dell'iPhone e si aggiornano se le sposti o le togli."
+            return String(localized: "Le uscite che aggiungi compaiono anche nel calendario «About Napoli» dell'iPhone e si aggiornano se le sposti o le togli.")
         }
         if phone.canAsk {
-            return "Alla prima uscita che aggiungi, iOS ti chiederà il permesso di usare il calendario."
+            return String(localized: "Alla prima uscita che aggiungi, iOS ti chiederà il permesso di usare il calendario.")
         }
-        return "Per vedere le uscite sull'iPhone consenti l'accesso completo ai calendari nelle Impostazioni di About Napoli."
+        return String(localized: "Per vedere le uscite sull'iPhone consenti l'accesso completo ai calendari nelle Impostazioni di About Napoli.")
     }
 
     private func enableSync() async {
@@ -146,4 +146,41 @@ struct PhoneCalendarSection: View {
     }
     .background(Theme.background)
     .previewEnvironment()
+}
+
+/// "Lingua dell'app" in fondo all'Elenco: apre la pagina di About Napoli nelle Impostazioni dell'iPhone,
+/// dove si sceglie Italiano o English (come per tutte le app). L'app segue anche la lingua dell'iPhone.
+struct AppLanguageSection: View {
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            } label: {
+                HStack(spacing: 12) {
+                    Label("Lingua dell'app", systemImage: "globe")
+                        .foregroundStyle(.primary)
+                    Spacer(minLength: 8)
+                    Text(AppLanguage.isEnglish ? "English" : "Italiano")
+                        .foregroundStyle(.secondary)
+                    Image(systemName: "arrow.up.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                }
+                .frame(minHeight: 52)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("Apre le Impostazioni di About Napoli, dove puoi scegliere la lingua"))
+            .padding(.horizontal, 14)
+            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+
+            Text("Si sceglie in Impostazioni > App > About Napoli > Lingua. La voce compare se sull'iPhone ci sono almeno due lingue (Generali > Lingua e zona); altrimenti l'app segue la lingua dell'iPhone.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 14)
+        }
+    }
 }

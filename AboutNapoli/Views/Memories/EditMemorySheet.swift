@@ -51,10 +51,10 @@ struct EditMemorySheet: View {
                         .scrollIndicators(.hidden)
                         .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(memories.count == 1 ? "1 foto" : "\(memories.count) foto")
+                        .accessibilityLabel(memories.count == 1 ? String(localized: "1 foto") : String(localized: "\(memories.count) foto"))
                     }
 
-                    Section("Dove") {
+                    Section(String(localized: "Dove")) {
                         NavigationLink {
                             MemorySubjectPicker(
                                 selection: $subject,
@@ -69,12 +69,12 @@ struct EditMemorySheet: View {
 
                     Section {
                         if spansDays {
-                            Toggle("Metti tutte nello stesso giorno", isOn: $sameDay)
+                            Toggle(String(localized: "Metti tutte nello stesso giorno"), isOn: $sameDay)
                                 .tint(Theme.accent)
                         }
                         if sameDay {
                             DatePicker(
-                                "Giorno",
+                                String(localized: "Giorno"),
                                 selection: Binding(get: { day }, set: { day = Calendar.current.startOfDay(for: $0) }),
                                 in: ...Date.now,
                                 displayedComponents: .date
@@ -83,10 +83,10 @@ struct EditMemorySheet: View {
                             .environment(\.locale, Locale(identifier: "it_IT"))
                         }
                     } header: {
-                        Text("Quando")
+                        Text(String(localized: "Quando"))
                     } footer: {
                         if spansDays && !sameDay {
-                            Text("Le foto sono di \(days.count) giorni diversi e restano ognuna nel suo giorno.")
+                            Text(String(localized: "Le foto sono di \(days.count) giorni diversi e restano ognuna nel suo giorno."))
                         }
                     }
                 }
@@ -94,14 +94,14 @@ struct EditMemorySheet: View {
             }
             .themedList()
             .listStyle(.insetGrouped)
-            .navigationTitle(memories.count == 1 ? "Modifica foto" : "Modifica ricordo")
+            .navigationTitle(memories.count == 1 ? String(localized: "Modifica foto") : String(localized: "Modifica ricordo"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annulla") { dismiss() }
+                    Button(String(localized: "Annulla")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Salva") {
+                    Button(String(localized: "Salva")) {
                         MemoryActions.move(memories, to: subject, day: sameDay ? day : nil)
                         dismiss()
                     }
