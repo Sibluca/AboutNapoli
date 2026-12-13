@@ -221,7 +221,7 @@ struct MemoriesTab: View {
     private var emptyState: some View {
         VStack(spacing: 14) {
             // Pulcì with the gulf behind him: the photos of your outings in Naples.
-            PulciMascot(pose: .napoli)
+            PulciMascot(pose: .naples)
                 .frame(width: 220, height: 204)
                 .accessibilityHidden(true)
             Text(String(localized: "Le tue uscite in foto"))

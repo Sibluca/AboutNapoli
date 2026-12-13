@@ -13,10 +13,10 @@ struct PhotoCredit: Codable, Hashable {
     let source: String
     /// True when the colors were adapted to the app's tones (CC licenses require saying so).
     let edited: Bool
-    /// "dipinto" for the reproduction of a painting (the author is the painter); missing for a photo.
+    /// "painting" for the reproduction of a painting (the author is the painter); missing for a photo.
     var kind: String? = nil
 
-    var isPainting: Bool { kind == "dipinto" }
+    var isPainting: Bool { kind == "painting" }
 
     /// "Foto" or "Dipinto", for the label on the picture.
     var kindLabel: String { isPainting ? String(localized: "Dipinto") : String(localized: "Foto") }

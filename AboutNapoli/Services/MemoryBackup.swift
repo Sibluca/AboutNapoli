@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 /// The copy is a normal folder (in Files, on iCloud Drive, on a USB stick…) with the photos, named by day
 /// and place, and `ricordi.json` with the place, tour and date of each. "Riprendi" brings them all back.
 enum MemoryBackup {
-    /// The file that describes the copy.
+    /// The file that describes the copy. The Italian name is part of the copy format: copies saved earlier use it.
     static let manifestName = "ricordi.json"
 
     /// One photo in `ricordi.json`.

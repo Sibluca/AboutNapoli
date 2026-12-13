@@ -128,26 +128,26 @@ struct PlaceInfoSection: View {
     /// The texts of the entry, booking and accessibility values.
     private func entryText(_ entry: PlaceInfo.Entry) -> String {
         switch entry {
-        case .gratuito: String(localized: "Gratuito")
-        case .pagamento: String(localized: "A pagamento")
-        case .offerta: String(localized: "Offerta libera")
-        case .esterno: String(localized: "Non visitabile all'interno")
-        case .bigliettoMezzi: String(localized: "Serve il biglietto dei mezzi pubblici")
+        case .free: String(localized: "Gratuito")
+        case .paid: String(localized: "A pagamento")
+        case .donation: String(localized: "Offerta libera")
+        case .outsideOnly: String(localized: "Non visitabile all'interno")
+        case .transitTicket: String(localized: "Serve il biglietto dei mezzi pubblici")
         }
     }
 
     private func bookingText(_ booking: PlaceInfo.Booking) -> String {
         switch booking {
-        case .obbligatoria: String(localized: "Obbligatoria")
-        case .consigliata: String(localized: "Consigliata")
-        case .nonServe: String(localized: "Non serve")
+        case .required: String(localized: "Obbligatoria")
+        case .recommended: String(localized: "Consigliata")
+        case .notNeeded: String(localized: "Non serve")
         }
     }
 
     private func wheelchairText(_ wheelchair: PlaceInfo.Wheelchair) -> String {
         switch wheelchair {
-        case .si: String(localized: "Accessibile in sedia a rotelle")
-        case .inParte: String(localized: "In parte accessibile")
+        case .yes: String(localized: "Accessibile in sedia a rotelle")
+        case .partly: String(localized: "In parte accessibile")
         case .no: String(localized: "Non accessibile in sedia a rotelle")
         }
     }
@@ -159,7 +159,7 @@ struct PlaceInfoSection: View {
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
             switch info?.source {
-            case .ufficiale:
+            case .official:
                 if let source = info?.sourceURL, let url = URL(string: source) {
                     Link(destination: url) {
                         Label(String(localized: "Dal sito ufficiale, \(checkedLabel)"), systemImage: "checkmark.seal")
@@ -168,7 +168,7 @@ struct PlaceInfoSection: View {
                 }
             case .osm:
                 Label(String(localized: "Da OpenStreetMap (© i suoi contributori), \(checkedLabel)"), systemImage: "map")
-            case .luogo, .none:
+            case .inferred, .none:
                 EmptyView()
             }
             Text(String(localized: "Orari e prezzi possono cambiare: controlla prima di partire."))

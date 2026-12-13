@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Cerca su Wikimedia Commons foto alternative per un posto, solo con licenza libera.
+"""Searches Wikimedia Commons for alternative photos of a place, free licenses only.
 
-Uso:
-  python3 Tools/commons-search.py cerca "Palazzo Venezia Napoli giardino" cartella [quante]
-      scarica anteprime numerate (500 px) in cartella/ e scrive cartella/candidati.json
-  python3 Tools/commons-search.py categoria "Piscina Mirabilis" cartella [quante]
-      come "cerca", ma prende i file di una categoria di Commons (Category:Piscina Mirabilis): spesso più completa
-  python3 Tools/commons-search.py info "Nome_file.jpg"
-      stampa in JSON i dati da usare per il credito (autore, licenza, pagina, anteprima 1600 px)
+Usage:
+  python3 Tools/commons-search.py search "Palazzo Venezia Napoli giardino" folder [count]
+      downloads numbered previews (500 px) into folder/ and writes folder/candidates.json
+  python3 Tools/commons-search.py category "Piscina Mirabilis" folder [count]
+      like "search", but takes the files of a Commons category (Category:Piscina Mirabilis): often more complete
+  python3 Tools/commons-search.py info "File_name.jpg"
+      prints as JSON the data needed for the credit (author, license, page, 1600 px preview)
 
-Le licenze accettate sono le stesse di wiki-fetch.py: pubblico dominio, CC0, CC BY, CC BY-SA, FAL.
+The accepted licenses are the same as in wiki-fetch.py: public domain, CC0, CC BY, CC BY-SA, FAL.
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -27,7 +27,7 @@ def get(params):
                 return json.load(r)
         except Exception:
             time.sleep(5 * (attempt + 1))
-    raise RuntimeError("rete")
+    raise RuntimeError("network")
 
 
 def clean(text):
@@ -45,8 +45,8 @@ def describe(page, width):
         "width": info.get("width"), "height": info.get("height"),
         "mime": info.get("mime", ""),
         "page": info.get("descriptionurl"),
-        # Se manca l'autore si cita chi ha caricato il file (iiprop=user), come chiede la licenza.
-        "author": clean(meta.get("Artist", {}).get("value", "")) or info.get("user", "").split("~")[0] or "Autore sconosciuto",
+        # Without an author, credit whoever uploaded the file (iiprop=user), as the license requires.
+        "author": clean(meta.get("Artist", {}).get("value", "")) or info.get("user", "").split("~")[0] or "Unknown author",
         "license": lic,
         "licenseUrl": clean(meta.get("LicenseUrl", {}).get("value", "")) or None,
         "free": bool(FREE.match(lic)) and not re.search(r"\b(nc|nd)\b", lic, re.I),
@@ -67,7 +67,7 @@ def search(query, folder, limit=16, category=False):
         if "imageinfo" not in page:
             continue
         item = describe(page, 500)
-        # Autori che aggiungono condizioni proprie alla licenza (avvisi, divieti): meglio un'altra foto.
+        # Authors who add their own conditions to the license (notices, bans): better pick another photo.
         if len(item["author"]) > 120 or re.search(r"(?i)send me|social media|not in the public domain|specimen|legal action|ra ?boe", item["author"] + " " + item["file"]):
             continue
         if not item["free"] or item["mime"] not in ("image/jpeg", "image/png", "image/webp", "image/tiff"):
@@ -80,12 +80,12 @@ def search(query, folder, limit=16, category=False):
             req = urllib.request.Request(item["thumb"], headers=UA)
             open(dest, "wb").write(urllib.request.urlopen(req, timeout=60).read())
         except Exception as e:
-            print("anteprima non scaricata:", item["file"], e)
+            print("preview not downloaded:", item["file"], e)
             continue
         found.append(item)
         print(f"{n:02d}  {item['license']:<14} {item['width']}x{item['height']}  {item['file']}")
         time.sleep(0.5)
-    json.dump(found, open(os.path.join(folder, "candidati.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump(found, open(os.path.join(folder, "candidates.json"), "w"), ensure_ascii=False, indent=1)
 
 
 def info(filename, width=1600):
@@ -96,9 +96,9 @@ def info(filename, width=1600):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "cerca":
+    if sys.argv[1] == "search":
         search(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 16)
-    elif sys.argv[1] == "categoria":
+    elif sys.argv[1] == "category":
         search(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 30, category=True)
     elif sys.argv[1] == "info":
         print(json.dumps(info(sys.argv[2]), ensure_ascii=False, indent=1))

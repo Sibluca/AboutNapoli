@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// The Discover scene: Naples drawn full screen with Pulcì waving, by day or by night following
-/// the iPhone's appearance. The drawing (`home_scena`) is a single image; on top of it, at the same scale, are
-/// the hand (`home_mano`) and the yellow dashes (`home_trattini`): only they move. Every now and then the hand
+/// the iPhone's appearance. The drawing (`home_scene`) is a single image; on top of it, at the same scale, are
+/// the hand (`home_hand`) and the yellow dashes (`home_dashes`): only they move. Every now and then the hand
 /// pushes towards you as an invitation; tapping it (the hand is the button) gives a stronger push, rays and a
 /// vibration, and Scopri opens zooming out of the hand. The speech bubble sits where the drawing puts it, above
 /// the chest. The layers are rebuilt from the mockups with `Tools/home-scene.py`.
@@ -97,13 +97,13 @@ struct PulciHighFive: View {
         return ZStack {
             // Only the hand moves: an invitation now and then, a push when you tap it. It always grows from the wrist,
             // so it covers the hand drawn below and no double edges show.
-            Image("home_mano")
+            Image("home_hand")
                 .resizable()
                 .modifier(Beckon(isActive: !reduceMotion, scales: [1, 1.06, 1, 1.04, 1, 1], anchor: wrist))
                 .modifier(Push(trigger: reduceMotion ? 0 : hits, peak: 1.16, anchor: wrist))
 
             // The yellow dashes light up with the hand and move away when it pushes.
-            Image("home_trattini")
+            Image("home_dashes")
                 .resizable()
                 .modifier(Beckon(isActive: !reduceMotion, scales: [1, 1.1, 1, 1.07, 1, 1], anchor: wrist, dims: true))
                 .modifier(Push(trigger: reduceMotion ? 0 : hits, peak: 1.3, anchor: wrist))

@@ -157,14 +157,14 @@ scheda; l'icona della categoria resta solo se manca anche quello.
   divieti sui social): `Tools/commons-search.py` li scarta da solo. Niente foto il cui soggetto principale è un murale o un'opera d'arte recente: in Italia non c'è libertà di
   panorama e il diritto dell'artista resta anche se la foto è libera.
 - Ogni foto ha il suo credito in `Resources/photo-credits.json` (autore, licenza, link alla pagina su Commons; per i quadri
-  di pubblico dominio `"kind": "dipinto"`, così l'app scrive «Dipinto di…» invece di «Foto di…»). L'app lo
+  di pubblico dominio `"kind": "painting"`, così l'app scrive «Dipinto di…» invece di «Foto di…»). L'app lo
   mostra sull'immagine ("Foto: autore") e per intero nella scheda del posto, con il link alla pagina originale. Le licenze
   CC chiedono di citare l'autore e di dire se l'immagine è stata modificata: per questo il credito dice "colori adattati".
 - I colori sono adattati ai toni dell'app con `Tools/photo-grade.swift` (bilanciamento un po' più caldo, saturazione e
   contrasto appena morbidi), lato lungo 1200 px, HEIC: circa 150–250 KB a foto.
 - Se Commons non indica l'autore, il credito cita chi ha caricato il file (lo fa da sé `Tools/commons-search.py`).
-- Per cercare una foto: `python3 Tools/commons-search.py cerca "nome del posto Napoli" cartella` scarica anteprime numerate
-  solo con licenze libere; `categoria "Piscina Mirabilis (Bacoli)" cartella` sfoglia una categoria di Commons, spesso più
+- Per cercare una foto: `python3 Tools/commons-search.py search "nome del posto Napoli" cartella` scarica anteprime numerate
+  solo con licenze libere; `category "Piscina Mirabilis (Bacoli)" cartella` sfoglia una categoria di Commons, spesso più
   completa della ricerca; `python3 Tools/commons-search.py info "Nome_file.jpg"` dà autore, licenza e link per il credito.
   Wikimedia blocca chi scarica troppo in fretta o a misure non standard: le anteprime si chiedono a 500 o 1280 px, con
   qualche secondo di pausa.
@@ -177,7 +177,7 @@ Puoi aggiungere in `Assets.xcassets`:
 
 | Nome asset | Dove |
 |---|---|
-| `home_scena`, `home_mano`, `home_trattini` | Discover, di giorno e di notte (varianti chiaro/scuro), 880 × 1786: la scena dai mockup del team (Napoli con Pulcì, senza testi, fumetto, trofeo, barre e trattini), la mano e i trattini gialli negli stessi riquadri. Si rifanno con `Tools/pulci-cutout.swift` e `Tools/home-scene.py`; se cambia il disegno, aggiorna `PulciHighFive.Geometry` (polso, palmo, fumetto) |
+| `home_scene`, `home_hand`, `home_dashes` | Discover, di giorno e di notte (varianti chiaro/scuro), 880 × 1786: la scena dai mockup del team (Napoli con Pulcì, senza testi, fumetto, trofeo, barre e trattini), la mano e i trattini gialli negli stessi riquadri. Si rifanno con `Tools/pulci-cutout.swift` e `Tools/home-scene.py`; se cambia il disegno, aggiorna `PulciHighFive.Geometry` (polso, palmo, fumetto) |
 | `pulci_search` | Pulcì con la lente (fornito dal team): in cima all'itinerario che si apre dopo il 5 |
 | `pulci_celebrate` | Pulcì che esulta a pugni alzati (fornito dal team): alla fine di "Sto girando" e sulla cartolina |
 | `pulci_story` | Pulcì con la pergamena (fornito dal team): nel riquadro in fondo a "La storia del posto" |

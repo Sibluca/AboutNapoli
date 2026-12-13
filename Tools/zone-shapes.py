@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-# Forme delle zone per la mappa dei Traguardi ("La tua Napoli") → AboutNapoli/Resources/zones.json
+# Zone shapes for the Achievements map ("La tua Napoli") → AboutNapoli/Resources/zones.json
 #
-# Napoli su OpenStreetMap ha solo le 10 municipalità, troppo grandi per le nostre zone: le forme si calcolano dai posti.
-#   1. la costa: le linee "natural=coastline" di OpenStreetMap (© i suoi contributori, ODbL) nel golfo
-#      (riquadro 40.48,13.80 – 40.98,14.62), scaricate da Overpass con "out geom" in uno o più file JSON,
-#      diventano la terraferma più le isole;
-#   2. intorno a ogni posto un cerchio (più grande dove i posti della zona sono sparsi), uniti e arrotondati;
-#   3. ogni zona resta nelle celle di Voronoi dei suoi posti, così le zone vicine si toccano senza sovrapporsi;
-#   4. si taglia sulla terraferma, si tolgono i filamenti stretti e le briciole, e ogni posto resta dentro la sua zona.
+# On OpenStreetMap Naples only has its 10 municipalities, too large for our zones: the shapes are computed from the places.
+#   1. the coast: the OpenStreetMap "natural=coastline" lines (© its contributors, ODbL) in the gulf
+#      (box 40.48,13.80 – 40.98,14.62), downloaded from Overpass with "out geom" into one or more JSON files,
+#      become the mainland plus the islands;
+#   2. a circle around each place (larger where the zone's places are scattered), merged and rounded;
+#   3. each zone stays within the Voronoi cells of its places, so neighbouring zones touch without overlapping;
+#   4. it is cut along the mainland, thin strands and crumbs are removed, and every place stays inside its zone.
 #
-# Serve shapely 2 (per esempio: python3 -m venv venv && venv/bin/pip install "shapely<2.1"):
-#   venv/bin/python Tools/zone-shapes.py AboutNapoli/Resources/places.json <cartella con i JSON della costa> AboutNapoli/Resources/zones.json
-# Quando si aggiungono posti in una zona nuova o lontana dalle altre, va rilanciato.
+# Needs shapely 2 (for example: python3 -m venv venv && venv/bin/pip install "shapely<2.1"):
+#   venv/bin/python Tools/zone-shapes.py AboutNapoli/Resources/places.json <folder with the coast JSON> AboutNapoli/Resources/zones.json
+# Run it again when places are added in a new zone or far from the others.
 
 import glob
 import json
@@ -24,8 +24,8 @@ from shapely.geometry import LineString, MultiPoint, MultiPolygon, Point, Polygo
 from shapely.ops import linemerge, split, unary_union, voronoi_diagram
 
 LAT0 = 40.8
-KX = 111.32 * math.cos(math.radians(LAT0)) * 1000  # metri per grado di longitudine
-KY = 110.57 * 1000                                  # metri per grado di latitudine
+KX = 111.32 * math.cos(math.radians(LAT0)) * 1000  # metres per degree of longitude
+KY = 110.57 * 1000                                  # metres per degree of latitude
 
 
 def to_m(lon, lat):
@@ -41,7 +41,7 @@ def geom_to_m(g):
 
 
 def build_land(folder):
-    """Terraferma e isole del golfo dalle linee di costa."""
+    """Mainland and islands of the gulf from the coastlines."""
     ways = {}
     for path in glob.glob(folder + '/*.json'):
         for element in json.load(open(path)).get('elements', []):
@@ -94,12 +94,12 @@ def main(places_path, coast_folder, out_path):
         radius = max(320, min(1400, 0.9 * median_neighbour(pts)))
         region = unary_union([cell_of(pt) for pt in pts])
         blobs = unary_union([pt.buffer(radius, 24) for pt in pts])
-        smooth = blobs.buffer(radius * 0.8, 16).buffer(-radius * 0.8, 16)       # chiusura: unisce e arrotonda
+        smooth = blobs.buffer(radius * 0.8, 16).buffer(-radius * 0.8, 16)       # closing: merges and rounds
         territory = smooth.intersection(region).intersection(land)
-        territory = territory.buffer(-70, 8).buffer(70, 8).buffer(0)             # apertura: via i filamenti
+        territory = territory.buffer(-70, 8).buffer(70, 8).buffer(0)             # opening: removes thin strands
         shapes[zone] = keep_parts(territory, 60000).simplify(25, preserve_topology=True)
 
-    # Ogni posto dentro la sua zona: un cerchietto che resta nella cella del posto.
+    # Every place inside its zone: a small circle that stays within the place's cell.
     for zone, pts in zones.items():
         dots = unary_union([pt.buffer(90, 12).intersection(cell_of(pt)) for pt in pts])
         shapes[zone] = keep_parts(shapes[zone].union(dots).buffer(0), 15000).simplify(20, preserve_topology=True)
@@ -115,7 +115,7 @@ def main(places_path, coast_folder, out_path):
         lon, lat = to_ll(label.x, label.y)
         features.append({'zone': zone, 'label': [round(lat, 5), round(lon, 5)], 'polygons': rings})
     json.dump(features, open(out_path, 'w'), separators=(',', ':'))
-    print(f'{len(features)} zone → {out_path}')
+    print(f'{len(features)} zones → {out_path}')
 
 
 if __name__ == '__main__':

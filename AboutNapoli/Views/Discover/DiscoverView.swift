@@ -76,7 +76,7 @@ struct DiscoverView: View {
     /// "a 1,2 km", when the position is known.
     private func distanceLabel(for place: Place) -> String? {
         guard let meters = VisitTracker.distance(to: place, from: location.lastLocation) else { return nil }
-        return "a \(DateFormatting.distance(meters))"
+        return String(localized: "a \(DateFormatting.distance(meters))")
     }
 
     // MARK: - Body

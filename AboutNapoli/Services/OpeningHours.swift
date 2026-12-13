@@ -103,7 +103,7 @@ struct OpeningHours {
         return hour * 60 + minute
     }
 
-    // MARK: - Text, in the app's language
+    // MARK: - Text, in the app's language (the Italian words below are the Italian output)
 
     private static let shortDays = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"]
     private static let longDays = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]

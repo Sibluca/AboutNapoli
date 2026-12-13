@@ -1,11 +1,11 @@
-"""Dai mockup della Home: sfondo senza testi/fumetto/trofeo/barre/trattini, strato della mano e dei trattini."""
+"""From the Discover mockups: background without texts/bubble/trophy/bars/dashes, plus the hand and dashes layers."""
 import json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import sys
-# Uso: python3 Tools/home-scene.py cartella  (nella cartella: day.png, night.png 880x1786 e gli scontorni
-# day_cut.png, night_cut.png fatti con Tools/pulci-cutout.swift). Scrive *_bg.png, *_hand.png, *_lines.png.
+# Usage: python3 Tools/home-scene.py folder  (in the folder: day.png, night.png 880x1786 and the cutouts
+# day_cut.png, night_cut.png made with Tools/pulci-cutout.swift). Writes *_bg.png, *_hand.png, *_lines.png.
 D = sys.argv[1].rstrip('/') + '/'
 W, H = 880, 1786
 
@@ -15,7 +15,7 @@ def lum(a):
 
 
 def inpaint(img, hole, iters=(260, 220, 180, 140, 100)):
-    """Riempie `hole` (bool) diffondendo i colori intorno, dal grossolano al fine."""
+    """Fills `hole` (bool) by spreading the surrounding colors, from coarse to fine."""
     img = img.astype(np.float32)
     levels = [(img, hole)]
     for _ in range(4):
@@ -54,7 +54,7 @@ def make(name, palm_seed):
     cut = np.asarray(Image.open(D + name + '_cut.png').convert('RGBA').resize((W, H)))
     L = lum(rgb)
 
-    # --- Trattini gialli (in alto a destra della mano)
+    # --- Yellow dashes (top right of the hand)
     r, g, b = [rgb[..., k].astype(np.float32) for k in range(3)]
     yellow = (np.minimum(r, g) - b) / 255
     line_alpha = np.clip((yellow - 0.18) / 0.35, 0, 1)
@@ -69,9 +69,9 @@ def make(name, palm_seed):
     lines[..., :3] = color
     lines[..., 3] = (line_alpha * 255).astype(np.uint8)
 
-    # --- Mano: la pelle collegata al palmo, più il suo contorno nero, dentro la sagoma di Vision
+    # --- Hand: the skin connected to the palm, plus its black outline, inside the Vision silhouette
     skin = (r > 195) & (g > 120) & (g < 225) & (b > 80) & (b < 195) & (r - b > 35)
-    # crescita di 1 px alla volta dal palmo, solo sulla pelle: il contorno nero ferma il viso e l'orecchio
+    # grow 1 px at a time from the palm, only over skin: the black outline stops the face and the ear
     y0, y1, x0, x1 = 480, 1000, 420, 880
     zone = skin[y0:y1, x0:x1]
     grown = np.zeros_like(zone)
@@ -84,7 +84,7 @@ def make(name, palm_seed):
         grown = nxt
     hand_skin = np.zeros((H, W), bool)
     hand_skin[y0:y1, x0:x1] = grown
-    # niente collo/viso: la mano sta a destra del viso e sopra la manica
+    # no neck or face: the hand is right of the face and above the sleeve
     outline = grow(hand_skin, 10) & (L < 150)
     hand = grow(hand_skin | outline, 2)
     hand &= cut[..., 3] > 30
@@ -94,16 +94,16 @@ def make(name, palm_seed):
     handl[..., :3] = rgb
     handl[..., 3] = (hand_alpha * 255).astype(np.uint8)
 
-    # --- Cosa togliere dallo sfondo
+    # --- What to remove from the background
     hole_img = Image.new('L', (W, H), 0)
     d = ImageDraw.Draw(hole_img)
-    # barra di stato: ora, isola, icone
+    # status bar: time, island, icons
     d.rectangle((80, 20, 205, 88), fill=255)
     d.rounded_rectangle((325, 12, 555, 95), radius=40, fill=255)
     d.rectangle((630, 25, 820, 85), fill=255)
-    # trofeo (con l'ombra)
+    # trophy (with its shadow)
     d.ellipse((728, 120, 862, 254), fill=255)
-    # fumetto: il riquadro bianco trovato nel disegno, più la punta a sinistra e l'ombra
+    # speech bubble: the white box found in the drawing, plus the tail on the left and the shadow
     reg = rgb[1030:1240, 330:875].astype(int)
     white = reg.min(axis=2) > 238
     rows = np.where(white.sum(axis=1) > 200)[0]
@@ -112,13 +112,13 @@ def make(name, palm_seed):
     rounded(hole_img, (bx0 - 6, by0 - 10, bx1 + 12, by1 + 16), 52)
     d.rectangle((bx0 - 22, by0 + 38, bx0 + 4, by0 + 70), fill=255)
     bubble = (int(bx0), int(by0), int(bx1), int(by1))
-    # tab bar con l'ombra
+    # tab bar with its shadow
     rounded(hole_img, (20, 1586, 862, 1760), 70)
     hole = np.asarray(hole_img) > 0
-    # titolo e data: solo i pixel delle lettere
+    # title and date: only the pixels of the letters
     box = (slice(140, 300), slice(35, 700))
     Lb = L[box]
-    # di giorno lettere scure sul cielo chiaro, di notte lettere chiare sul cielo scuro
+    # by day dark letters on a light sky, by night light letters on a dark sky
     letters = (Lb < 150) if Lb.mean() > 120 else (Lb > 120)
     text = np.zeros((H, W), bool)
     text[box] = letters

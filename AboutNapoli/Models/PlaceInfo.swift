@@ -7,31 +7,31 @@ import Foundation
 struct PlaceInfo: Codable, Hashable {
     /// How you get in.
     enum Entry: String, Codable {
-        case gratuito, pagamento, offerta, esterno
-        case bigliettoMezzi = "biglietto_mezzi"
+        case free = "gratuito", paid = "pagamento", donation = "offerta", outsideOnly = "esterno"
+        case transitTicket = "biglietto_mezzi"
     }
 
     /// Whether you need to book.
     enum Booking: String, Codable {
-        case obbligatoria, consigliata
-        case nonServe = "non_serve"
+        case required = "obbligatoria", recommended = "consigliata"
+        case notNeeded = "non_serve"
     }
 
     /// Wheelchair access.
     enum Wheelchair: String, Codable {
-        case si
-        case inParte = "in_parte"
+        case yes = "si"
+        case partly = "in_parte"
         case no
     }
 
     /// Where the information comes from.
     enum Source: String, Codable {
         /// Read on the place's official website.
-        case ufficiale
+        case official = "ufficiale"
         /// From OpenStreetMap.
         case osm
         /// From the nature of the place (a square is always open, a church is free to enter).
-        case luogo
+        case inferred = "luogo"
     }
 
     /// Hours in a reduced OpenStreetMap syntax (see `OpeningHours`).

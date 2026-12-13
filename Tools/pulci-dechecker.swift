@@ -1,14 +1,14 @@
-// Uso: swiftc -O Tools/pulci-dechecker.swift -o /tmp/dechecker && /tmp/dechecker disegno.webp uscita.png
-// Per i disegni di Pulcì che arrivano con la scacchiera "finta trasparenza" stampata dentro (senza canale alfa).
-// Poi ritaglia ai bordi e riduci a 900 px prima di metterlo in Assets.xcassets.
+// Usage: swiftc -O Tools/pulci-dechecker.swift -o /tmp/dechecker && /tmp/dechecker drawing.webp output.png
+// For Pulcì drawings that arrive with the "fake transparency" checkerboard printed inside (no alpha channel).
+// Then crop to the edges and scale to 900 px before putting it in Assets.xcassets.
 import Foundation
 import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 
-// Toglie una scacchiera "disegnata" (finta trasparenza) intorno a un'illustrazione.
-// Un pixel è scacchiera se è grigio neutro e nei dintorni ci sono sia quadretti scuri sia chiari;
-// si tolgono solo le zone grandi così, poi si ripulisce l'alone e si sfuma il bordo di 1 px.
+// Removes a "drawn" checkerboard (fake transparency) around an illustration.
+// A pixel is checkerboard when it is neutral grey and both dark and light squares are around it;
+// only large areas like that are removed, then the halo is cleaned up and the edge is feathered by 1 px.
 let input = URL(fileURLWithPath: CommandLine.arguments[1])
 let output = URL(fileURLWithPath: CommandLine.arguments[2])
 let img = CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithURL(input as CFURL, nil)!, 0, nil)!
@@ -24,7 +24,7 @@ for i in 0..<n {
     value[i] = (r + g + b) / 3
     neutral[i] = max(r, g, b) - min(r, g, b) <= 12
 }
-// Immagini integrali dei quadretti scuri e chiari.
+// Integral images of the dark and light squares.
 func integral(_ test: (Int) -> Bool) -> [Int] {
     var s = [Int](repeating: 0, count: (w + 1) * (h + 1))
     for y in 0..<h { var row = 0
@@ -41,7 +41,7 @@ var cand = [Bool](repeating: false, count: n)
 for y in 0..<h { for x in 0..<w { let i = y * w + x
     if neutral[i] && value[i] >= 118 && value[i] <= 232 && count(darkI, x, y, 7) >= 10 && count(lightI, x, y, 7) >= 10 { cand[i] = true } } }
 
-// Componenti connesse: si tolgono solo quelle grandi.
+// Connected components: only the large ones are removed.
 var bg = [Bool](repeating: false, count: n), seen = [Bool](repeating: false, count: n)
 var stack = [Int](), comp = [Int]()
 for start in 0..<n where cand[start] && !seen[start] {
@@ -51,14 +51,14 @@ for start in 0..<n where cand[start] && !seen[start] {
             let j = ny * w + nx; if cand[j] && !seen[j] { seen[j] = true; stack.append(j) } } }
     if comp.count >= 600 { for i in comp { bg[i] = true } }
 }
-// Alone: grigi neutri attaccati allo sfondo.
+// Halo: neutral greys touching the background.
 for _ in 0..<3 {
     var add = [Int]()
     for y in 1..<(h-1) { for x in 1..<(w-1) { let i = y * w + x
         if !bg[i] && neutral[i] && value[i] >= 100 && value[i] <= 235 && (bg[i-1] || bg[i+1] || bg[i-w] || bg[i+w]) { add.append(i) } } }
     for i in add { bg[i] = true }
 }
-// Frammenti grigio-azzurri tra le pennellate del bordo: poco saturi e attaccati allo sfondo.
+// Grey-blue fragments between the brushstrokes of the edge: low saturation and touching the background.
 for _ in 0..<5 {
     var add = [Int]()
     for y in 1..<(h-1) { for x in 1..<(w-1) { let i = y * w + x
@@ -66,7 +66,7 @@ for _ in 0..<5 {
         if !bg[i] && max(r, g, b) - min(r, g, b) <= 30 && value[i] >= 110 && value[i] <= 232 && (bg[i-1] || bg[i+1] || bg[i-w] || bg[i+w]) { add.append(i) } } }
     for i in add { bg[i] = true }
 }
-// Isole piccole rimaste dentro lo sfondo.
+// Small islands left inside the background.
 var seen2 = [Bool](repeating: false, count: n)
 for start in 0..<n where !bg[start] && !seen2[start] {
     var st = [start], comp2 = [Int](); seen2[start] = true
@@ -75,7 +75,7 @@ for start in 0..<n where !bg[start] && !seen2[start] {
             let j = ny * w + nx; if !bg[j] && !seen2[j] { seen2[j] = true; st.append(j) } } }
     if comp2.count < 150 { for i in comp2 { bg[i] = true } }
 }
-// Bordi dell'immagine (i passaggi sopra li saltano): via se il pixel accanto, verso l'interno, è sfondo.
+// Image edges (the passes above skip them): removed when the next pixel inwards is background.
 for _ in 0..<3 {
     for x in 0..<w {
         if !bg[x] && neutral[x] && bg[w + x] { bg[x] = true }
@@ -100,4 +100,4 @@ for i in 0..<n { let a = max(0, min(1, soft[i])); if a == 0 { removed += 1 }
 let out = CGContext(data: &d, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4, space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
 let dest = CGImageDestinationCreateWithURL(output as CFURL, UTType.png.identifier as CFString, 1, nil)!
 CGImageDestinationAddImage(dest, out.makeImage()!, nil); CGImageDestinationFinalize(dest)
-print("tolti", removed, "su", n)
+print("removed", removed, "of", n)

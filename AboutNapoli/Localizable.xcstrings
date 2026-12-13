@@ -4582,6 +4582,16 @@
         }
       }
     },
+    "a %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ away"
+          }
+        }
+      }
+    },
     "a %@ da te": {
       "localizations": {
         "en": {

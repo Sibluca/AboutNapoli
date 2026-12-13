@@ -53,9 +53,9 @@ struct TimeSlotRow: View {
 
 #Preview {
     VStack(spacing: 8) {
-        TimeSlotRow(slot: .mattina, isSelected: false, isDisabled: true) {}
-        TimeSlotRow(slot: .pomeriggio, isSelected: true) {}
-        TimeSlotRow(slot: .sera, isSelected: false) {}
+        TimeSlotRow(slot: .morning, isSelected: false, isDisabled: true) {}
+        TimeSlotRow(slot: .afternoon, isSelected: true) {}
+        TimeSlotRow(slot: .evening, isSelected: false) {}
     }
     .padding()
 }

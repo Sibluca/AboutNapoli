@@ -19,10 +19,10 @@ enum PreviewData {
         }
         let sanita = store.places.first { $0.zone == .sanita }
         return EventStore(events: [
-            CityEvent(id: "anteprima-visita", title: "Esempio: visita guidata", summary: "Evento di prova per le anteprime.",
+            CityEvent(id: "preview-tour", title: "Sample: guided tour", summary: "Sample event for the previews.",
                       start: at(2, 10), end: at(2, 12), placeID: sanita?.id, address: nil, latitude: nil, longitude: nil, url: nil),
-            CityEvent(id: "anteprima-concerto", title: "Esempio: concerto", summary: "Evento di prova per le anteprime.",
-                      start: at(5, 21), end: nil, placeID: nil, address: "Napoli", latitude: 40.8358, longitude: 14.2488, url: nil)
+            CityEvent(id: "preview-concert", title: "Sample: concert", summary: "Sample event for the previews.",
+                      start: at(5, 21), end: nil, placeID: nil, address: "Naples", latitude: 40.8358, longitude: 14.2488, url: nil)
         ])
     }()
 
@@ -48,15 +48,15 @@ enum PreviewData {
 
         if let place = places.first(where: { $0.zone == .chiaia }) {
             let scheduled = SavedPlace(placeID: place.id)
-            scheduled.scheduledDate = TimeSlot.pomeriggio.date(on: .now.addingTimeInterval(2 * 86_400))
+            scheduled.scheduledDate = TimeSlot.afternoon.date(on: .now.addingTimeInterval(2 * 86_400))
             context.insert(scheduled)
         }
 
-        for place in places.filter({ $0.category == .misteri }).prefix(3) {
+        for place in places.filter({ $0.category == .mysteries }).prefix(3) {
             context.insert(VisitedPlace(placeID: place.id, visitedAt: .now.addingTimeInterval(-86_400)))
         }
 
-        for place in places.filter({ $0.category == .sapori }).prefix(2) {
+        for place in places.filter({ $0.category == .food }).prefix(2) {
             context.insert(SwipeRecord(placeID: place.id, liked: false))
         }
 

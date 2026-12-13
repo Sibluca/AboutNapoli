@@ -59,7 +59,7 @@ enum BadgeCatalog {
             let total = places.filter { $0.category == category }.count
             guard total > 0 else { continue }
             let progress = visited.filter { $0.category == category }.count
-            if category == .misteri {
+            if category == .mysteries {
                 badges.append(Badge(
                     id: "cat-misteri",
                     title: String(localized: "Tutti i misteri"),
@@ -69,7 +69,7 @@ enum BadgeCatalog {
                     goal: total
                 ))
             } else {
-                let goal = category == .panorami ? min(10, total) : min(5, total)
+                let goal = category == .views ? min(10, total) : min(5, total)
                 badges.append(Badge(
                     id: "cat-\(category.rawValue)",
                     title: "\(goal) \(category.badgeNoun)",

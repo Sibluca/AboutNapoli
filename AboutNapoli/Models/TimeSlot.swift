@@ -2,18 +2,18 @@ import Foundation
 
 /// Time slots of the "Quando ci vai?" sheet; the raw value is the hour.
 enum TimeSlot: Int, CaseIterable, Identifiable {
-    case mattina = 10
-    case pomeriggio = 15
-    case sera = 18
+    case morning = 10
+    case afternoon = 15
+    case evening = 18
 
     var id: Int { rawValue }
     var hour: Int { rawValue }
 
     var title: String {
         switch self {
-        case .mattina: String(localized: "Mattina")
-        case .pomeriggio: String(localized: "Pomeriggio")
-        case .sera: String(localized: "Sera")
+        case .morning: String(localized: "Mattina")
+        case .afternoon: String(localized: "Pomeriggio")
+        case .evening: String(localized: "Sera")
         }
     }
 

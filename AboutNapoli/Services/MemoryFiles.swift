@@ -38,7 +38,8 @@ enum MemoryFiles {
 
     // MARK: - Folders
 
-    /// The memories folder.
+    /// The memories folder. Its Italian name (and the thumbnails' one below) must stay:
+    /// renaming them would lose the photos already saved on the phone.
     static var directory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appending(path: "Ricordi", directoryHint: .isDirectory)

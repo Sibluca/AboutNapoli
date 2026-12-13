@@ -39,7 +39,7 @@ struct ScheduleForm: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var day: Date
-    @State private var slot: TimeSlot = .pomeriggio
+    @State private var slot: TimeSlot = .afternoon
     @State private var showsCalendar = false
     @State private var isSaving = false
 
@@ -241,7 +241,7 @@ struct ScheduleForm: View {
             slot = free
         } else if let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: day) {
             day = tomorrow
-            slot = .mattina
+            slot = .morning
         }
     }
 

@@ -1,8 +1,8 @@
 import Foundation
 import MapKit
 
-// Confronta le coordinate di places.json con quelle che trova Apple Mappe.
-// Uso: swift coords.swift places.json uscita.tsv [quanti]
+// Compares the coordinates in places.json with what Apple Maps finds.
+// Usage: swift coords.swift places.json output.tsv [count]
 struct Entry: Decodable { let id: String; let title: String; let latitude: Double; let longitude: Double }
 let args = CommandLine.arguments
 let entries = try JSONDecoder().decode([Entry].self, from: Data(contentsOf: URL(fileURLWithPath: args[1])))
@@ -23,12 +23,12 @@ for entry in entries.prefix(limit) {
             let d = Int(old.distance(from: CLLocation(latitude: c.latitude, longitude: c.longitude)))
             lines.append("\(entry.id)\t\(entry.title)\t\(item.name ?? "?")\t\(d)\t\(c.latitude)\t\(c.longitude)\t\(entry.latitude)\t\(entry.longitude)")
         } else {
-            lines.append("\(entry.id)\t\(entry.title)\t(nessun risultato)\t-1\t\t\t\(entry.latitude)\t\(entry.longitude)")
+            lines.append("\(entry.id)\t\(entry.title)\t(no result)\t-1\t\t\t\(entry.latitude)\t\(entry.longitude)")
         }
     } catch {
-        lines.append("\(entry.id)\t\(entry.title)\t(errore: \(error.localizedDescription))\t-1\t\t\t\(entry.latitude)\t\(entry.longitude)")
+        lines.append("\(entry.id)\t\(entry.title)\t(error: \(error.localizedDescription))\t-1\t\t\t\(entry.latitude)\t\(entry.longitude)")
     }
     try await Task.sleep(nanoseconds: 1_400_000_000)
 }
 try lines.joined(separator: "\n").write(to: URL(fileURLWithPath: args[2]), atomically: true, encoding: .utf8)
-print("fatto: \(lines.count - 1)")
+print("done: \(lines.count - 1)")

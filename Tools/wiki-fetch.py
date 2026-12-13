@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Raccoglie da Wikipedia (it) e Wikimedia Commons i dati per i posti candidati.
+"""Collects from Wikipedia (it) and Wikimedia Commons the data for candidate places.
 
-Uso: python3 Tools/wiki-fetch.py candidati.tsv uscita.json [cartella_foto]
-candidati.tsv: zona <TAB> titolo della voce di it.wikipedia [<TAB> file Commons scelto a mano]
+Usage: python3 Tools/wiki-fetch.py candidates.tsv output.json [photo_folder]
+candidates.tsv: zone <TAB> title of the it.wikipedia article [<TAB> Commons file chosen by hand]
 
-Per ogni voce: inizio del testo (per scrivere storia e riassunto con parole nostre), coordinate,
-foto principale con autore e licenza. Accetta solo licenze libere: pubblico dominio, CC0, CC BY, CC BY-SA.
-Se si passa una cartella, scarica la foto già ridotta (1600 px di larghezza).
+For each article: the start of the text (to write story and summary in our own words), coordinates,
+main photo with author and license. Only free licenses are accepted: public domain, CC0, CC BY, CC BY-SA.
+With a folder, the photo is downloaded already scaled (1600 px wide).
 """
 import json, re, sys, time, urllib.parse, urllib.request, html, os
 
@@ -19,9 +19,9 @@ def get(url, params):
             with urllib.request.urlopen(urllib.request.Request(url + "?" + q, headers=UA), timeout=30) as r:
                 return json.load(r)
         except Exception as e:
-            # Commons a volte rifiuta le richieste troppo ravvicinate: si aspetta sempre di più.
+            # Commons sometimes refuses requests that come too close together: wait longer each time.
             time.sleep(5 * (attempt + 1))
-    raise RuntimeError("rete: " + url)
+    raise RuntimeError("network: " + url)
 
 def clean(text):
     text = re.sub(r"<[^>]+>", "", text or "")
@@ -54,7 +54,7 @@ def main():
     src, out = sys.argv[1], sys.argv[2]
     folder = sys.argv[3] if len(sys.argv) > 3 else None
     rows = [l.rstrip("\n").split("\t") for l in open(src, encoding="utf-8") if l.strip() and not l.startswith("#")]
-    # Si riprende da dove si era rimasti.
+    # Resume from where the last run stopped.
     done = {}
     if os.path.exists(out):
         done = {r["query"]: r for r in json.load(open(out, encoding="utf-8"))}
@@ -81,8 +81,8 @@ def main():
                 item["photo"], item["error"] = None, str(e)
         results.append(item)
         json.dump(results, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        status = "MANCA" if item["missing"] else ("ok" if item.get("photo") and item["photo"]["free"] else "foto?")
-        print(f"{status:5} {zone:12} {title} -> {item.get('title')} | {(item.get('photo') or {}).get('license', '-')}", flush=True)
+        status = "MISSING" if item["missing"] else ("ok" if item.get("photo") and item["photo"]["free"] else "photo?")
+        print(f"{status:7} {zone:12} {title} -> {item.get('title')} | {(item.get('photo') or {}).get('license', '-')}", flush=True)
         time.sleep(1.0)
     json.dump(results, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if folder:

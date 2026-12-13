@@ -65,7 +65,7 @@ enum MapsLauncher {
         return !significantWords(name).isDisjoint(with: significantWords(place.title))
     }
 
-    /// Words too common to tell two places apart.
+    /// Words too common to tell two places apart. Mostly Italian on purpose: the place names are Italian.
     private static let commonWords: Set<String> = [
         "di", "del", "della", "dello", "dei", "degli", "delle", "da", "a", "al", "alla", "e", "il", "lo", "la", "i", "gli", "le",
         "in", "san", "santa", "santo", "sant", "chiesa", "basilica", "museo", "complesso", "monumentale", "parco", "palazzo",

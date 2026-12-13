@@ -44,7 +44,7 @@ struct HomeView: View {
             GeometryReader { proxy in
                 let frame = PulciHighFive.frame(filling: proxy.size)
                 ZStack(alignment: .topLeading) {
-                    Image("home_scena")
+                    Image("home_scene")
                         .resizable()
                         .frame(width: frame.width, height: frame.height)
                         .offset(x: frame.minX, y: frame.minY)

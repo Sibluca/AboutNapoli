@@ -128,7 +128,7 @@ Richieste del team dopo il resoconto su problemi e idee, una alla volta e provat
   appoggiate sul bordo della mappa invece di quattro foto giganti.
 - **Funzioni invertite (9 dicembre)**: la Home è a tutto schermo con solo il saluto e Pulcì davanti al golfo; il 5 apre
   Scopri (zoom dalla mano). "I posti di oggi" passa in cima a Mappa → Elenco al posto di "Pulcì ti propone": toccando un
-  posto Pulcì propone un giro che parte da lì (`PulciItineraries`, `ItineraryPlanner.itinerary(startingAt:)`); i filtri
+  posto Pulcì propone un giro che parte da lì (`PulciItineraries`, oggi `ItineraryPlanner.variedItinerary(startingAt:)`); i filtri
   restano nel foglio del giro, l'avviso di pioggia va sopra i posti di oggi. "Vai a Scopri" dagli stati vuoti apre
   direttamente Scopri (`AppNavigation.openDiscover`).
 - **Generatore di giri (9 dicembre)**: "I posti di oggi" nell'Elenco proponeva sempre lo stesso giro (restava un solo

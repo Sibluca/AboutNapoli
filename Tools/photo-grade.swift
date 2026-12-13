@@ -4,10 +4,10 @@ import CoreImage.CIFilterBuiltins
 import ImageIO
 import UniformTypeIdentifiers
 
-// Adatta una foto ai toni di About Napoli e la salva in HEIC, lato lungo 1200 px.
-// Uso: swift Tools/photo-grade.swift ingresso.jpg uscita.heic [anteprima.jpg]
-// Ritocco leggero: un po' più calda, saturazione appena smorzata (i blu e i verdi accesi non stonano
-// accanto all'arancio mattone), ombre appena sollevate per un aspetto morbido. Mai filtri vistosi.
+// Adapts a photo to About Napoli's tones and saves it as HEIC, long side 1200 px.
+// Usage: swift Tools/photo-grade.swift input.jpg output.heic [preview.jpg]
+// A light touch: slightly warmer, saturation barely softened (so vivid blues and greens do not clash
+// with the app's palette), shadows barely lifted for a soft look. Never showy filters.
 let args = CommandLine.arguments
 let input = URL(fileURLWithPath: args[1])
 let output = URL(fileURLWithPath: args[2])
@@ -18,7 +18,7 @@ guard let source = CGImageSourceCreateWithURL(input as CFURL, nil),
         kCGImageSourceCreateThumbnailFromImageAlways: true,
         kCGImageSourceCreateThumbnailWithTransform: true,
         kCGImageSourceThumbnailMaxPixelSize: 1200
-      ] as CFDictionary) else { print("illeggibile"); exit(1) }
+      ] as CFDictionary) else { print("unreadable"); exit(1) }
 var image = CIImage(cgImage: cg)
 
 let warm = CIFilter.temperatureAndTint()

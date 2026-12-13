@@ -10,7 +10,7 @@ struct PulciMascot: View {
         case search = "pulci_search"        // with the magnifying glass: the tour proposed after the high five
         case story = "pulci_story"          // with the scroll: tells the story of the place
         case reminder = "pulci_reminder"    // with the alarm clock: "Quando ci vai?"
-        case napoli = "pulci_napoli"        // with the gulf behind: empty Ricordi
+        case naples = "pulci_napoli"        // with the gulf behind: empty Ricordi
     }
 
     let pose: Pose
