@@ -59,15 +59,6 @@ struct DiscoverView: View {
     private var currentPlace: Place? { queue.first }
     private var visiblePlaces: [Place] { Array(queue.prefix(2)) }
 
-    private var progressTotal: Int { deck?.placeIDs.count ?? 0 }
-
-    /// Dark segments: up to the card you are looking at.
-    private var progressFilled: Int {
-        guard let deck else { return 0 }
-        if isBonus || deck.isCompleted { return progressTotal }
-        return min(deck.swipedIDs.count + 1, progressTotal)
-    }
-
     /// From -1 to 1: how far the card is dragged towards "Passo" or "Mi piace".
     private var swipeProgress: CGFloat {
         max(-1, min(1, dragOffset.width / swipeThreshold))
@@ -83,15 +74,9 @@ struct DiscoverView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if progressTotal > 0 && !isBonus {
-                DailyProgressBar(total: progressTotal, filled: progressFilled)
-                    .padding(.horizontal, Theme.screenMargin + 4)
-                    .padding(.top, 6)
-            }
-
             cardStack
                 .padding(.horizontal, Theme.screenMargin)
-                .padding(.top, 14)
+                .padding(.top, 16)
 
             actionButtons
                 .padding(.top, 18)

@@ -61,7 +61,7 @@ App iOS 17+ in SwiftUI + SwiftData + MapKit + CoreLocation, con 236 posti reali 
   ma sono nei backup dell'iPhone. Dal menu **•••** della scheda: **Salva una copia in File** (una cartella normale, anche su
   iCloud Drive, con le foto chiamate con giorno e posto e `ricordi.json` con posto, giro e data) e **Riprendi da una copia**,
   che rimette le foto che mancano (`MemoryBackup`). iCloud automatico richiede un account sviluppatore: per ora c'è la copia.
-- **Scopri**: ogni giorno Pulcì prepara **3 posti** (la barra a 3 segmenti in cima mostra a che punto sei).
+- **Scopri**: ogni giorno Pulcì prepara **3 posti**.
   Prima i posti mai visti, poi quelli passati. L'ordine si adatta ai tuoi gusti: ogni "Mi piace" (+2),
   "Passo" (−1) e visita (+3) pesa sulla categoria. Quando una categoria ti piace molto, la card mostra
   "Ti piacciono i misteri". Il numero di posti al giorno è `DailyPlanner.cardsPerDay`.
@@ -250,7 +250,7 @@ AboutNapoli/
 ├── Models/        Place, PlaceInfo (informazioni utili), PlaceCategory, Zone, ZoneShape (forme delle zone, da zones.json), SavedPlace, VisitedPlace, SwipeRecord, DailyDeck, Badge (collezioni e ZoneProgress), Itinerary, ItineraryPreferences (filtri dei giri), TimeSlot, CityEvent (eventi a orario fisso e ScheduledEvent), PhotoMemory (foto ricordo)
 ├── Services/      PlaceStore, Recommender, DailyPlanner, Streak, ItineraryPlanner, PlaceImageLoader (Look Around), LocationService, VisitTracker, MapsLauncher, ReminderScheduler, EventStore, PhoneCalendar (calendario dell'iPhone), CalendarActions, MemoryFiles (foto sul telefono), MemoryActions (ricordi e suggerimenti), NetworkMonitor (connessione, per le mappe), OpeningHours (orari e "aperto ora"), MemoryBackup (copia dei Ricordi in File), QuickShotCamera (scatto al volo con le due fotocamere), NaplesWeather (pioggia, da Open-Meteo), AppShortcuts (Siri e Comandi rapidi), PlacePhotos e ImageDecoding (foto dei posti: le HEIC si decodificano su una coda propria, al massimo 3 per volta, mai sul pool di Swift Concurrency, dove tante decodifiche insieme si bloccano)
 ├── Utilities/     DateFormatting, PreviewData
-├── Components/    toast (ToastView e ToastPresenter), Pulcì, miniature, StatPill, NumberPin, DailyProgressBar, StreakCard, PlaceArtwork, PlatformStyles (Liquid Glass, zoom), Controls (titolo di sezione, ×, "Mostra tutti", •••)…
+├── Components/    toast (ToastView e ToastPresenter), Pulcì, miniature, StatPill, NumberPin, StreakCard, PlaceArtwork, PlatformStyles (Liquid Glass, zoom), Controls (titolo di sezione, ×, "Mostra tutti", •••)…
 ├── Views/
 │   ├── Home/         Discover: Pulcì che chiede il 5 e apre Scopri; carosello dei posti di oggi (usato nell'Elenco)
 │   ├── Map/          Mappa a pallini, ricerca, Vicino a me, filtri; scheda Elenco (ListTab) con generatore di giri e salvati
