@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Riquadro con un numero e un'etichetta ("3 Salvati").
+/// A box with a number and a label ("3 Salvati").
 struct StatPill: View {
     let value: Int
     let label: String
@@ -20,7 +20,7 @@ struct StatPill: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
+        .cardBackground(cornerRadius: Theme.Radius.control)
         .accessibilityElement(children: .combine)
     }
 }

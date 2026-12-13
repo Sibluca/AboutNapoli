@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Dati finti per le anteprime di Xcode (database solo in memoria).
+/// Sample data for the Xcode previews (in-memory database).
 @MainActor
 enum PreviewData {
     static let store = PlaceStore()
@@ -9,7 +9,7 @@ enum PreviewData {
     static let navigation = AppNavigation()
     static let phone = PhoneCalendar()
 
-    /// Eventi di prova, solo per le anteprime di Xcode (l'app legge events.json).
+    /// Sample events, only for the Xcode previews (the app reads events.json).
     static let events: EventStore = {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
@@ -26,9 +26,9 @@ enum PreviewData {
         ])
     }()
 
-    /// Un database nuovo per ogni anteprima, con:
-    /// 4 posti salvati alla Sanità (così compare l'itinerario), 2 in altre zone, 1 in calendario,
-    /// 3 visite e qualche scelta su Misteri e Panorami (così si vedono i suggerimenti).
+    /// A new database for each preview, with:
+    /// 4 saved places in the Sanità (so a tour shows up), 2 in other zones, 1 in the calendar,
+    /// 3 visits and a few choices on Misteri and Panorami (so the suggestions show).
     static var container: ModelContainer {
         let configuration = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try! ModelContainer(
@@ -60,7 +60,7 @@ enum PreviewData {
             context.insert(SwipeRecord(placeID: place.id, liked: false))
         }
 
-        // Ieri, l'altro ieri e il giorno prima: posti del giorno finiti (serie di 3).
+        // Yesterday, the day before and the one before that: the day's places finished (a streak of 3).
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
         for offset in 1...3 {
@@ -77,7 +77,7 @@ enum PreviewData {
 }
 
 extension View {
-    /// Tutto quello che serve alle anteprime: posti, posizione e database finto.
+    /// Everything the previews need: places, position and a sample database.
     @MainActor
     func previewEnvironment() -> some View {
         self

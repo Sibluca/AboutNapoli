@@ -1,14 +1,14 @@
 import SwiftUI
 
-/// La card di Scopri: foto grande del posto, sotto il nome e una breve descrizione.
-/// Si trascina a destra (salva) o a sinistra (passa); toccando la card si apre la scheda del posto.
+/// The Scopri card: the place's large photo, with the name and a short description below.
+/// It is dragged right (save) or left (skip); tapping the card opens the place's detail page.
 struct PlaceCardView: View {
     let place: Place
-    /// Es. "Ti piacciono i misteri", quando l'app ha capito i tuoi gusti.
+    /// E.g. "Ti piacciono i misteri", once the app has learned your tastes.
     var reason: String? = nil
-    /// "a 1,2 km", se la posizione è nota.
+    /// "a 1,2 km", when the position is known.
     var distance: String? = nil
-    /// Da -1 (passo) a 1 (mi piace) mentre la card viene trascinata.
+    /// From -1 (skip) to 1 (like) while the card is dragged.
     var swipeProgress: CGFloat = 0
 
     @Environment(\.zoomNamespace) private var zoom
@@ -30,36 +30,35 @@ struct PlaceCardView: View {
 
             details
         }
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.window, style: .continuous))
+        .cardBackground(cornerRadius: Theme.Radius.window)
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.window, style: .continuous))
         .shadow(color: .black.opacity(0.10), radius: 20, y: 10)
         .accessibilityElement(children: .combine)
         .accessibilityHint(String(localized: "Tocca due volte per aprire la scheda del posto"))
     }
 
-    /// Etichette sulla foto. Se non c'è spazio per entrambe, "Gemma nascosta" resta solo come icona.
+    /// Labels on the photo. When both do not fit, "Gemma nascosta" stays as an icon only.
     private var chips: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                if place.hiddenGem {
-                    HiddenGemChip()
-                }
-                if let reason {
-                    ImageChip(title: reason, symbol: "heart")
-                }
-            }
-            HStack(spacing: 8) {
-                if place.hiddenGem {
-                    HiddenGemChip(iconOnly: true)
-                }
-                if let reason {
-                    ImageChip(title: reason, symbol: "heart")
-                }
-            }
+            chipRow(compactGem: false)
+            chipRow(compactGem: true)
         }
         .padding(14)
     }
 
+    /// The hidden-gem chip (full or icon only) and the taste reason.
+    private func chipRow(compactGem: Bool) -> some View {
+        HStack(spacing: 8) {
+            if place.hiddenGem {
+                HiddenGemChip(iconOnly: compactGem)
+            }
+            if let reason {
+                ImageChip(title: reason, symbol: "heart")
+            }
+        }
+    }
+
+    /// Name, summary and "category · zone · duration · distance".
     private var details: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(place.title)
@@ -92,7 +91,7 @@ struct PlaceCardView: View {
     }
 }
 
-/// Etichetta in vetro scuro sopra una foto.
+/// A dark glass label on top of a photo.
 struct ImageChip: View {
     let title: String
     let symbol: String
@@ -114,6 +113,7 @@ struct ImageChip: View {
     }
 }
 
+/// Icon and title, or the icon alone for the compact "Gemma nascosta".
 private struct ChipLabelStyle: LabelStyle {
     let iconOnly: Bool
 
@@ -130,9 +130,9 @@ private struct ChipLabelStyle: LabelStyle {
     }
 }
 
-/// Mentre trascini: la foto si tinge e compare il cuore (destra) o la ✕ (sinistra).
+/// While you drag: the photo takes a tint and the heart (right) or the ✕ (left) appears.
 struct SwipeFeedback: View {
-    /// Da -1 a 1.
+    /// From -1 to 1.
     let progress: CGFloat
 
     var body: some View {

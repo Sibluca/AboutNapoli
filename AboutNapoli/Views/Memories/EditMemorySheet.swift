@@ -1,13 +1,13 @@
 import SwiftUI
 import SwiftData
 
-/// Cosa modificare: una foto o un ricordo intero.
+/// What to edit: one photo or a whole memory.
 struct MemoryEditTarget: Identifiable {
     let id = UUID()
     let memories: [PhotoMemory]
 }
 
-/// Cambia posto e giorno a una o più foto già salvate.
+/// Changes the place and the day of one or more saved photos.
 struct EditMemorySheet: View {
     let memories: [PhotoMemory]
 
@@ -20,6 +20,7 @@ struct EditMemorySheet: View {
     @State private var day: Date
     @State private var sameDay: Bool
 
+    /// The days the photos were taken on.
     private let days: [Date]
 
     init(memories: [PhotoMemory]) {
@@ -31,6 +32,7 @@ struct EditMemorySheet: View {
         _sameDay = State(initialValue: days.count <= 1)
     }
 
+    /// The photos were taken on different days.
     private var spansDays: Bool { days.count > 1 }
 
     var body: some View {
@@ -51,7 +53,7 @@ struct EditMemorySheet: View {
                         .scrollIndicators(.hidden)
                         .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(memories.count == 1 ? String(localized: "1 foto") : String(localized: "\(memories.count) foto"))
+                        .accessibilityLabel(PhotoMemory.countLabel(memories.count))
                     }
 
                     Section(String(localized: "Dove")) {
@@ -80,7 +82,7 @@ struct EditMemorySheet: View {
                                 displayedComponents: .date
                             )
                             .tint(Theme.accent)
-                            .environment(\.locale, Locale(identifier: "it_IT"))
+                            .environment(\.locale, AppLanguage.locale)
                         }
                     } header: {
                         Text(String(localized: "Quando"))

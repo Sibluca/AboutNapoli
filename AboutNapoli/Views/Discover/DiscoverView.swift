@@ -1,15 +1,12 @@
 import SwiftUI
 import SwiftData
 
-/// Scopri: ogni giorno 3 posti scelti in base a quello che ti piace; finiti quelli si continua con altri posti,
-/// senza avvisi né schermate in mezzo: non c'è un limite.
-/// Una card alla volta: trascina a destra per salvare, a sinistra per passare, oppure usa ✕ e ♥.
-/// Dopo ogni scelta un toast offre "Annulla" e la card torna indietro.
-/// Toccando la card si apre la scheda del posto; in alto a destra i Traguardi.
+/// Scopri: every day 3 places picked on what you like; once they are done it goes on with other places,
+/// with no notices or screens in between: there is no limit.
+/// One card at a time: drag right to save, left to skip, or use ✕ and ♥.
+/// After each choice a toast offers "Annulla" and the card comes back.
+/// Tapping the card opens the place's detail page; the Achievements are at the top right.
 struct DiscoverView: View {
-    /// Il posto da mostrare per primo (quello toccato nel carosello della Home).
-    var startPlaceID: String? = nil
-
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -21,42 +18,39 @@ struct DiscoverView: View {
     @Query private var visits: [VisitedPlace]
     @AppStorage("hasSeenSwipeTip") private var hasSeenSwipeTip = false
 
-    /// I posti di oggi.
+    /// Today's places.
     @State private var deck: DailyDeck?
-    /// Finiti i posti del giorno: da qui la fila è infinita.
+    /// The day's places are done: from here on the queue is endless.
     @State private var isBonus = false
-    /// Le prossime card, già in ordine.
+    /// The next cards, already in order.
     @State private var queue: [Place] = []
-    /// Posti già mostrati in questa sessione (per non riproporli subito).
+    /// Places already shown in this session (so they do not come back right away).
     @State private var seenThisSession: Set<String> = []
-    /// Il posto toccato nella Home è già stato messo in cima.
-    @State private var usedStartPlace = false
 
     @State private var dragOffset: CGSize = .zero
     @State private var isSwiping = false
-    @State private var toast: ToastMessage?
-    @State private var toastTask: Task<Void, Never>?
+    @State private var toasts = ToastPresenter()
 
     private let swipeThreshold: CGFloat = 110
 
     private enum Decision { case like, pass }
 
-    /// Com'era tutto prima dell'ultima scelta: serve ad "Annulla".
+    /// How everything was before the last choice: what "Annulla" needs.
     private struct SwipeUndo {
         let place: Place
         let decision: Decision
-        /// La scelta che c'era già su questo posto (da un giorno precedente), se c'era.
+        /// The choice already made on this place (on an earlier day), if any.
         let previousSwipe: (liked: Bool, date: Date)?
-        /// Il "Mi piace" ha aggiunto il posto ai salvati (prima non c'era).
+        /// The "Mi piace" added the place to the saved ones (it was not there before).
         let addedSave: Bool
-        /// La scelta contava tra i posti del giorno, e magari li ha finiti.
+        /// The choice counted among the day's places, and maybe finished them.
         let markedInDeck: Bool
         let completedDeck: Bool
         let wasBonus: Bool
         let queue: [Place]
     }
 
-    // MARK: - Stato derivato
+    // MARK: - Derived state
 
     private var scores: [PlaceCategory: Double] {
         Recommender.categoryScores(swipes: swipes, visits: visits, store: store)
@@ -67,18 +61,19 @@ struct DiscoverView: View {
 
     private var progressTotal: Int { deck?.placeIDs.count ?? 0 }
 
-    /// Segmenti scuri: fino alla card che stai guardando.
+    /// Dark segments: up to the card you are looking at.
     private var progressFilled: Int {
         guard let deck else { return 0 }
         if isBonus || deck.isCompleted { return progressTotal }
         return min(deck.swipedIDs.count + 1, progressTotal)
     }
 
-    /// Da -1 a 1: quanto la card è trascinata verso "Passo" o "Mi piace".
+    /// From -1 to 1: how far the card is dragged towards "Passo" or "Mi piace".
     private var swipeProgress: CGFloat {
         max(-1, min(1, dragOffset.width / swipeThreshold))
     }
 
+    /// "a 1,2 km", when the position is known.
     private func distanceLabel(for place: Place) -> String? {
         guard let meters = VisitTracker.distance(to: place, from: location.lastLocation) else { return nil }
         return "a \(DateFormatting.distance(meters))"
@@ -87,26 +82,6 @@ struct DiscoverView: View {
     // MARK: - Body
 
     var body: some View {
-        discoverContent
-        .background(Theme.background)
-        .navigationTitle(String(localized: "Scopri"))
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink(value: AppRoute.achievements) {
-                    Image(systemName: "trophy.fill")
-                }
-                .accessibilityLabel(String(localized: "Traguardi"))
-            }
-        }
-        .onAppear(perform: loadToday)
-        .onChange(of: scenePhase) { _, phase in
-            // Se riapri l'app il giorno dopo, trovi i nuovi posti.
-            if phase == .active { loadToday() }
-        }
-    }
-
-    private var discoverContent: some View {
         VStack(spacing: 0) {
             if progressTotal > 0 && !isBonus {
                 DailyProgressBar(total: progressTotal, filled: progressFilled)
@@ -126,9 +101,25 @@ struct DiscoverView: View {
                 .padding(.horizontal, Theme.screenMargin)
                 .padding(.top, 12)
         }
+        .background(Theme.background)
+        .navigationTitle(String(localized: "Scopri"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink(value: AppRoute.achievements) {
+                    Image(systemName: "trophy.fill")
+                }
+                .accessibilityLabel(String(localized: "Traguardi"))
+            }
+        }
+        .onAppear(perform: loadToday)
+        .onChange(of: scenePhase) { _, phase in
+            // When you reopen the app the next day, the new places are there.
+            if phase == .active { loadToday() }
+        }
     }
 
-    // MARK: - Card
+    // MARK: - Cards
 
     @ViewBuilder
     private var cardStack: some View {
@@ -167,6 +158,7 @@ struct DiscoverView: View {
         }
     }
 
+    /// Drag far enough (or flick) to choose; otherwise the card springs back.
     private var dragGesture: some Gesture {
         DragGesture()
             .onChanged { value in
@@ -189,7 +181,7 @@ struct DiscoverView: View {
             }
     }
 
-    // MARK: - Pulsanti e area in basso
+    // MARK: - Buttons and bottom area
 
     private var actionButtons: some View {
         HStack(spacing: 36) {
@@ -199,10 +191,11 @@ struct DiscoverView: View {
         .disabled(currentPlace == nil)
     }
 
+    /// The toast after a choice or, until the first swipe, Pulcì's tip.
     private var bottomArea: some View {
         ZStack {
-            if let toast {
-                ToastView(message: toast) { navigation.show(.list) }
+            if let toast = toasts.message {
+                ToastView(message: toast) { navigation.tab = .list }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             } else if !hasSeenSwipeTip {
                 PulciTipView(text: String(localized: "Scorri a destra se ti piace, a sinistra per passare. Tocca la card per la scheda del posto."))
@@ -212,14 +205,14 @@ struct DiscoverView: View {
         .frame(maxHeight: .infinity, alignment: .top)
     }
 
-    // MARK: - Posti del giorno
+    // MARK: - The day's places
 
-    /// Carica (o crea) i posti di oggi. Se è cambiato il giorno riparte da capo.
+    /// Loads (or creates) today's places. When the day has changed it starts over.
     private func loadToday() {
         guard let today = DailyPlanner.todayDeck(context: context, store: store) else { return }
         if deck?.day != today.day {
             deck = today
-            // Se i posti di oggi li hai già scelti, si riparte direttamente con quelli in più.
+            // When today's places were already chosen, it goes straight on with the extra ones.
             isBonus = today.isCompleted
             seenThisSession.removeAll()
             queue.removeAll()
@@ -228,30 +221,21 @@ struct DiscoverView: View {
         if queue.isEmpty { refill() }
     }
 
-    // MARK: - Azioni
+    // MARK: - Actions
 
+    /// Adds the next cards: the day's places still to choose or, after them, other places.
     private func refill() {
         if isBonus {
-            // Il posto toccato nella Home apre Scopri anche quando quelli di oggi sono già stati scelti.
-            if queue.isEmpty, !usedStartPlace, let startPlaceID, let place = store.place(id: startPlaceID) {
-                queue.append(place)
-            }
-            usedStartPlace = true
             refillBonus()
         } else {
             let shown = Set(queue.map(\.id))
-            var remaining = (deck?.remainingIDs ?? [])
+            queue += (deck?.remainingIDs ?? [])
                 .filter { !shown.contains($0) }
                 .compactMap { store.place(id: $0) }
-            if queue.isEmpty, !usedStartPlace, let startPlaceID, let index = remaining.firstIndex(where: { $0.id == startPlaceID }) {
-                remaining.insert(remaining.remove(at: index), at: 0)
-            }
-            usedStartPlace = true
-            queue.append(contentsOf: remaining)
         }
     }
 
-    /// Dopo i posti del giorno: tiene sempre qualche card pronta, la fila non finisce mai.
+    /// After the day's places: always keeps a few cards ready, the queue never ends.
     private func refillBonus() {
         guard queue.count < 4 else { return }
         let shown = Set(queue.map(\.id))
@@ -262,13 +246,14 @@ struct DiscoverView: View {
             excluding: shown.union(seenThisSession)
         )
         if next.isEmpty {
-            // Visto tutto in questa sessione: si ricomincia il giro.
+            // Everything seen in this session: start the round again.
             seenThisSession.removeAll()
             next = Recommender.nextCards(places: store.places, swipes: swipes, scores: scores, excluding: shown)
         }
         queue.append(contentsOf: next.prefix(8))
     }
 
+    /// Throws the card off screen, records the choice and offers "Annulla".
     private func swipe(_ decision: Decision) {
         guard !isSwiping, let place = currentPlace else { return }
         isSwiping = true
@@ -281,7 +266,7 @@ struct DiscoverView: View {
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(220))
 
-            // Valori copiati adesso: il record è lo stesso oggetto che `recordSwipe` sta per cambiare.
+            // Values copied now: the record is the same object `recordSwipe` is about to change.
             let previous = swipes.first { $0.placeID == place.id }.map { (liked: $0.liked, date: $0.date) }
             let wasSaved = context.savedPlace(id: place.id) != nil
             let wasInDeck = !isBonus && deck?.remainingIDs.contains(place.id) == true
@@ -300,7 +285,7 @@ struct DiscoverView: View {
                 dragOffset = .zero
                 if !queue.isEmpty { queue.removeFirst() }
                 if !isBonus, let deck {
-                    // Con l'ultima card del giorno la giornata conta per la serie e si continua con altri posti.
+                    // With the day's last card the day counts for the streak and it goes on with other places.
                     finishedToday = deck.markSwiped(place.id)
                     if finishedToday {
                         isBonus = true
@@ -321,9 +306,9 @@ struct DiscoverView: View {
             )
             let undo: @MainActor () -> Void = { undoSwipe(step) }
             if decision == .like {
-                showToast(ToastMessage(icon: "heart.fill", iconColor: Theme.accent, text: String(localized: "Salvato nei tuoi posti"), actionTitle: String(localized: "Vedi"), undo: undo))
+                toasts.show(ToastMessage(icon: "heart.fill", iconColor: Theme.accent, text: String(localized: "Salvato nei tuoi posti"), actionTitle: String(localized: "Vedi"), undo: undo))
             } else {
-                showToast(ToastMessage(icon: "xmark", text: String(localized: "Scartato"), undo: undo))
+                toasts.show(ToastMessage(icon: "xmark", text: String(localized: "Scartato"), undo: undo))
             }
 
             refill()
@@ -331,15 +316,14 @@ struct DiscoverView: View {
         }
     }
 
-    /// "Annulla": la scelta, il salvataggio e il conto dei posti di oggi tornano com'erano,
-    /// e la card rientra dal lato da cui era uscita.
+    /// "Annulla": the choice, the save and the count of today's places go back to how they were,
+    /// and the card comes back in from the side it left.
     private func undoSwipe(_ step: SwipeUndo) {
         guard !isSwiping else { return }
-        toastTask?.cancel()
-        withAnimation(.easeOut(duration: 0.2)) { toast = nil }
+        toasts.hide()
 
         let target = step.place.id
-        if let record = try? context.fetch(FetchDescriptor<SwipeRecord>(predicate: #Predicate { $0.placeID == target })).first {
+        if let record = context.swipeRecord(placeID: target) {
             if let previous = step.previousSwipe {
                 record.liked = previous.liked
                 record.date = previous.date
@@ -347,7 +331,7 @@ struct DiscoverView: View {
                 context.delete(record)
             }
         }
-        // Subito sul disco: se l'app si chiude ora, la scelta annullata non deve tornare.
+        // Straight to disk: if the app closes now, the undone choice must not come back.
         defer { try? context.save() }
         if step.addedSave, let item = context.savedPlace(id: target) {
             CalendarActions.removeSaved(item, context: context, phone: phone)
@@ -368,23 +352,9 @@ struct DiscoverView: View {
         }
         guard !reduceMotion else { return }
         Task { @MainActor in
-            // Un istante perché la card compaia fuori dallo schermo, poi rientra.
+            // A moment for the card to appear off screen, then it comes back in.
             try? await Task.sleep(for: .milliseconds(30))
             withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) { dragOffset = .zero }
-        }
-    }
-
-    private func showToast(_ message: ToastMessage) {
-        toastTask?.cancel()
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-            toast = message
-        }
-        toastTask = Task { @MainActor in
-            try? await Task.sleep(for: message.duration)
-            guard !Task.isCancelled else { return }
-            withAnimation(.easeOut(duration: 0.25)) {
-                toast = nil
-            }
         }
     }
 }

@@ -1,27 +1,27 @@
 import SwiftUI
 
-/// La scena della Home (Discover): Napoli disegnata a tutto schermo con Pulcì che saluta, di giorno o di notte
-/// secondo l'aspetto dell'iPhone. Il disegno (`home_scena`) è un'immagine sola; sopra, alla stessa scala, ci sono
-/// la mano (`home_mano`) e i trattini gialli (`home_trattini`): solo loro si muovono. Ogni tanto la mano si spinge
-/// verso di te come per invitarti; toccandola (è lei il pulsante): spinta più forte, raggi, vibrazione, e si apre
-/// Scopri con uno zoom che parte dalla mano. Il fumetto sta dove lo mette il disegno, sopra il busto.
-/// Gli strati si rifanno dai mockup con `Tools/home-scene.py`.
+/// The Discover scene: Naples drawn full screen with Pulcì waving, by day or by night following
+/// the iPhone's appearance. The drawing (`home_scena`) is a single image; on top of it, at the same scale, are
+/// the hand (`home_mano`) and the yellow dashes (`home_trattini`): only they move. Every now and then the hand
+/// pushes towards you as an invitation; tapping it (the hand is the button) gives a stronger push, rays and a
+/// vibration, and Scopri opens zooming out of the hand. The speech bubble sits where the drawing puts it, above
+/// the chest. The layers are rebuilt from the mockups with `Tools/home-scene.py`.
 struct PulciHighFive: View {
     let message: String
     var onHighFive: () -> Void
-    /// Dove sta il disegno sullo schermo (lo riempie, centrato: vedi `frame(filling:)`).
+    /// Where the drawing sits on screen (it fills it, centered: see `frame(filling:)`).
     let frame: CGRect
 
-    /// Il disegno: 880 × 1786 punti, giorno e notte.
+    /// The drawing: 880 × 1786 points, day and night.
     static let canvas = CGSize(width: 880, height: 1786)
 
-    /// Punti del disegno, in frazioni: il giorno e la notte hanno Pulcì e il fumetto poco spostati.
+    /// Points of the drawing, as fractions: day and night have Pulcì and the bubble slightly moved.
     struct Geometry {
-        /// Il polso: da qui la mano cresce verso di te.
+        /// The wrist: the hand grows towards you from here.
         let wrist: UnitPoint
-        /// Il centro del palmo, dove si tocca.
+        /// The centre of the palm, where you tap.
         let palm: UnitPoint
-        /// Il fumetto senza la punta.
+        /// The speech bubble without its tail.
         let bubble: CGRect
 
         static let day = Geometry(wrist: UnitPoint(x: 0.703, y: 0.515), palm: UnitPoint(x: 0.721, y: 0.432),
@@ -30,10 +30,10 @@ struct PulciHighFive: View {
                                     bubble: CGRect(x: 0.4159, y: 0.6075, width: 0.5432, height: 0.0773))
     }
 
-    /// Diametro della zona da toccare intorno al palmo, rispetto alla larghezza del disegno.
+    /// Diameter of the tappable area around the palm, relative to the drawing's width.
     static let handTarget: CGFloat = 0.30
 
-    /// Il riquadro del disegno che riempie `size` restando centrato, come `scaledToFill`.
+    /// The frame of the drawing that fills `size` and stays centered, like `scaledToFill`.
     static func frame(filling size: CGSize) -> CGRect {
         let scale = max(size.width / canvas.width, size.height / canvas.height)
         let width = canvas.width * scale, height = canvas.height * scale
@@ -48,6 +48,7 @@ struct PulciHighFive: View {
 
     private var geometry: Geometry { colorScheme == .dark ? .night : .day }
 
+    /// A point of the drawing in screen coordinates.
     private func point(_ unit: UnitPoint) -> CGPoint {
         CGPoint(x: frame.minX + frame.width * unit.x, y: frame.minY + frame.height * unit.y)
     }
@@ -62,7 +63,7 @@ struct PulciHighFive: View {
                 .frame(width: frame.width * 0.42, height: frame.width * 0.42)
                 .position(palm)
 
-            // La mano è il pulsante: invisibile, ma grande abbastanza da prenderla al volo.
+            // The hand is the button: invisible, but large enough to catch on the fly.
             Button(action: highFive) {
                 Circle()
                     .fill(Color.clear)
@@ -76,7 +77,7 @@ struct PulciHighFive: View {
             .zoomSource(.today, in: zoomNamespace)
             .position(palm)
 
-            // Il fumetto copre esattamente quello del disegno; la punta va verso Pulcì.
+            // The bubble covers exactly the drawn one; the tail points towards Pulcì.
             SpeechBubble(text: message, tail: .leading, fill: .white, tailPosition: 0.38,
                          fillsWidth: true, minHeight: frame.height * bubble.height,
                          font: .system(.body, design: .rounded, weight: .semibold))
@@ -89,19 +90,19 @@ struct PulciHighFive: View {
         .sensoryFeedback(.impact(weight: .heavy, intensity: 1), trigger: hits)
     }
 
-    // MARK: - Mano e trattini
+    // MARK: - Hand and dashes
 
     private var layers: some View {
         let wrist = geometry.wrist
         return ZStack {
-            // Solo la mano si muove: invito ogni tanto, spinta quando la tocchi. Cresce sempre dal polso,
-            // così copre la mano disegnata sotto e non si vedono bordi doppi.
+            // Only the hand moves: an invitation now and then, a push when you tap it. It always grows from the wrist,
+            // so it covers the hand drawn below and no double edges show.
             Image("home_mano")
                 .resizable()
                 .modifier(Beckon(isActive: !reduceMotion, scales: [1, 1.06, 1, 1.04, 1, 1], anchor: wrist))
                 .modifier(Push(trigger: reduceMotion ? 0 : hits, peak: 1.16, anchor: wrist))
 
-            // I trattini gialli si accendono con la mano e si allontanano quando spinge.
+            // The yellow dashes light up with the hand and move away when it pushes.
             Image("home_trattini")
                 .resizable()
                 .modifier(Beckon(isActive: !reduceMotion, scales: [1, 1.1, 1, 1.07, 1, 1], anchor: wrist, dims: true))
@@ -113,12 +114,13 @@ struct PulciHighFive: View {
         .accessibilityHidden(true)
     }
 
+    /// The high five: push, rays and vibration, then Scopri opens.
     private func highFive() {
         guard !isWaiting else { return }
         hits += 1
         isWaiting = true
         Task { @MainActor in
-            // Lascia finire la spinta della mano prima di aprire Scopri.
+            // Let the hand's push finish before opening Scopri.
             try? await Task.sleep(for: .milliseconds(reduceMotion ? 150 : 550))
             isWaiting = false
             onHighFive()
@@ -126,17 +128,17 @@ struct PulciHighFive: View {
     }
 }
 
-// MARK: - Movimento
+// MARK: - Motion
 
-/// L'invito: ogni tanto la mano si spinge due volte verso di te, poi si ferma un momento.
-/// Cresce dal polso, così copre sempre il disegno sotto. Con Riduci movimento resta ferma.
+/// The invitation: now and then the hand pushes towards you twice, then rests for a moment.
+/// It grows from the wrist, so it always covers the drawing below. With Reduce Motion it stays still.
 private struct Beckon: ViewModifier {
     let isActive: Bool
-    /// Scala per ogni fase: due spinte, poi una pausa.
+    /// Scale of each phase: two pushes, then a pause.
     let scales: [CGFloat]
-    /// Il polso, da cui cresce la mano.
+    /// The wrist, from which the hand grows.
     let anchor: UnitPoint
-    /// I trattini: più tenui a riposo, accesi sulle spinte.
+    /// The dashes: fainter at rest, bright on the pushes.
     var dims = false
 
     func body(content: Content) -> some View {
@@ -146,7 +148,7 @@ private struct Beckon: ViewModifier {
                     .scaleEffect(scales[index], anchor: anchor)
                     .opacity(dims ? (scales[index] > 1 ? 1 : 0.9) : 1)
             } animation: { index in
-                // L'ultima fase ripete la quiete: è la pausa prima del prossimo invito.
+                // The last phase repeats the rest: it is the pause before the next invitation.
                 index == scales.count - 1 ? .linear(duration: 1.8) : .easeInOut(duration: 0.26)
             }
         } else {
@@ -155,28 +157,30 @@ private struct Beckon: ViewModifier {
     }
 }
 
-/// Il "batti il 5": la mano si spinge verso di te e torna.
+/// The "high five": the hand pushes towards you and comes back.
 private struct Push: ViewModifier {
     let trigger: Int
     let peak: CGFloat
     let anchor: UnitPoint
 
+    /// Still, pushed out, back to rest.
     private enum Phase: CaseIterable { case rest, push, settle }
 
     func body(content: Content) -> some View {
         content.phaseAnimator(Phase.allCases, trigger: trigger) { content, phase in
             content.scaleEffect(phase == .push ? peak : 1, anchor: anchor)
         } animation: { phase in
-            // Al ritorno niente rimbalzo sotto 1: la mano coprirebbe meno di quella disegnata sotto.
+            // No bounce below 1 on the way back: the hand would cover less than the one drawn below.
             phase == .push ? .spring(response: 0.18, dampingFraction: 0.55) : .easeOut(duration: 0.32)
         }
     }
 }
 
-/// Raggi che partono dalla mano quando le batti il 5.
+/// Rays bursting from the hand when you give it a high five.
 private struct HighFiveBurst: View {
     let trigger: Int
 
+    /// Small and invisible, full size, larger and fading.
     private enum Phase: CaseIterable {
         case hidden, pop, fade
 
@@ -217,21 +221,22 @@ private struct HighFiveBurst: View {
     }
 }
 
-// MARK: - Fumetto
+// MARK: - Speech bubble
 
-/// Fumetto di Pulcì, con la punta verso di lui.
+/// Pulcì's speech bubble, with its tail pointing towards him.
 struct SpeechBubble: View {
-    enum Tail { case trailing, leading, topLeading }
+    /// The side the tail comes out of.
+    enum Tail { case leading, topLeading }
 
     let text: String
-    var tail: Tail = .trailing
-    /// Bianco sullo sfondo grigio della Home; grigio chiaro sui fogli bianchi.
-    var fill: Color = Theme.raised
-    /// Altezza della punta laterale, in frazione dell'altezza del fumetto.
+    let tail: Tail
+    /// White on the Discover sky; light lavender on white sheets.
+    let fill: Color
+    /// Height of the side tail, as a fraction of the bubble's height.
     var tailPosition: CGFloat = 0.62
-    /// Il fumetto occupa tutta la larghezza che gli si dà (non solo quella del testo).
+    /// The bubble takes all the width it is given (not just the text's).
     var fillsWidth = false
-    /// Altezza minima del fumetto, punta esclusa.
+    /// Minimum height of the bubble, tail excluded.
     var minHeight: CGFloat = 0
     var font: Font = .pulciVoice
 
@@ -252,17 +257,13 @@ struct SpeechBubble: View {
             .padding(tailEdge, 12)
     }
 
-    /// Spazio per la punta, dal lato in cui esce.
+    /// Room for the tail, on the side it comes out of.
     private var tailEdge: Edge.Set {
-        switch tail {
-        case .trailing: .trailing
-        case .leading: .leading
-        case .topLeading: .top
-        }
+        tail == .leading ? .leading : .top
     }
 }
 
-/// Rettangolo arrotondato con la punta a destra, a sinistra o in alto a sinistra.
+/// Rounded rectangle with the tail on the left or at the top left.
 private struct BubbleShape: Shape {
     let tail: SpeechBubble.Tail
     var tailPosition: CGFloat = 0.62
@@ -270,11 +271,6 @@ private struct BubbleShape: Shape {
     func path(in rect: CGRect) -> Path {
         var path = Path(roundedRect: rect, cornerRadius: 22, style: .continuous)
         switch tail {
-        case .trailing:
-            let tipY = rect.minY + rect.height * tailPosition
-            path.move(to: CGPoint(x: rect.maxX - 2, y: tipY - 10))
-            path.addQuadCurve(to: CGPoint(x: rect.maxX + 12, y: tipY + 6), control: CGPoint(x: rect.maxX + 4, y: tipY + 2))
-            path.addQuadCurve(to: CGPoint(x: rect.maxX - 6, y: tipY + 10), control: CGPoint(x: rect.maxX + 2, y: tipY + 10))
         case .leading:
             let tipY = rect.minY + rect.height * tailPosition
             path.move(to: CGPoint(x: rect.minX + 2, y: tipY - 10))

@@ -1,17 +1,17 @@
 import Foundation
 import SwiftData
 
-/// I posti del giorno in Scopri (3, uno per segmento della barra sotto "Scopri").
-/// Quando li hai scelti tutti il giorno conta per la serie "🔥 4 giorni di fila" e Scopri continua con altri posti.
+/// Today's places in Scopri (3, one per segment of the bar under "Scopri").
+/// Once you have chosen them all, the day counts for the streak ("🔥 4 giorni di fila") and Scopri goes on with other places.
 @Model
 final class DailyDeck {
-    /// Inizio del giorno a cui si riferisce il mazzo.
+    /// Start of the day the deck belongs to.
     @Attribute(.unique) var day: Date
-    /// I posti del giorno, in ordine.
+    /// The day's places, in order.
     var placeIDs: [String]
-    /// Quelli già scelti con "Mi piace" o "Passo".
+    /// Those already chosen with "Mi piace" or "Passo".
     var swipedIDs: [String]
-    /// Quando hai finito i posti del giorno.
+    /// When you finished the day's places.
     var completedAt: Date?
 
     init(day: Date, placeIDs: [String]) {
@@ -22,12 +22,12 @@ final class DailyDeck {
 
     var isCompleted: Bool { completedAt != nil }
 
-    /// Posti del giorno ancora da scegliere, in ordine.
+    /// The day's places still to choose, in order.
     var remainingIDs: [String] {
         placeIDs.filter { !swipedIDs.contains($0) }
     }
 
-    /// Segna il posto come scelto. Restituisce `true` se con questo hai finito i posti del giorno.
+    /// Marks the place as chosen. Returns `true` when this finishes the day's places.
     @discardableResult
     func markSwiped(_ placeID: String, now: Date = .now) -> Bool {
         guard placeIDs.contains(placeID), !swipedIDs.contains(placeID) else { return false }

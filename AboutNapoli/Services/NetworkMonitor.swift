@@ -1,8 +1,8 @@
 import SwiftUI
 import Network
 
-/// Sa se l'iPhone è collegato a Internet. Senza connessione Apple Mappe non scarica la mappa
-/// e mostra solo una griglia: le mappe dell'app lo dicono e si ricaricano quando la rete torna.
+/// Knows whether the iPhone is online. Without a connection Apple Maps cannot download the map
+/// and shows only a grid: the app's maps say so and reload when the network comes back.
 @Observable
 final class NetworkMonitor {
     static let shared = NetworkMonitor()
@@ -19,8 +19,8 @@ final class NetworkMonitor {
     }
 }
 
-/// Avviso "Sei offline" sopra una mappa; quando la connessione torna la mappa si ricrea,
-/// così riscarica i pezzi che mancavano invece di restare a quadretti.
+/// "Sei offline" notice over a map; when the connection comes back the map is rebuilt,
+/// so it downloads the missing tiles instead of staying a grid.
 private struct MapConnectionModifier: ViewModifier {
     let alignment: Alignment
     let padding: EdgeInsets
@@ -51,7 +51,7 @@ private struct MapConnectionModifier: ViewModifier {
 }
 
 extension View {
-    /// Per le mappe: avviso quando sei offline e nuovo caricamento quando torna la connessione.
+    /// For maps: a notice while offline and a reload when the connection comes back.
     func mapConnectionNotice(alignment: Alignment = .bottom, padding: EdgeInsets = EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 12)) -> some View {
         modifier(MapConnectionModifier(alignment: alignment, padding: padding))
     }

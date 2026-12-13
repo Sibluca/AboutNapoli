@@ -2,8 +2,8 @@ import SwiftUI
 import AVFoundation
 import SwiftData
 
-/// "Scatta al volo" durante il giro: un tocco, la foto del posto e subito dopo la tua faccia, unite come in BeReal.
-/// La foto finisce nei Ricordi, sul posto della tappa.
+/// "Scatta al volo" during the tour: one tap, the photo of the place and right after your face, merged like BeReal.
+/// The photo goes into Ricordi, on the stop's place.
 struct QuickShotView: View {
     let place: Place
     var onSaved: () -> Void
@@ -13,6 +13,7 @@ struct QuickShotView: View {
     @State private var camera = QuickShotCamera()
     @State private var step: Step = .starting
 
+    /// Where the shot is: from preview to review, or no camera.
     private enum Step {
         case starting, ready, back, front, saving
         case review(UIImage)
@@ -69,6 +70,7 @@ struct QuickShotView: View {
         .onDisappear { camera.stop() }
     }
 
+    /// Close button, "Al volo" and the place's name.
     private var topBar: some View {
         HStack {
             Button {
@@ -98,6 +100,7 @@ struct QuickShotView: View {
         .padding(.bottom, 8)
     }
 
+    /// "Rifai" and "Salva nei Ricordi" on review, otherwise the shutter.
     @ViewBuilder
     private var bottomBar: some View {
         Group {
@@ -134,6 +137,7 @@ struct QuickShotView: View {
         .padding(.bottom, 8)
     }
 
+    /// The round shutter button.
     private var shutter: some View {
         Button(action: shoot) {
             ZStack {
@@ -153,11 +157,13 @@ struct QuickShotView: View {
         .accessibilityHint(String(localized: "Scatta il posto e subito dopo te, con la fotocamera davanti"))
     }
 
+    /// The camera is on and nothing is being shot.
     private var isReady: Bool {
         if case .ready = step { return true }
         return false
     }
 
+    /// A shot is in progress (for the haptic feedback).
     private var isShooting: Bool {
         switch step {
         case .back, .front: true
@@ -165,6 +171,7 @@ struct QuickShotView: View {
         }
     }
 
+    /// Takes the back photo, then the front one, and shows the merged result.
     private func shoot() {
         step = .back
         Task {
@@ -175,6 +182,7 @@ struct QuickShotView: View {
         }
     }
 
+    /// Copies the photo into the app and saves it as a memory of this place.
     private func save(_ image: UIImage) {
         step = .saving
         Task {
@@ -193,10 +201,11 @@ struct QuickShotView: View {
     }
 }
 
-/// Quello che vede la fotocamera, a tutto riquadro.
+/// What the camera sees, filling the frame.
 private struct CameraPreview: UIViewRepresentable {
     let session: AVCaptureSession
 
+    /// A view whose layer is the camera preview.
     final class PreviewView: UIView {
         override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
         var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }

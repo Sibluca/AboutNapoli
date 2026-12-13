@@ -1,13 +1,13 @@
 import SwiftUI
 import MapKit
 
-/// La mappa di un itinerario: pallini numerati e percorso (pieno a piedi, a puntini con i mezzi o in auto).
-/// Nel foglio si ingrandisce con due dita (un dito fa scorrere il foglio); a tutto schermo si sposta anche
-/// con un dito e ha bussola, scala e la tua posizione.
+/// A tour's map: numbered dots and route (solid on foot, dotted by transport or car).
+/// In the sheet it zooms with two fingers (one finger scrolls the sheet); full screen it also pans
+/// with one finger and has compass, scale and your position.
 struct ItineraryMap: View {
     let itinerary: Itinerary
     var isFullScreen = false
-    /// Le tappe già fatte in "Sto girando": al posto del numero hanno la spunta.
+    /// The stops already done in "Sto girando": they show a check mark instead of the number.
     var doneIDs: Set<String> = []
 
     @State private var position: MapCameraPosition
@@ -19,8 +19,8 @@ struct ItineraryMap: View {
         _position = State(initialValue: .region(Self.framing(itinerary.stops)))
     }
 
-    /// Inquadra le tappe lasciando più spazio in basso: lì stanno il logo di Mappe e "Avvisi legali",
-    /// che altrimenti coprono il nome dell'ultima tappa (i nomi stanno sotto i pallini).
+    /// Frames the stops leaving more room at the bottom: the Maps logo and "Legal" sit there
+    /// and would otherwise cover the name of the last stop (names sit below the dots).
     static func framing(_ stops: [Place]) -> MKCoordinateRegion {
         let latitudes = stops.map(\.latitude), longitudes = stops.map(\.longitude)
         guard let minLat = latitudes.min(), let maxLat = latitudes.max(),
@@ -54,7 +54,7 @@ struct ItineraryMap: View {
             }
             UserAnnotation()
         }
-        // Dei punti di Apple Mappe restano solo le fermate dei mezzi: la mappa è più leggera e le tappe si vedono meglio.
+        // Of Apple Maps' points only transit stops remain: a lighter map where the stops stand out.
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .including([.publicTransport])))
         .mapControls {
             if isFullScreen {
@@ -63,7 +63,7 @@ struct ItineraryMap: View {
                 MapScaleView()
             }
         }
-        // Con i filtri nuovi cambiano le tappe: la mappa le inquadra di nuovo.
+        // With new filters the stops change: frame them again.
         .onChange(of: itinerary.id) { _, _ in
             withAnimation { position = .region(Self.framing(itinerary.stops)) }
         }
@@ -71,7 +71,7 @@ struct ItineraryMap: View {
     }
 }
 
-/// La mappa dell'itinerario a tutto schermo, da esplorare con le dita.
+/// The tour's map full screen, to explore with the fingers.
 struct ItineraryMapScreen: View {
     let itinerary: Itinerary
 
@@ -85,13 +85,7 @@ struct ItineraryMapScreen: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            dismiss()
-                        } label: {
-                            Image(systemName: "xmark")
-                        }
-                        .tint(.primary)
-                        .accessibilityLabel(String(localized: "Chiudi"))
+                        CloseButton { dismiss() }
                     }
                 }
         }

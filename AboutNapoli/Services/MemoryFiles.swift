@@ -4,23 +4,23 @@ import UIKit
 import UniformTypeIdentifiers
 import CoreLocation
 
-/// I file delle foto ricordo, solo sul telefono: Application Support/Ricordi.
-/// Ogni foto viene ridotta (lato lungo 2800 px, HEIC) e ha una miniatura da 600 px.
-/// La posizione dello scatto non viene salvata nel file: serve solo a suggerire il posto.
+/// The memory photo files, only on the phone: Application Support/Ricordi.
+/// Each photo is scaled down (long side 2800 px, HEIC) and gets a 600 px thumbnail.
+/// The place where it was shot is not kept in the file: it is only used to suggest the place.
 enum MemoryFiles {
-    /// Lato lungo massimo della foto salvata.
+    /// Maximum long side of a saved photo.
     static let maxPixel: CGFloat = 2800
-    /// Lato lungo della miniatura.
+    /// Long side of the thumbnail.
     static let thumbnailPixel: CGFloat = 600
 
-    /// Quello che resta dopo aver copiato una foto nell'app.
+    /// What is left after copying a photo into the app.
     struct Imported: Hashable {
         let fileName: String
         let width: Int
         let height: Int
-        /// Data dello scatto, se la foto ce l'ha.
+        /// When it was shot, if the photo says so.
         let takenAt: Date?
-        /// Dove è stata scattata, se la foto lo dice. Non viene salvato.
+        /// Where it was shot, if the photo says so. Not saved.
         let latitude: Double?
         let longitude: Double?
 
@@ -30,39 +30,44 @@ enum MemoryFiles {
         }
     }
 
+    /// Why a photo could not be copied.
     enum ImportError: Error {
         case unreadable
         case notSaved
     }
 
-    // MARK: - Cartelle
+    // MARK: - Folders
 
+    /// The memories folder.
     static var directory: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appending(path: "Ricordi", directoryHint: .isDirectory)
     }
 
+    /// The thumbnails folder, inside the memories folder.
     static var thumbnailsDirectory: URL {
         directory.appending(path: "Miniature", directoryHint: .isDirectory)
     }
 
+    /// A photo's file in the memories folder.
     static func url(for fileName: String) -> URL {
         directory.appending(path: fileName)
     }
 
+    /// The JPEG thumbnail of a photo.
     static func thumbnailURL(for fileName: String) -> URL {
         thumbnailsDirectory.appending(path: (fileName as NSString).deletingPathExtension + ".jpg")
     }
 
-    // MARK: - Importare ed eliminare
+    // MARK: - Import and delete
 
-    /// Copia una foto nella memoria dell'app. Lavoro pesante: chiamala fuori dal thread principale.
+    /// Copies a photo into the app's storage. Heavy work: call it off the main thread.
     static func importPhoto(_ data: Data) throws -> Imported {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               CGImageSourceGetCount(source) > 0 else { throw ImportError.unreadable }
 
         let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] ?? [:]
-        guard let image = downsample(source, maxPixel: maxPixel) else { throw ImportError.unreadable }
+        guard let image = ImageDecoding.downsample(source, maxPixel: maxPixel) else { throw ImportError.unreadable }
 
         try FileManager.default.createDirectory(at: thumbnailsDirectory, withIntermediateDirectories: true)
         let name = UUID().uuidString
@@ -75,7 +80,7 @@ enum MemoryFiles {
             throw ImportError.notSaved
         }
 
-        if let thumbnail = downsample(source, maxPixel: thumbnailPixel) {
+        if let thumbnail = ImageDecoding.downsample(source, maxPixel: thumbnailPixel) {
             _ = write(thumbnail, to: thumbnailURL(for: fileName), type: .jpeg, quality: 0.8)
         }
 
@@ -90,38 +95,31 @@ enum MemoryFiles {
         )
     }
 
-    /// Riprende una foto da una copia dei Ricordi: la copia nella cartella dell'app con un nome nuovo
-    /// e rifà la miniatura. Lavoro pesante: chiamala fuori dal thread principale.
+    /// Takes a photo back from a copy of the memories: copies it into the app's folder with a new name
+    /// and makes its thumbnail again. Heavy work: call it off the main thread.
     static func adopt(fileAt source: URL) throws -> String {
         try FileManager.default.createDirectory(at: thumbnailsDirectory, withIntermediateDirectories: true)
         let ext = source.pathExtension.isEmpty ? "jpg" : source.pathExtension.lowercased()
         let fileName = UUID().uuidString + "." + ext
         try FileManager.default.copyItem(at: source, to: url(for: fileName))
         if let image = CGImageSourceCreateWithURL(url(for: fileName) as CFURL, nil),
-           let thumbnail = downsample(image, maxPixel: thumbnailPixel) {
+           let thumbnail = ImageDecoding.downsample(image, maxPixel: thumbnailPixel) {
             _ = write(thumbnail, to: thumbnailURL(for: fileName), type: .jpeg, quality: 0.8)
         }
         return fileName
     }
 
+    /// Deletes a photo, its thumbnail and its cached images.
     static func delete(_ fileName: String) {
         try? FileManager.default.removeItem(at: url(for: fileName))
         try? FileManager.default.removeItem(at: thumbnailURL(for: fileName))
         MemoryImages.forget(fileName)
     }
 
-    // MARK: - Aiuti
+    // MARK: - Helpers
 
-    static func downsample(_ source: CGImageSource, maxPixel: CGFloat) -> CGImage? {
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxPixel
-        ]
-        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
-    }
 
+    /// Writes `image` to `url`; on failure removes the half-written file and returns `false`.
     private static func write(_ image: CGImage, to url: URL, type: UTType, quality: Double) -> Bool {
         guard let destination = CGImageDestinationCreateWithURL(url as CFURL, type.identifier as CFString, 1, nil) else {
             return false
@@ -132,7 +130,7 @@ enum MemoryFiles {
         return done
     }
 
-    /// Data dello scatto dall'EXIF ("2026:12:05 15:42:10"), o in mancanza dal TIFF.
+    /// When the photo was shot, from EXIF ("2026:12:05 15:42:10") or else from TIFF.
     private static func captureDate(_ properties: [CFString: Any]) -> Date? {
         let exif = properties[kCGImagePropertyExifDictionary] as? [CFString: Any]
         let tiff = properties[kCGImagePropertyTIFFDictionary] as? [CFString: Any]
@@ -147,6 +145,7 @@ enum MemoryFiles {
         return formatter.date(from: raw)
     }
 
+    /// Where the photo was shot, from its GPS data.
     private static func gpsCoordinate(_ properties: [CFString: Any]) -> CLLocationCoordinate2D? {
         guard let gps = properties[kCGImagePropertyGPSDictionary] as? [CFString: Any],
               var latitude = gps[kCGImagePropertyGPSLatitude] as? Double,
@@ -158,7 +157,7 @@ enum MemoryFiles {
     }
 }
 
-/// Carica miniature e foto dalla memoria dell'app, fuori dal thread principale, con una piccola cache.
+/// Loads thumbnails and photos from the app's storage, off the main thread, with a small cache.
 enum MemoryImages {
     private static let cache: NSCache<NSString, UIImage> = {
         let cache = NSCache<NSString, UIImage>()
@@ -166,38 +165,41 @@ enum MemoryImages {
         return cache
     }()
 
+    /// An image already in the cache.
     static func cached(_ fileName: String, thumbnail: Bool) -> UIImage? {
         cache.object(forKey: key(fileName, thumbnail: thumbnail))
     }
 
+    /// A photo's thumbnail; when it is missing it is made from the photo.
     static func thumbnail(_ fileName: String) async -> UIImage? {
         if let image = cached(fileName, thumbnail: true) { return image }
-        // Sulla coda delle foto, non sul pool di Swift Concurrency: vedi `ImageDecoding`.
+        // On the photo queue, not on the Swift Concurrency pool: see `ImageDecoding`.
         let image = await ImageDecoding.run { () -> UIImage? in
             if let image = UIImage(contentsOfFile: MemoryFiles.thumbnailURL(for: fileName).path(percentEncoded: false)) {
                 return image.preparingForDisplay() ?? image
             }
-            // Miniatura mancante: la ricava dalla foto.
+            // Thumbnail missing: make it from the photo.
             guard let source = CGImageSourceCreateWithURL(MemoryFiles.url(for: fileName) as CFURL, nil),
-                  let cgImage = MemoryFiles.downsample(source, maxPixel: MemoryFiles.thumbnailPixel) else { return nil }
+                  let cgImage = ImageDecoding.downsample(source, maxPixel: MemoryFiles.thumbnailPixel) else { return nil }
             return UIImage(cgImage: cgImage)
         }
         if let image { cache.setObject(image, forKey: key(fileName, thumbnail: true)) }
         return image
     }
 
-    /// La foto intera, ridotta alla misura dello schermo.
+    /// The full photo, scaled down to screen size.
     static func image(_ fileName: String, maxPixel: CGFloat = 2400) async -> UIImage? {
         if let image = cached(fileName, thumbnail: false) { return image }
         let image = await ImageDecoding.run { () -> UIImage? in
             guard let source = CGImageSourceCreateWithURL(MemoryFiles.url(for: fileName) as CFURL, nil),
-                  let cgImage = MemoryFiles.downsample(source, maxPixel: maxPixel) else { return nil }
+                  let cgImage = ImageDecoding.downsample(source, maxPixel: maxPixel) else { return nil }
             return UIImage(cgImage: cgImage)
         }
         if let image { cache.setObject(image, forKey: key(fileName, thumbnail: false)) }
         return image
     }
 
+    /// Drops a photo from the cache (after deleting it).
     static func forget(_ fileName: String) {
         cache.removeObject(forKey: key(fileName, thumbnail: true))
         cache.removeObject(forKey: key(fileName, thumbnail: false))

@@ -1,9 +1,9 @@
 import SwiftUI
 import SwiftData
 
-/// Traguardi: la serie di giorni, i numeri, la mappa delle zone che si colorano con le visite,
-/// le collezioni (categorie e simili) e i posti scoperti.
-/// Si apre dal cerchio con il trofeo in Scopri e dalla serie in Home.
+/// Achievements: the day streak, the numbers, the map of the zones that fill with color as you visit,
+/// the collections (categories and the like) and the discovered places.
+/// It opens from the trophy in Scopri and from the streak in Discover.
 struct AchievementsView: View {
     @Environment(PlaceStore.self) private var store
     @Environment(AppNavigation.self) private var navigation
@@ -16,6 +16,7 @@ struct AchievementsView: View {
 
     private var completedDays: Set<Date> { Streak.completedDays(decks) }
 
+    /// Your favourite categories, from choices and visits.
     private var favorites: [PlaceCategory] {
         Recommender.favoriteCategories(
             scores: Recommender.categoryScores(swipes: swipes, visits: visits, store: store)
@@ -68,16 +69,10 @@ struct AchievementsView: View {
         .navigationBarTitleDisplayMode(.large)
     }
 
-    /// Le collezioni in elenco, con il conto sempre in vista: niente griglia mezza vuota.
+    /// The collections as a list, with the count always visible: no half-empty grid.
     private func collectionsSection(_ badges: [Badge]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: String(localized: "Collezioni"))
-                Spacer()
-                Text(String(localized: "\(badges.filter(\.isUnlocked).count) su \(badges.count)"))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
+            DetailSectionTitle(text: String(localized: "Collezioni"), detail: String(localized: "\(badges.filter(\.isUnlocked).count) su \(badges.count)"))
 
             VStack(spacing: 0) {
                 ForEach(badges) { badge in
@@ -89,14 +84,14 @@ struct AchievementsView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 4)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
         }
     }
 
-    /// I salvati vivono nella scheda Elenco: da qui ci si arriva in un tocco.
+    /// The saved places live in the Elenco tab: one tap away from here.
     private var savedLink: some View {
         Button {
-            navigation.show(.list)
+            navigation.tab = .list
         } label: {
             HStack(spacing: 14) {
                 Image(systemName: "heart.fill")
@@ -112,12 +107,10 @@ struct AchievementsView: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                DisclosureChevron()
             }
             .padding(16)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
             .contentShape(Rectangle())
         }
         .buttonStyle(PressableStyle())

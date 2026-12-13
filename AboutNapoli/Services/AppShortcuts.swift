@@ -1,10 +1,10 @@
 import AppIntents
 import Observation
 
-/// Siri e Comandi rapidi: "Dammi un giro vicino a me con About Napoli".
-/// L'app si apre sulla Home e Pulcì propone un giro a piedi con i posti intorno a te
-/// (senza posizione, il solito giro sui tuoi gusti). Le frasi devono contenere il nome dell'app:
-/// è Siri a chiederlo, per sapere a quale app rivolgersi.
+/// Siri and Shortcuts: "Dammi un giro vicino a me con About Napoli".
+/// The app opens on Discover and Pulcì proposes a walking tour of the places around you
+/// (without a position, the usual tour on your tastes). The phrases must contain the app's name:
+/// Siri requires it, to know which app to address.
 struct NearbyTourIntent: AppIntent {
     static let title: LocalizedStringResource = "Un giro vicino a me"
     static let description = IntentDescription("Pulcì prepara un giro a piedi con i posti vicino a dove sei.")
@@ -17,6 +17,7 @@ struct NearbyTourIntent: AppIntent {
     }
 }
 
+/// The phrases Siri recognizes for the tour near you.
 struct AboutNapoliShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
@@ -34,7 +35,7 @@ struct AboutNapoliShortcuts: AppShortcutsProvider {
     }
 }
 
-/// Le richieste arrivate da Siri o dai Comandi rapidi, in attesa che l'app le esegua.
+/// The requests that came from Siri or Shortcuts, waiting for the app to carry them out.
 @MainActor
 @Observable
 final class IntentRouter {

@@ -1,22 +1,22 @@
 import SwiftUI
 import CoreLocation
 
-/// I posti vicino a te, dal più vicino: distanza in linea d'aria e minuti a piedi stimati.
-/// Si apre con "Vicino a me" nella scheda Mappa; toccando un posto si apre la sua scheda.
+/// The places near you, closest first: straight-line distance and estimated walking minutes.
+/// It opens with "Vicino a me" in the Mappa tab; tapping a place opens its detail page.
 struct NearbySheet: View {
     let places: [Place]
+    /// Your position; `nil` while it is being located.
     let origin: CLLocation?
-    let isLocating: Bool
     let isDenied: Bool
     var onOpen: (Place) -> Void
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
-    /// Entro questa distanza un posto è "vicino": circa 20 minuti a piedi.
+    /// Within this distance a place is "near": about 20 minutes on foot.
     static let radius: CLLocationDistance = 1_200
 
-    /// I posti entro il raggio, o i dieci più vicini se intorno non c'è nulla.
+    /// The places within the radius, or the ten closest when there is nothing around.
     static func nearby(_ places: [Place], from origin: CLLocation) -> [Place] {
         let sorted = places.sorted { $0.location.distance(from: origin) < $1.location.distance(from: origin) }
         let close = sorted.filter { $0.location.distance(from: origin) <= radius }
@@ -33,19 +33,19 @@ struct NearbySheet: View {
                         Text(String(localized: "Per vedere i posti vicino a te, permetti ad About Napoli di usare la posizione mentre usi l'app."))
                     } actions: {
                         Button(String(localized: "Apri Impostazioni")) {
-                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                            openURL.openSettings()
                         }
                         .prominentActionStyle()
                     }
-                } else if origin == nil || isLocating {
+                } else if let origin {
+                    list(from: origin)
+                } else {
                     VStack(spacing: 12) {
                         ProgressView()
                         Text(String(localized: "Cerco dove sei…"))
                             .foregroundStyle(.secondary)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else if let origin {
-                    list(from: origin)
                 }
             }
             .navigationTitle(String(localized: "Vicino a te"))
@@ -61,6 +61,7 @@ struct NearbySheet: View {
         .presentationBackgroundInteraction(.enabled(upThrough: .medium))
     }
 
+    /// The list of places, with a footer that says how near they are.
     private func list(from origin: CLLocation) -> some View {
         let farthest = places.last.map { $0.location.distance(from: origin) } ?? 0
         return List {
@@ -82,10 +83,7 @@ struct NearbySheet: View {
                                         .foregroundStyle(.secondary)
                                 }
                                 Spacer(minLength: 4)
-                                Image(systemName: "chevron.right")
-                                    .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(.tertiary)
-                                    .accessibilityHidden(true)
+                                DisclosureChevron()
                             }
                             .contentShape(Rectangle())
                         }
@@ -107,7 +105,7 @@ struct NearbySheet: View {
     private func detail(for place: Place, from origin: CLLocation) -> String {
         let meters = place.location.distance(from: origin)
         if meters < 40 { return String(localized: "Sei qui · \(place.zone.name)") }
-        let walking = max(1, Int((meters * ItineraryPlanner.detourFactor / ItineraryPlanner.walkingMetersPerMinute).rounded()))
+        let walking = ItineraryPlanner.walkingMinutes(meters: meters)
         let time = walking <= 45 ? String(localized: "\(walking) min a piedi") : String(localized: "lontano a piedi")
         return "\(DateFormatting.distance(meters)) · \(time) · \(place.zone.name)"
     }

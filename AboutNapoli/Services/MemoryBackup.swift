@@ -3,12 +3,14 @@ import SwiftData
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Una copia dei Ricordi fuori dall'app: le foto restano solo su questo iPhone e, se si cancella l'app, si perdono.
-/// La copia è una cartella normale (in File, su iCloud Drive, su una chiavetta…) con le foto, chiamate con giorno
-/// e posto, e `ricordi.json` con posto, giro e data di ciascuna. Con "Riprendi" tornano tutte nell'app.
+/// A copy of the memories outside the app: the photos are only on this iPhone and are lost if the app is deleted.
+/// The copy is a normal folder (in Files, on iCloud Drive, on a USB stick…) with the photos, named by day
+/// and place, and `ricordi.json` with the place, tour and date of each. "Riprendi" brings them all back.
 enum MemoryBackup {
+    /// The file that describes the copy.
     static let manifestName = "ricordi.json"
 
+    /// One photo in `ricordi.json`.
     struct Entry: Codable {
         let id: UUID
         let file: String
@@ -20,12 +22,14 @@ enum MemoryBackup {
         let height: Int
     }
 
+    /// The content of `ricordi.json`.
     struct Manifest: Codable {
         var version = 1
         let exportedAt: Date
         let memories: [Entry]
     }
 
+    /// The folder is not a copy of the memories.
     enum BackupError: LocalizedError {
         case notACopy
 
@@ -36,9 +40,9 @@ enum MemoryBackup {
         }
     }
 
-    // MARK: - Salvare
+    // MARK: - Save
 
-    /// La cartella da salvare. `title` dà il nome leggibile alle foto ("2026-12-07 Castel dell'Ovo 2.heic").
+    /// The folder to save. `title` gives the photos a readable name ("2026-12-07 Castel dell'Ovo 2.heic").
     static func folder(for memories: [PhotoMemory], title: (PhotoMemory) -> String) throws -> FileWrapper {
         var children: [String: FileWrapper] = [:]
         var entries: [Entry] = []
@@ -79,16 +83,16 @@ enum MemoryBackup {
         return FileWrapper(directoryWithFileWrappers: children)
     }
 
-    /// Niente caratteri che i file system non amano.
+    /// No characters that file systems dislike.
     private static func safe(_ text: String) -> String {
         let banned = CharacterSet(charactersIn: "/\\:?%*|\"<>")
         return text.components(separatedBy: banned).joined(separator: "-").trimmingCharacters(in: .whitespaces)
     }
 
-    // MARK: - Riprendere
+    // MARK: - Restore
 
-    /// Legge la copia: i ricordi che non ci sono già, con il file da cui riprendere la foto.
-    /// Lavoro sui file: chiamala fuori dal thread principale, con l'accesso alla cartella già aperto.
+    /// Reads the copy: the memories that are not in the app yet, with the file to take each photo back from.
+    /// File work: call it off the main thread, with access to the folder already open.
     static func read(from folder: URL, skipping existing: Set<UUID>) throws -> [(entry: Entry, fileName: String)] {
         let manifestURL = folder.appending(path: manifestName)
         guard let data = try? Data(contentsOf: manifestURL) else { throw BackupError.notACopy }
@@ -106,7 +110,7 @@ enum MemoryBackup {
         return restored
     }
 
-    /// Rimette i ricordi letti nella libreria dell'app.
+    /// Puts the memories read from the copy back into the app's library.
     @MainActor
     static func insert(_ restored: [(entry: Entry, fileName: String)], into context: ModelContext) {
         for (entry, fileName) in restored {
@@ -125,11 +129,11 @@ enum MemoryBackup {
     }
 }
 
-/// La cartella dei Ricordi per "Salva una copia in File".
+/// The memories folder for "Salva una copia in File".
 struct MemoriesFolder: FileDocument {
     static var readableContentTypes: [UTType] { [.folder] }
 
-    // FileWrapper non è Sendable: la cartella si prepara e si salva una volta sola, senza passaggi tra thread.
+    // FileWrapper is not Sendable: the folder is prepared and saved once, without crossing threads.
     nonisolated(unsafe) let wrapper: FileWrapper
 
     init(wrapper: FileWrapper) {

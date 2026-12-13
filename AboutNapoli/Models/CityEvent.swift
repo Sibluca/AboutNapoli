@@ -2,41 +2,43 @@ import Foundation
 import CoreLocation
 import SwiftData
 
-/// Un evento con giorno e ora fissi (concerto, visita guidata, festa…), letto da `events.json`.
-/// Se si svolge in uno dei nostri posti, `placeID` lo collega: così copre anche i luoghi con orari fissi.
+/// An event with a fixed day and time (concert, guided tour, feast…), read from `events.json`.
+/// When it takes place at one of our places, `placeID` links them: this also covers places with fixed times.
 struct CityEvent: Codable, Identifiable, Hashable {
     let id: String
     let title: String
     let summary: String
-    /// Inizio, in formato ISO 8601 nel JSON (es. "2026-12-12T20:00:00+01:00").
+    /// Start, in ISO 8601 in the JSON (e.g. "2026-12-12T20:00:00+01:00").
     let start: Date
-    /// Fine; se manca si considerano 2 ore.
+    /// End; when missing the event lasts 2 hours.
     let end: Date?
-    /// Il posto di About Napoli in cui si svolge, se c'è.
+    /// The About Napoli place where it takes place, if any.
     let placeID: String?
-    /// Indirizzo o nome del luogo, per gli eventi fuori dai nostri posti.
+    /// Address or venue name, for events outside our places.
     let address: String?
     let latitude: Double?
     let longitude: Double?
-    /// Pagina con informazioni o biglietti.
+    /// Page with information or tickets.
     let url: URL?
 
+    /// The end, or two hours after the start.
     var endDate: Date { end ?? start.addingTimeInterval(2 * 3_600) }
 
+    /// Where it takes place, for events outside our places.
     var coordinate: CLLocationCoordinate2D? {
         guard let latitude, let longitude else { return nil }
         return CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
 }
 
-/// Un evento che hai aggiunto al calendario dell'app.
+/// An event you added to the app's calendar.
 @Model
 final class ScheduledEvent {
     @Attribute(.unique) var eventID: String
     var addedAt: Date
-    /// Identificativo dell'evento nel calendario dell'iPhone, per aggiornarlo o toglierlo.
+    /// Identifier of the event in the iPhone calendar, to update or remove it.
     var phoneEventID: String?
-    /// Identificativo del promemoria locale.
+    /// Identifier of the local reminder.
     var notificationID: String?
 
     init(eventID: String, addedAt: Date = .now) {

@@ -1,13 +1,13 @@
 import SwiftUI
 import PhotosUI
 
-/// Cosa si sa già quando si aggiungono foto: il posto (dalla sua scheda) e il giorno (da un ricordo).
+/// What is already known when adding photos: the place (from its page) and the day (from a memory).
 struct MemoryPreset: Equatable {
     var subject: MemorySubject? = nil
     var day: Date? = nil
 }
 
-/// Foto scelte nel selettore, in attesa di essere copiate nell'app.
+/// Photos chosen in the picker, waiting to be copied into the app.
 struct MemoryImportSession: Identifiable {
     let id = UUID()
     let items: [PhotosPickerItem]
@@ -15,8 +15,8 @@ struct MemoryImportSession: Identifiable {
 }
 
 extension View {
-    /// Selettore delle foto di sistema (non chiede il permesso alla libreria) e poi il foglio "Nuovo ricordo".
-    /// `onSaved` riceve il ricordo appena creato e quante foto contiene.
+    /// The system photo picker (it does not ask for library permission), then the "Nuovo ricordo" sheet.
+    /// `onSaved` receives the memory just created and how many photos it has.
     func addMemoryFlow(
         isPresented: Binding<Bool>,
         preset: MemoryPreset = MemoryPreset(),
@@ -26,6 +26,7 @@ extension View {
     }
 }
 
+/// Presents the picker and, once photos are chosen, the "Nuovo ricordo" sheet.
 private struct AddMemoryFlow: ViewModifier {
     @Binding var isPresented: Bool
     let preset: MemoryPreset
@@ -34,7 +35,7 @@ private struct AddMemoryFlow: ViewModifier {
     @State private var selection: [PhotosPickerItem] = []
     @State private var session: MemoryImportSession?
 
-    /// Foto per volta: abbastanza per un'uscita, senza riempire il telefono in un colpo.
+    /// Photos per batch: enough for an outing, without filling the phone at once.
     static let maxSelection = 30
 
     func body(content: Content) -> some View {

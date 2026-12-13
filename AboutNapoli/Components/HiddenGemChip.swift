@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// L'etichetta "Gemma nascosta" sulle foto dei posti. Toccandola si apre una breve spiegazione,
-/// così si capisce cosa vuol dire anche quando c'è solo la stellina.
+/// The "Gemma nascosta" label on place pictures. Tapping it opens a short explanation,
+/// so the meaning is clear even when only the sparkles icon is shown.
 struct HiddenGemChip: View {
     var iconOnly = false
 

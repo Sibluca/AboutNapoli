@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// I pulsanti rotondi sotto la card: ✕ per passare, ♥ per salvare.
-/// Crescono un poco mentre trascini la card verso di loro.
+/// The round buttons under the card: ✕ to skip, ♥ to save.
+/// They grow a little while you drag the card towards them.
 struct SwipeActionButton: View {
+    /// Skip or like: symbol, label and size.
     enum Kind {
         case pass, like
 
@@ -12,7 +13,7 @@ struct SwipeActionButton: View {
     }
 
     let kind: Kind
-    /// Da 0 a 1: quanto la card è trascinata verso questo pulsante.
+    /// From 0 to 1: how far the card is dragged towards this button.
     var emphasis: CGFloat = 0
     let action: () -> Void
 
@@ -39,6 +40,7 @@ struct SwipeActionButton: View {
     }
 }
 
+/// Shrinks while pressed and fades when disabled.
 private struct RoundPressStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 

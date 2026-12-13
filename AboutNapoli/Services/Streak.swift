@@ -1,9 +1,9 @@
 import Foundation
 
-/// La serie: quanti giorni di fila hai finito i posti del giorno.
+/// The streak: how many days in a row you finished the day's places.
 enum Streak {
-    /// Un giorno della settimana nella card "La tua serie".
-    struct WeekDay: Identifiable, Hashable {
+    /// A day of the week in the streak card.
+    struct WeekDay: Identifiable {
         let date: Date
         /// "L", "M", "M", "G", "V", "S", "D"
         let letter: String
@@ -13,12 +13,12 @@ enum Streak {
         var id: Date { date }
     }
 
-    /// Giorni (inizio del giorno) in cui hai finito i posti.
+    /// The days (start of day) on which you finished the places.
     static func completedDays(_ decks: [DailyDeck], calendar: Calendar = .current) -> Set<Date> {
         Set(decks.filter(\.isCompleted).map { calendar.startOfDay(for: $0.day) })
     }
 
-    /// Giorni di fila fino a oggi. Se oggi non hai ancora finito, la serie di ieri è ancora valida.
+    /// Days in a row up to today. If you have not finished today yet, yesterday's streak still counts.
     static func count(completedDays: Set<Date>, today: Date = .now, calendar: Calendar = .current) -> Int {
         var day = calendar.startOfDay(for: today)
         if !completedDays.contains(day) {
@@ -34,11 +34,11 @@ enum Streak {
         return count
     }
 
-    /// Gli ultimi 7 giorni, da sei giorni fa a oggi: la serie si vede sempre per intero,
-    /// anche quando è cominciata la settimana scorsa.
+    /// The last 7 days, from six days ago to today: the streak is always shown whole,
+    /// even when it started last week.
     static func week(completedDays: Set<Date>, today: Date = .now, calendar: Calendar = .current) -> [WeekDay] {
         let startOfToday = calendar.startOfDay(for: today)
-        // weekday: domenica = 1, lunedì = 2, … sabato = 7. Iniziali nella lingua dell'app (D L M M G V S / S M T W T F S).
+        // weekday: Sunday = 1, Monday = 2, … Saturday = 7. Initials in the app's language (D L M M G V S / S M T W T F S).
         var symbols = Calendar(identifier: .gregorian)
         symbols.locale = AppLanguage.locale
         let letters = symbols.veryShortStandaloneWeekdaySymbols

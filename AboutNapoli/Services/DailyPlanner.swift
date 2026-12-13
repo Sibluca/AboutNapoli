@@ -1,12 +1,12 @@
 import Foundation
 import SwiftData
 
-/// Prepara i posti del giorno: ogni giorno 3 posti, scelti in base ai tuoi gusti.
+/// Prepares the day's places: 3 places every day, picked on your tastes.
 enum DailyPlanner {
     static let cardsPerDay = 3
 
-    /// Il mazzo di oggi; se non esiste ancora lo crea.
-    /// Restituisce `nil` solo se non ci sono posti (places.json mancante).
+    /// Today's deck; creates it if it does not exist yet.
+    /// Returns `nil` only when there are no places (places.json missing).
     static func todayDeck(context: ModelContext, store: PlaceStore, now: Date = .now) -> DailyDeck? {
         let today = Calendar.current.startOfDay(for: now)
         let descriptor = FetchDescriptor<DailyDeck>(predicate: #Predicate<DailyDeck> { $0.day == today })
@@ -19,7 +19,7 @@ enum DailyPlanner {
         let visits = (try? context.fetch(FetchDescriptor<VisitedPlace>())) ?? []
         let scores = Recommender.categoryScores(swipes: swipes, visits: visits, store: store)
 
-        // Prima i posti mai visti; se ne restano meno di 3, si completa con quelli già passati.
+        // Never-seen places first; if fewer than 3 are left, the skipped ones fill the deck.
         var chosen: [String] = []
         while chosen.count < cardsPerDay {
             let next = Recommender.nextCards(

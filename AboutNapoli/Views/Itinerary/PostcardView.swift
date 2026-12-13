@@ -2,10 +2,10 @@ import SwiftUI
 import SwiftData
 import MapKit
 
-/// La cartolina del giro, da condividere alla fine: la mappa di Apple con il percorso e le tappe numerate,
-/// le tue foto come polaroid appoggiate sulla mappa, il titolo del giro e la data.
-/// Le foto sono solo le tue (mai quelle dei posti, che hanno licenze da citare). La mappa porta il credito
-/// di Apple Mappe, come chiede Apple per le immagini delle mappe; senza rete resta il percorso disegnato.
+/// The tour's postcard, to share at the end: the Apple map with the route and the numbered stops,
+/// your photos as polaroids resting on the map, the tour's title and the date.
+/// The photos are only yours (never the places' photos, whose licenses must be credited). The map carries
+/// the Apple Maps credit, as Apple requires for map images; without a network the drawn route remains.
 struct PostcardView: View {
     let itinerary: Itinerary
 
@@ -14,7 +14,7 @@ struct PostcardView: View {
 
     @State private var rendered: UIImage?
 
-    /// Le foto delle tappe (o del giro) scattate oggi; se oggi non ce ne sono, le più recenti di quelle tappe.
+    /// The photos of the stops (or of the tour) taken today; when there are none today, the latest of those stops.
     private var chosen: [PhotoMemory] {
         let stopIDs = Set(itinerary.stops.map(\.id))
         let mine = memories.filter { memory in
@@ -78,6 +78,7 @@ struct PostcardView: View {
         }
     }
 
+    /// Draws the postcard at 1080 × 1350 with the map snapshot and the photos.
     private func render() async {
         var photos: [UIImage] = []
         for memory in chosen {
@@ -91,10 +92,10 @@ struct PostcardView: View {
     }
 }
 
-// MARK: - Misure
+// MARK: - Measures
 
-/// Le misure della cartolina (360 × 450 punti, salvata a 1080 × 1350, il formato verticale dei social).
-/// Con le foto la mappa è più bassa e le polaroid la coprono in basso: il percorso sta nella parte alta.
+/// The postcard's measures (360 × 450 points, saved at 1080 × 1350, the vertical social format).
+/// With photos the map is lower and the polaroids cover its bottom: the route stays in the upper part.
 private struct PostcardLayout {
     let hasPhotos: Bool
 
@@ -103,18 +104,19 @@ private struct PostcardLayout {
     var mapSize: CGSize {
         CGSize(width: Self.canvas.width - Self.padding * 2, height: hasPhotos ? 226 : 272)
     }
-    /// Quanto le polaroid coprono il fondo della mappa.
+    /// How much the polaroids cover the bottom of the map.
     var photoOverlap: CGFloat { hasPhotos ? 52 : 0 }
 }
 
-// MARK: - Mappa
+// MARK: - Map
 
-/// L'immagine della mappa di Apple con le tappe già proiettate sopra.
+/// The Apple map image with the stops already projected on it.
 private struct PostcardMap {
     let image: UIImage
-    /// Dove cade ogni tappa nell'immagine, in punti.
+    /// Where each stop falls in the image, in points.
     let points: [CGPoint]
 
+    /// A light, flat map snapshot of the stops; `nil` offline.
     @MainActor
     static func snapshot(of stops: [Place], layout: PostcardLayout) async -> PostcardMap? {
         guard !stops.isEmpty else { return nil }
@@ -131,15 +133,15 @@ private struct PostcardMap {
         return PostcardMap(image: snapshot.image, points: stops.map { snapshot.point(for: $0.coordinate) })
     }
 
-    /// Le tappe con un po' di margine, più spazio in basso dove arrivano le polaroid,
-    /// e la forma giusta per il riquadro (altrimenti la mappa taglierebbe ai lati).
+    /// The stops with some margin, more room at the bottom where the polaroids go,
+    /// and the right shape for the frame (otherwise the map would be cropped at the sides).
     private static func region(for stops: [Place], size: CGSize, coveredBottom: CGFloat) -> MKCoordinateRegion {
         let latitudes = stops.map(\.latitude), longitudes = stops.map(\.longitude)
         let minLat = latitudes.min()!, maxLat = latitudes.max()!
         let minLon = longitudes.min()!, maxLon = longitudes.max()!
         let height = max(maxLat - minLat, 0.003)
         let width = max(maxLon - minLon, 0.003)
-        // Le polaroid coprono `coveredBottom` punti: lì il percorso non deve finire.
+        // The polaroids cover `coveredBottom` points: the route must not end there.
         let coveredShare = coveredBottom / size.height
         let top = maxLat + height * 0.3
         let bottom = minLat - height * (0.3 + coveredShare * 2.2)
@@ -156,8 +158,9 @@ private struct PostcardMap {
     }
 }
 
-// MARK: - Cartolina
+// MARK: - Postcard
 
+/// The postcard itself, drawn into an image by `ImageRenderer`.
 private struct PostcardCanvas: View {
     let itinerary: Itinerary
     let photos: [UIImage]
@@ -175,7 +178,7 @@ private struct PostcardCanvas: View {
             if photos.isEmpty {
                 mapPanel
             } else {
-                // Le foto come polaroid appoggiate sul fondo della mappa, un po' storte.
+                // The photos as polaroids resting on the bottom of the map, a little askew.
                 ZStack(alignment: .bottom) {
                     mapPanel
                         .frame(maxHeight: .infinity, alignment: .top)
@@ -191,7 +194,7 @@ private struct PostcardCanvas: View {
         .frame(width: PostcardLayout.canvas.width, height: PostcardLayout.canvas.height)
         .background(paper)
         .overlay {
-            // Il bordo delle cartoline: una cornice tratteggiata.
+            // The postcard border: a dashed frame.
             RoundedRectangle(cornerRadius: 4)
                 .strokeBorder(Theme.accent.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
                 .padding(7)
@@ -199,6 +202,7 @@ private struct PostcardCanvas: View {
         .environment(\.colorScheme, .light)
     }
 
+    /// "Saluti da Napoli", the tour's title and the date.
     private var header: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(String(localized: "Saluti da Napoli"))
@@ -216,16 +220,17 @@ private struct PostcardCanvas: View {
         }
     }
 
-    // MARK: Mappa
+    // MARK: Map
 
+    /// The map with the route, or the drawn route when offline.
     private var mapPanel: some View {
         ZStack(alignment: .topLeading) {
             if let map {
                 Image(uiImage: map.image)
                     .resizable()
                 RouteOverlay(points: map.points)
-                // L'immagine di Apple ha già il logo "Mappe" in basso a sinistra; quando le polaroid
-                // lo coprono, il credito si ripete in alto a destra.
+                // The Apple image already has the "Maps" logo at the bottom left; when the polaroids
+                // cover it, the credit is repeated at the top right.
                 if !photos.isEmpty {
                     Label(String(localized: "Mappe"), systemImage: "apple.logo")
                         .font(.system(size: 9, weight: .semibold))
@@ -237,7 +242,7 @@ private struct PostcardCanvas: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
                 }
             } else {
-                // Senza rete niente mappa: resta il percorso disegnato.
+                // No network, no map: the drawn route remains.
                 Color.white
                 RouteDrawing(itinerary: itinerary)
             }
@@ -251,11 +256,11 @@ private struct PostcardCanvas: View {
         .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
     }
 
-    // MARK: Polaroid
+    // MARK: Polaroids
 
     private var shownPhotos: [UIImage] { Array(photos.prefix(4)) }
 
-    /// Il lato della foto: più grande se sono poche.
+    /// The side of each photo: larger when there are few.
     private var photoSide: CGFloat {
         switch shownPhotos.count {
         case 1: 118
@@ -274,15 +279,16 @@ private struct PostcardCanvas: View {
             ForEach(Array(shownPhotos.enumerated()), id: \.offset) { index, photo in
                 Polaroid(image: photo, side: photoSide)
                     .rotationEffect(.degrees(Self.angles[index % Self.angles.count]))
-                    // Un po' sfalsate in altezza, come appoggiate a mano.
+                    // Slightly staggered in height, as if placed by hand.
                     .offset(y: index.isMultiple(of: 2) ? 0 : -6)
             }
         }
         .frame(maxWidth: .infinity)
     }
 
-    // MARK: Fondo
+    // MARK: Bottom
 
+    /// Stops and length, the stop names, and Pulcì with the app's name.
     private var footer: some View {
         HStack(alignment: .center, spacing: 10) {
             VStack(alignment: .leading, spacing: 2) {
@@ -307,7 +313,7 @@ private struct PostcardCanvas: View {
     }
 }
 
-/// Una foto con la cornice bianca delle polaroid, più alta in basso.
+/// A photo in the white polaroid frame, taller at the bottom.
 private struct Polaroid: View {
     let image: UIImage
     let side: CGFloat
@@ -329,7 +335,7 @@ private struct Polaroid: View {
     }
 }
 
-/// Il percorso sopra la mappa: linea nella tinta (pervinca) e tappe numerate, dove sono davvero.
+/// The route over the map: a line in the tint (periwinkle) and numbered stops, where they really are.
 private struct RouteOverlay: View {
     let points: [CGPoint]
 
@@ -353,7 +359,7 @@ private struct RouteOverlay: View {
     }
 }
 
-/// Senza mappa (offline): il percorso disegnato su fondo bianco, con le tappe nella loro posizione.
+/// Without a map (offline): the route drawn on white, with the stops in their positions.
 private struct RouteDrawing: View {
     let itinerary: Itinerary
 
@@ -373,7 +379,7 @@ private struct RouteDrawing: View {
         }
     }
 
-    /// Latitudine e longitudine portate nel riquadro, senza deformare le distanze.
+    /// Latitude and longitude brought into the frame, without distorting distances.
     private func projected(in rect: CGRect) -> [CGPoint] {
         let stops = itinerary.stops
         guard let minLat = stops.map(\.latitude).min(), let maxLat = stops.map(\.latitude).max(),

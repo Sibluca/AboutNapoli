@@ -1,21 +1,22 @@
 import Foundation
 import Observation
 
-/// Che tempo fa a Napoli, per i giri di Pulcì: se piove (o sta per piovere) propone posti al chiuso.
-/// I dati vengono da Open-Meteo (open-meteo.com, licenza CC BY 4.0: va citato dove si usano).
-/// Si chiede sempre il meteo del centro di Napoli, mai quello della posizione della persona:
-/// dal telefono non esce nessun dato personale. Senza rete non cambia niente.
+/// The weather in Naples, for Pulcì's tours: when it rains (or is about to) the tours use indoor places.
+/// Data from Open-Meteo (open-meteo.com, CC BY 4.0 license: it must be credited where used).
+/// It always asks for the weather in central Naples, never at the person's position:
+/// no personal data leaves the phone. Without a network nothing changes.
 @MainActor
 @Observable
 final class NaplesWeather {
     static let shared = NaplesWeather()
 
-    /// `nil` finché non si sa (o senza rete).
+    /// `nil` until known (or without a network).
     private(set) var isRaining: Bool?
     private var lastCheck: Date?
 
     private static let url = URL(string: "https://api.open-meteo.com/v1/forecast?latitude=40.85&longitude=14.25&current=precipitation,weather_code&hourly=precipitation_probability&forecast_hours=3&timezone=Europe%2FRome")!
 
+    /// The fields of the Open-Meteo answer that the app reads.
     private struct Response: Decodable {
         struct Current: Decodable {
             let precipitation: Double?
@@ -28,10 +29,10 @@ final class NaplesWeather {
         let hourly: Hourly?
     }
 
-    /// Al massimo una richiesta ogni mezz'ora.
+    /// At most one request every half hour.
     func refresh() async {
         #if DEBUG
-        // Per provare la pioggia nel Simulatore: avvio con "-forceRain YES".
+        // To try the rain in the Simulator: launch with "-forceRain YES".
         if UserDefaults.standard.bool(forKey: "forceRain") {
             isRaining = true
             return
@@ -44,11 +45,11 @@ final class NaplesWeather {
             lastCheck = .now
             isRaining = Self.rains(response)
         } catch {
-            // Offline o servizio non raggiungibile: si resta con quello che si sapeva.
+            // Offline or service unreachable: keep what was known.
         }
     }
 
-    /// Pioggia, pioviggine, rovesci o temporale adesso, oppure probabilità alta nelle prossime ore.
+    /// Rain, drizzle, showers or thunderstorm now, or a high chance in the next hours.
     private static func rains(_ response: Response) -> Bool {
         let code = response.current?.weather_code ?? 0
         let wetCodes = (51...67).contains(code) || (80...82).contains(code) || (95...99).contains(code)

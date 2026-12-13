@@ -1,9 +1,9 @@
 import SwiftUI
 import SwiftData
 
-/// Scheda Ricordi: le foto delle tue uscite, per data (un posto in un giorno) o per posto.
-/// Le foto restano solo sul telefono: dal menu ••• se ne salva una copia in File e la si riprende (`MemoryBackup`).
-/// In cima, i posti visitati da poco che non hanno ancora foto.
+/// The Ricordi tab: the photos of your outings, by date (one place on one day) or by place.
+/// The photos stay only on the phone: from the ••• menu you save a copy in Files and take it back (`MemoryBackup`).
+/// At the top, the recently visited places that have no photos yet.
 struct MemoriesTab: View {
     @Environment(AppNavigation.self) private var navigation
     @Environment(PlaceStore.self) private var store
@@ -22,12 +22,14 @@ struct MemoriesTab: View {
     @State private var isRestoring = false
     @State private var backupMessage: BackupMessage?
 
+    /// An alert after saving or restoring a copy.
     private struct BackupMessage: Identifiable {
         let id = UUID()
         let title: String
         let text: String
     }
 
+    /// How the memories are grouped.
     enum Grouping: String, CaseIterable, Identifiable {
         case date, place
         var id: String { rawValue }
@@ -39,7 +41,7 @@ struct MemoriesTab: View {
         }
     }
 
-    /// Un ricordo nella griglia: le sue foto in ordine di scatto.
+    /// A memory in the grid: its photos in shot order.
     private struct Album: Identifiable {
         let key: MemoryAlbumKey
         let memories: [PhotoMemory]
@@ -47,20 +49,23 @@ struct MemoriesTab: View {
         var latest: Date { memories.last?.takenAt ?? .distantPast }
     }
 
+    /// The memories of one month, for the "Per data" list.
     private struct MonthSection: Identifiable {
         let month: Date
         let albums: [Album]
         var id: Date { month }
     }
 
-    // MARK: - Dati
+    // MARK: - Data
 
+    /// One album per subject and day, the latest first.
     private var albumsByDay: [Album] {
         Dictionary(grouping: memories) { MemoryAlbumKey(subject: $0.subject, day: $0.day) }
             .map { Album(key: $0.key, memories: $0.value) }
             .sorted { $0.latest > $1.latest }
     }
 
+    /// The albums by day, grouped by month.
     private var monthSections: [MonthSection] {
         let calendar = Calendar.current
         return Dictionary(grouping: albumsByDay) { album in
@@ -70,13 +75,14 @@ struct MemoriesTab: View {
         .sorted { $0.month > $1.month }
     }
 
+    /// One album per subject, the latest first.
     private var albumsByPlace: [Album] {
         Dictionary(grouping: memories) { MemoryAlbumKey(subject: $0.subject) }
             .map { Album(key: $0.key, memories: $0.value) }
             .sorted { $0.latest > $1.latest }
     }
 
-    /// Posti visitati negli ultimi 30 giorni che non hanno ancora foto (al massimo 3).
+    /// Places visited in the last 30 days that have no photos yet (at most 3).
     private var toRemember: [VisitedPlace] {
         let withPhotos = Set(memories.compactMap(\.placeID))
         let limit = Calendar.current.date(byAdding: .day, value: -30, to: .now) ?? .distantPast
@@ -149,9 +155,9 @@ struct MemoriesTab: View {
         }
     }
 
-    // MARK: - Copia in File
+    // MARK: - Copy in Files
 
-    /// "Salva una copia in File" e "Riprendi da una copia": le foto sono solo su questo iPhone.
+    /// "Salva una copia in File" and "Riprendi da una copia": the photos are only on this iPhone.
     private var backupMenu: some View {
         Menu {
             Section(String(localized: "Le foto sono solo su questo iPhone: se cancelli l'app si perdono. Tienine una copia.")) {
@@ -174,6 +180,7 @@ struct MemoriesTab: View {
         .accessibilityLabel(String(localized: "Copia dei ricordi"))
     }
 
+    /// Prepares the folder and opens the system exporter.
     private func exportCopy() {
         do {
             backup = MemoriesFolder(wrapper: try MemoryBackup.folder(for: memories) { $0.subject.title(in: store) })
@@ -183,7 +190,7 @@ struct MemoriesTab: View {
         }
     }
 
-    /// Riprende i ricordi da una cartella salvata prima. Quelli che ci sono già restano come sono.
+    /// Takes the memories back from a folder saved earlier. Those already in the app stay as they are.
     private func restore(from folder: URL) {
         let existing = Set(memories.map(\.id))
         isRestoring = true
@@ -209,11 +216,11 @@ struct MemoriesTab: View {
         }
     }
 
-    // MARK: - Stato vuoto
+    // MARK: - Empty state
 
     private var emptyState: some View {
         VStack(spacing: 14) {
-            // Pulcì col golfo alle spalle: le foto delle tue uscite a Napoli.
+            // Pulcì with the gulf behind him: the photos of your outings in Naples.
             PulciMascot(pose: .napoli)
                 .frame(width: 220, height: 204)
                 .accessibilityHidden(true)
@@ -243,8 +250,9 @@ struct MemoriesTab: View {
         .padding(.top, 24)
     }
 
-    // MARK: - Da ricordare
+    // MARK: - To remember
 
+    /// "Da ricordare": recent visits without photos, with "Aggiungi".
     private var rememberSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(String(localized: "Da ricordare"))
@@ -261,10 +269,11 @@ struct MemoriesTab: View {
                 }
             }
             .padding(.horizontal, 14)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
         }
     }
 
+    /// A recent visit with its "Aggiungi" button (in a column with large text).
     private func rememberRow(place: Place, visit: VisitedPlace) -> some View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
@@ -297,8 +306,9 @@ struct MemoriesTab: View {
         .padding(.vertical, 10)
     }
 
-    // MARK: - Ricordi
+    // MARK: - Memories
 
+    /// The "Per data | Per posto" picker and the albums.
     private var albumsSection: some View {
         VStack(alignment: .leading, spacing: 20) {
             Picker(String(localized: "Raggruppa"), selection: $grouping) {
@@ -329,7 +339,7 @@ struct MemoriesTab: View {
                     .padding(.top, 4)
                 }
             case .place:
-                // Con i caratteri per l'accessibilità una colonna sola, così i nomi non si tagliano.
+                // With accessibility text sizes a single column, so the names are not cut.
                 let columns = Array(repeating: GridItem(.flexible(), spacing: 14), count: typeSize.isAccessibilitySize ? 1 : 2)
                 LazyVGrid(columns: columns, spacing: 20) {
                     ForEach(albumsByPlace) { album in
@@ -343,19 +353,20 @@ struct MemoriesTab: View {
         }
     }
 
+    /// Opens the photo picker with nothing preset.
     private func addPhotos() {
         preset = MemoryPreset()
         showsPicker = true
     }
 }
 
-/// Un ricordo nell'elenco per data: copertina a mosaico, nome del posto, giorno e numero di foto.
+/// A memory in the list by date: mosaic cover, place name, day and number of photos.
 private struct AlbumCard: View {
     let title: String
     let detail: String
     let memories: [PhotoMemory]
 
-    private var countText: String { memories.count == 1 ? String(localized: "1 foto") : String(localized: "\(memories.count) foto") }
+    private var countText: String { PhotoMemory.countLabel(memories.count) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -381,15 +392,14 @@ private struct AlbumCard: View {
     }
 }
 
-/// Un posto nella griglia per posto: l'ultima foto, il nome e quante foto.
+/// A place in the grid by place: the latest photo, the name and how many photos.
 private struct PlaceTile: View {
     let title: String
     let memories: [PhotoMemory]
 
     @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.modelContext) private var context
 
-    private var countText: String { memories.count == 1 ? String(localized: "1 foto") : String(localized: "\(memories.count) foto") }
+    private var countText: String { PhotoMemory.countLabel(memories.count) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

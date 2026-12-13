@@ -1,43 +1,42 @@
 import Foundation
 
-/// Le informazioni pratiche di un posto (`info` in places.json): orari, ingresso, prenotazione,
-/// accessibilità, sito e telefono, con la fonte. Un campo che manca non è stato verificato:
-/// l'app non lo inventa e rimanda ad Apple Mappe.
+/// The practical information of a place (`info` in places.json): hours, entry, booking,
+/// accessibility, website and phone, with the source. A missing field has not been verified:
+/// the app does not make it up and points to Apple Maps instead.
+/// The JSON also has a `kind` field (the kind of access) that the app does not read.
 struct PlaceInfo: Codable, Hashable {
-    /// Tipo di accesso, deciso per natura del luogo.
-    enum Kind: String, Codable {
-        case aperto, chiesa, luogo, esterno, mercato, locale, teatro, stazione, trasporto, parco, natura
-    }
-
+    /// How you get in.
     enum Entry: String, Codable {
         case gratuito, pagamento, offerta, esterno
         case bigliettoMezzi = "biglietto_mezzi"
     }
 
+    /// Whether you need to book.
     enum Booking: String, Codable {
         case obbligatoria, consigliata
         case nonServe = "non_serve"
     }
 
+    /// Wheelchair access.
     enum Wheelchair: String, Codable {
         case si
         case inParte = "in_parte"
         case no
     }
 
+    /// Where the information comes from.
     enum Source: String, Codable {
-        /// Letto sul sito ufficiale del luogo.
+        /// Read on the place's official website.
         case ufficiale
-        /// Da OpenStreetMap.
+        /// From OpenStreetMap.
         case osm
-        /// Dalla natura del luogo (una piazza è sempre aperta, una chiesa ha l'ingresso libero).
+        /// From the nature of the place (a square is always open, a church is free to enter).
         case luogo
     }
 
-    let kind: Kind
-    /// Orari in una sintassi ridotta di OpenStreetMap (vedi `OpeningHours`).
+    /// Hours in a reduced OpenStreetMap syntax (see `OpeningHours`).
     var hours: String?
-    /// Orari a parole, quando non stanno in uno schema settimanale.
+    /// Hours in words, when they do not fit a weekly pattern.
     var hoursText: String?
     var hoursNote: String?
     var entry: Entry?
@@ -49,10 +48,11 @@ struct PlaceInfo: Codable, Hashable {
     var phone: String?
     var source: Source?
     var sourceURL: String?
-    /// "dicembre 2026"
+    /// "dicembre 2026": the month the information was checked.
     var checked: String?
-    /// Al chiuso: utile quando piove.
+    /// Indoors: useful when it rains.
     var indoor: Bool
 
+    /// `hours` parsed, or `nil` when missing or not understood.
     var openingHours: OpeningHours? { hours.flatMap(OpeningHours.init) }
 }

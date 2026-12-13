@@ -1,17 +1,17 @@
 import Foundation
 import SwiftData
 
-/// Una foto ricordo. Il file sta nella memoria dell'app (`MemoryFiles`), qui ci sono solo
-/// il nome del file, a cosa è collegata (un posto, un itinerario o nessuno) e il giorno.
+/// A memory photo. The file lives in the app's storage (`MemoryFiles`); here there are only
+/// the file name, what it belongs to (a place, a tour or nothing) and the day.
 @Model
 final class PhotoMemory {
     @Attribute(.unique) var id: UUID
-    /// Nome del file dentro la cartella dei ricordi (mai un percorso completo: cambia a ogni aggiornamento).
+    /// File name inside the memories folder (never a full path: that changes with every update).
     var fileName: String
     var placeID: String?
-    /// Zona dell'itinerario di Pulcì (`Zone.rawValue`), se la foto è di un giro.
+    /// Zone of the Pulcì tour (`Zone.rawValue`), if the photo belongs to a tour.
     var itineraryZone: String?
-    /// Quando è stata scattata (o il giorno scelto dalla persona).
+    /// When it was taken (or the day the person chose).
     var takenAt: Date
     var addedAt: Date
     var pixelWidth: Int
@@ -36,6 +36,7 @@ final class PhotoMemory {
         self.pixelHeight = pixelHeight
     }
 
+    /// What the photo belongs to, stored in the two optional columns above.
     var subject: MemorySubject {
         get { MemorySubject(placeID: placeID, itineraryZone: itineraryZone) }
         set {
@@ -44,14 +45,20 @@ final class PhotoMemory {
         }
     }
 
+    /// Start of the day it was taken.
     var day: Date { Calendar.current.startOfDay(for: takenAt) }
+
+    /// "1 foto", "12 foto".
+    static func countLabel(_ count: Int) -> String {
+        count == 1 ? String(localized: "1 foto") : String(localized: "\(count) foto")
+    }
 }
 
-/// A cosa è legato un ricordo.
+/// What a memory belongs to.
 enum MemorySubject: Hashable {
     case place(String)
     case itinerary(Zone)
-    /// Nessun posto in particolare: "In giro per Napoli".
+    /// No particular place: "In giro per Napoli".
     case city
 
     init(placeID: String?, itineraryZone: String?) {
@@ -84,12 +91,13 @@ enum MemorySubject: Hashable {
     }
 }
 
-/// Un gruppo di ricordi: un soggetto in un giorno ("Cimitero delle Fontanelle · 5 dicembre")
-/// oppure, con `day` vuoto, tutte le foto di quel soggetto.
+/// A group of memories: one subject on one day ("Cimitero delle Fontanelle · 5 dicembre")
+/// or, with an empty `day`, all the photos of that subject.
 struct MemoryAlbumKey: Hashable {
     let subject: MemorySubject
     var day: Date? = nil
 
+    /// Whether the memory belongs to this group.
     func contains(_ memory: PhotoMemory) -> Bool {
         guard memory.subject == subject else { return false }
         guard let day else { return true }

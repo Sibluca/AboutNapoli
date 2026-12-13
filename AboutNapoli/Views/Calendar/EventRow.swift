@@ -1,19 +1,19 @@
 import SwiftUI
 
-/// Riga di un evento a orario fisso: giorno e ora, titolo, dove. A destra "Aggiungi" o la spunta se è già in calendario.
-/// Se l'evento è in uno dei nostri posti, accanto al giorno c'è la foto del posto.
+/// A fixed-time event's row: day and time, title, where. On the right "Aggiungi", or the check mark when
+/// already in the calendar. When the event is at one of our places, the place's photo sits next to the day.
 struct EventRow: View {
     let event: CityEvent
     var place: Place? = nil
     var isAdded: Bool = false
-    var onAdd: (() -> Void)? = nil
+    let onAdd: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Group {
             if typeSize.isAccessibilitySize {
-                // Caratteri grandi: in colonna. Il giorno è già scritto nei dettagli, il riquadro della data si toglie.
+                // Large text: in a column. The day is already written in the details, so the date box goes away.
                 VStack(alignment: .leading, spacing: 8) {
                     details
                     status
@@ -33,6 +33,7 @@ struct EventRow: View {
         .padding(.vertical, 4)
     }
 
+    /// "SAB 12" in a small box.
     private var dateBadge: some View {
         VStack(spacing: 0) {
             Text(DateFormatting.weekdayShort(event.start))
@@ -49,6 +50,7 @@ struct EventRow: View {
         .accessibilityHidden(true)
     }
 
+    /// Title and "sab 12 dic · 20:00–22:00 · place".
     private var details: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(event.title)
@@ -64,6 +66,7 @@ struct EventRow: View {
         }
     }
 
+    /// The check mark when already added, otherwise the "Aggiungi" button.
     @ViewBuilder
     private var status: some View {
         if isAdded {
@@ -77,7 +80,7 @@ struct EventRow: View {
                     .foregroundStyle(Theme.visited)
                     .accessibilityLabel(String(localized: "Già in calendario"))
             }
-        } else if let onAdd {
+        } else {
             Button(String(localized: "Aggiungi"), action: onAdd)
                 .font(.subheadline.weight(.semibold))
                 .buttonStyle(.bordered)

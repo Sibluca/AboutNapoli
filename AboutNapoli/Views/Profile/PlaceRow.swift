@@ -1,18 +1,18 @@
 import SwiftUI
 
-/// Cosa mostrare sotto il titolo in una riga.
+/// What to show under the title in a row.
 enum PlaceRowDetail {
     /// "Rione Sanità · 45 min"
     case subtitle
-    /// "Arte · 45 min": dove la zona è già scritta sopra (i salvati raggruppati per zona).
+    /// "Arte · 45 min": where the zone is already written above (saved places grouped by zone).
     case categorySubtitle
-    /// "📅 sab 5 dic · 15:00" nella tinta (pervinca)
+    /// "📅 sab 5 dic · 15:00" in the tint (periwinkle)
     case scheduled(Date)
     /// "✓ Visitato il 3 dic"
     case visited(Date)
 }
 
-/// Riga di un posto nelle liste (profilo, foglio "Quando ci vai?", posti scoperti).
+/// A place's row in lists (saved places, "Quando ci vai?" sheet, discovered places).
 struct PlaceRow<Trailing: View>: View {
     typealias Detail = PlaceRowDetail
 
@@ -61,7 +61,7 @@ struct PlaceRow<Trailing: View>: View {
     }
 }
 
-/// Icona e testo vicini anche dentro le liste di sistema (che altrimenti allineano le icone in colonna).
+/// Icon and text close together even inside system lists (which would align the icons in a column).
 private struct CompactLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 4) {
@@ -71,6 +71,7 @@ private struct CompactLabelStyle: LabelStyle {
     }
 }
 
+/// A row with nothing on the right.
 extension PlaceRow where Trailing == EmptyView {
     init(place: Place, detail: Detail) {
         self.init(place: place, detail: detail, trailing: { EmptyView() })

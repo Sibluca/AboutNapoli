@@ -1,26 +1,26 @@
 import Foundation
 import CoreLocation
 
-/// Un posto di Napoli, letto da `places.json`.
+/// A place in Naples, read from `places.json`.
 struct Place: Codable, Identifiable, Hashable {
     let id: String
     let title: String
     let category: PlaceCategory
     let zone: Zone
-    /// Durata indicativa della visita, in minuti.
+    /// Rough length of the visit, in minutes.
     let minutes: Int
-    /// Una frase per la card.
+    /// One sentence for the card.
     let summary: String
-    /// La storia del luogo (scheda e menu "La storia del posto").
+    /// The story of the place (detail page and "La storia del posto" menu).
     let history: String
     let latitude: Double
     let longitude: Double
-    /// Nome dell'immagine in Assets.xcassets.
+    /// Name of the image in Assets.xcassets.
     let icon: String
-    /// SF Symbol usato finché l'immagine non è negli asset.
+    /// SF Symbol used while the image is not in the assets.
     let symbol: String
     let hiddenGem: Bool
-    /// Orari, ingresso, prenotazione, accessibilità, sito e telefono (vedi `PlaceInfo`).
+    /// Opening hours, entry, booking, accessibility, website and phone (see `PlaceInfo`).
     let info: PlaceInfo?
 
     var coordinate: CLLocationCoordinate2D {
@@ -31,6 +31,7 @@ struct Place: Codable, Identifiable, Hashable {
         CLLocation(latitude: latitude, longitude: longitude)
     }
 
+    /// "45 min", "1 ora 30"
     var durationLabel: String { DateFormatting.duration(minutes) }
 
     /// "Rione Sanità · 45 min"

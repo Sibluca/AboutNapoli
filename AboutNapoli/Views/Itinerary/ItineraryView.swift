@@ -1,23 +1,23 @@
 import SwiftUI
 import MapKit
 
-/// L'itinerario completo: mappa con il percorso, tappe in ordine e tempi tra le tappe
-/// (a piedi se sono vicine, altrimenti con i mezzi o in auto, con il percorso in Apple Mappe).
-/// Con "Filtri" in alto scegli come ti muovi, quanto distano le tappe e quanto tempo hai:
-/// il giro si rifà subito con `replan` (o, se c'è, con `restart` dalla stessa prima tappa).
-/// Con `another` compare "Un altro giro": Pulcì ne prepara uno diverso al posto di questo.
+/// The full tour: map with the route, stops in order and times between stops
+/// (on foot when they are close, otherwise by transport or car, with the route in Apple Maps).
+/// With "Filtri" at the top you choose how you move, how far apart the stops are and how much time you have:
+/// the tour is rebuilt at once with `replan` (or, when given, with `restart` from the same first stop).
+/// With `another` the "Un altro giro" button appears: Pulcì prepares a different tour in place of this one.
 struct ItineraryView: View {
-    /// Ricalcola il giro con i filtri nuovi; `nil` se con quei filtri non c'è un giro.
+    /// Rebuilds the tour with the new filters; `nil` when there is no tour with those filters.
     var replan: ((ItineraryPreferences) -> Itinerary?)?
-    /// Rifà il giro dalla sua prima tappa con i filtri nuovi.
+    /// Rebuilds the tour from its first stop with the new filters.
     var restart: ((Place, ItineraryPreferences) -> Itinerary?)?
-    /// Un giro diverso, per "Un altro giro".
+    /// A different tour, for "Un altro giro".
     var another: (() -> Itinerary?)?
 
     @State private var current: Itinerary?
-    /// La prima tappa dell'ultimo giro mostrato: da qui riparte il giro se i filtri cambiano.
+    /// The first stop of the last tour shown: the tour restarts from here when the filters change.
     @State private var start: Place?
-    /// La zona del giro aperto, per le foto del giro anche quando i filtri non trovano tappe.
+    /// The zone of the open tour, for the tour's photos even when the filters find no stops.
     private let zone: Zone
 
     @StoredItineraryPreferences private var preferences
@@ -27,7 +27,7 @@ struct ItineraryView: View {
     @State private var showsFilters = false
     @State private var showsFullMap = false
     @State private var showsTour = false
-    @State private var savedPhotos: Int?
+    @State private var toasts = ToastPresenter()
 
     init(
         itinerary: Itinerary,
@@ -59,13 +59,7 @@ struct ItineraryView: View {
             .background(Theme.background)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Image(systemName: "xmark")
-                    }
-                    .tint(.primary)
-                    .accessibilityLabel(String(localized: "Chiudi"))
+                    CloseButton { dismiss() }
                 }
                 if another != nil {
                     ToolbarItem(placement: .topBarTrailing) {
@@ -79,13 +73,8 @@ struct ItineraryView: View {
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showsFilters = true
-                    } label: {
-                        Label(String(localized: "Filtri"), systemImage: "slider.horizontal.3")
-                    }
-                    .tint(.primary)
-                    .accessibilityHint(String(localized: "Come ti muovi, distanza tra le tappe e durata del giro"))
+                    ItineraryFiltersButton()
+                        .tint(.primary)
                 }
             }
             .sheet(item: $detailPlace) { place in
@@ -117,31 +106,23 @@ struct ItineraryView: View {
             .onChange(of: current?.id) { _, _ in
                 if let first = current?.stops.first { start = first }
             }
-            .overlay(alignment: .bottom) {
-                if let savedPhotos {
-                    ToastView(message: ToastMessage(
-                        icon: "checkmark",
-                        text: savedPhotos == 1 ? String(localized: "1 foto salvata nei Ricordi") : String(localized: "\(savedPhotos) foto salvate nei Ricordi")
-                    ))
-                    .padding(.bottom, 12)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-            }
+            .toast(toasts)
         }
     }
 
-    /// "Un altro giro": se Pulcì ne trova uno, prende il posto di questo.
+    /// "Un altro giro": when Pulcì finds one, it takes the place of this one.
     private func showAnother() {
         guard let next = another?() else { return }
         withAnimation(.easeInOut(duration: 0.25)) { current = next }
     }
 
-    // MARK: - Contenuto
+    // MARK: - Content
 
+    /// Pulcì's title, the map, the stops with the legs between them and the tour's buttons.
     private func content(_ itinerary: Itinerary) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 12) {
-                // Pulcì con la lente: ha cercato i posti per te.
+                // Pulcì with the magnifying glass: he looked for the places for you.
                 PulciMascot(pose: .search)
                     .frame(width: 64, height: 64)
                     .accessibilityHidden(true)
@@ -174,8 +155,8 @@ struct ItineraryView: View {
                 }
             }
 
-            // "Sto girando": il giro passo passo, con le tappe da spuntare, quanto manca alla prossima
-            // e lo scatto al volo. Lì c'è anche "Portami lì" per la prima tappa.
+            // "Sto girando": the tour step by step, with the stops to check, how far the next one is
+            // and the quick shot. "Portami lì" for the first stop is there too.
             Button {
                 showsTour = true
             } label: {
@@ -197,7 +178,7 @@ struct ItineraryView: View {
         }
     }
 
-    /// Con i filtri scelti in questa zona non c'è un giro: lo si dice e si propone di cambiarli.
+    /// With the chosen filters there is no tour in this zone: say so and propose to change them.
     private var noRouteState: some View {
         VStack(spacing: 14) {
             PulciMascot(pose: .search)
@@ -226,6 +207,7 @@ struct ItineraryView: View {
         .padding(.top, 32)
     }
 
+    /// Adds photos to the tour's memories.
     private var addPhotosButton: some View {
         Button {
             showsPicker = true
@@ -240,15 +222,15 @@ struct ItineraryView: View {
         .tint(Theme.accent)
     }
 
+    /// "N foto salvate nei Ricordi" after adding the tour's photos.
     private func showSaved(_ count: Int) {
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { savedPhotos = count }
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(2.5))
-            withAnimation(.easeOut(duration: 0.25)) { savedPhotos = nil }
-        }
+        toasts.show(ToastMessage(
+            icon: "checkmark",
+            text: count == 1 ? String(localized: "1 foto salvata nei Ricordi") : String(localized: "\(count) foto salvate nei Ricordi")
+        ))
     }
 
-    /// Il tratto verso la tappa successiva: a piedi solo un'indicazione, con i mezzi o in auto un collegamento ad Apple Mappe.
+    /// The leg to the next stop: on foot just a note, by transport or car a link to Apple Maps.
     @ViewBuilder
     private func legRow(_ leg: ItineraryLeg, from origin: Place, to destination: Place) -> some View {
         switch leg.mode {
@@ -283,7 +265,7 @@ struct ItineraryView: View {
         }
     }
 
-    /// La mappa del giro: si sposta e si ingrandisce con le dita; in alto a destra si apre a tutto schermo.
+    /// The tour's map: it moves and zooms with the fingers; the button at the top right opens it full screen.
     private func map(_ itinerary: Itinerary) -> some View {
         ItineraryMap(itinerary: itinerary)
             .frame(height: 260)

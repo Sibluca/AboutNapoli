@@ -1,10 +1,10 @@
 import SwiftUI
 import MapKit
 
-/// "La tua Napoli" nei Traguardi: le zone sulla mappa si colorano man mano che visiti i loro posti.
-/// Grigie quelle ancora da scoprire, verdi sempre più piene dalla prima visita,
-/// piene quando sei "Esploratore" della zona (3 posti). Sopra, i posti visitati.
-/// Si tocca una zona (sulla mappa o nelle etichette sotto) per vedere a che punto sei.
+/// "La tua Napoli" in the Achievements: the zones on the map fill with color as you visit their places.
+/// Grey the ones still to discover, greener and greener from the first visit,
+/// full when you are "Esploratore" of the zone (3 places). On top, the visited places.
+/// Tap a zone (on the map or in the labels below) to see how far you are.
 struct ZoneMapSection: View {
     let progress: [ZoneProgress]
     let visitedPlaces: [Place]
@@ -12,19 +12,25 @@ struct ZoneMapSection: View {
     @Environment(AppNavigation.self) private var navigation
     @State private var position: MapCameraPosition = .region(Framing.city.region)
     @State private var selected: Zone?
-    /// Larghezza / altezza della mappa: le inquadrature si allargano perché tutta la zona resti dentro.
+    /// Width / height of the map: the framings widen so the whole zone stays inside.
     @State private var aspect: Double = 362.0 / 340.0
 
-    /// Le due inquadrature pronte: la città e tutto il golfo.
-    private enum Framing: String, CaseIterable, Identifiable {
-        case city = "Napoli"
-        case gulf = "Golfo"
+    /// The two ready framings: the city and the whole gulf.
+    private enum Framing: CaseIterable, Identifiable {
+        case city, gulf
 
-        var id: String { rawValue }
+        var id: Self { self }
+
+        var title: String { self == .city ? String(localized: "Napoli") : String(localized: "Golfo") }
+
+        /// "Inquadra la città" / "Inquadra tutto il golfo"
+        var hint: String {
+            String(localized: "Inquadra \(self == .city ? String(localized: "la città") : String(localized: "tutto il golfo"))")
+        }
 
         var region: MKCoordinateRegion {
             switch self {
-            // Il cuore della città, da Mergellina a Capodimonte e dal Vomero al porto.
+            // The heart of the city, from Mergellina to Capodimonte and from the Vomero to the port.
             case .city: MKCoordinateRegion(
                 center: CLLocationCoordinate2D(latitude: 40.8455, longitude: 14.2425),
                 span: MKCoordinateSpan(latitudeDelta: 0.058, longitudeDelta: 0.085)
@@ -34,7 +40,7 @@ struct ZoneMapSection: View {
         }
     }
 
-    /// Un pezzo di zona da disegnare (una zona può averne più d'uno).
+    /// A piece of zone to draw (a zone can have more than one).
     private struct Piece: Identifiable {
         let id: String
         let zone: Zone
@@ -49,19 +55,14 @@ struct ZoneMapSection: View {
 
     private var started: Int { progress.filter(\.isStarted).count }
 
+    /// The progress of one zone.
     private func progress(for zone: Zone) -> ZoneProgress? {
         progress.first { $0.zone == zone }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: String(localized: "La tua Napoli"))
-                Spacer()
-                Text(started == 1 ? String(localized: "1 zona su \(progress.count)") : String(localized: "\(started) zone su \(progress.count)"))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
+            DetailSectionTitle(text: String(localized: "La tua Napoli"), detail: started == 1 ? String(localized: "1 zona su \(progress.count)") : String(localized: "\(started) zone su \(progress.count)"))
 
             map
                 .overlay(alignment: .topTrailing) { framingButtons.padding(10) }
@@ -69,14 +70,14 @@ struct ZoneMapSection: View {
             zoneCard
             zoneChips
 
-            // Le forme non sono confini ufficiali: lo diciamo, insieme al credito della costa.
+            // The shapes are not official boundaries: say so, together with the coastline credit.
             Text(String(localized: "Zone disegnate intorno ai posti dell'app · coste © OpenStreetMap"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
     }
 
-    // MARK: - Mappa
+    // MARK: - Map
 
     private var map: some View {
         MapReader { proxy in
@@ -122,26 +123,27 @@ struct ZoneMapSection: View {
         .accessibilityLabel(String(localized: "Mappa delle zone: \(started) su \(progress.count) iniziate. Le zone sono elencate qui sotto."))
     }
 
-    /// Le zone da scoprire sono tessere grigie divise da un filo bianco, come un mosaico da colorare.
+    /// Zones still to discover are grey tiles split by a white line, like a mosaic to color.
     private func fill(for zoneProgress: ZoneProgress?) -> Color {
         guard let zoneProgress, zoneProgress.isStarted else { return Self.undiscoveredFill }
         return Theme.visited.opacity(0.22 + 0.43 * zoneProgress.level)
     }
 
+    /// The outline: the primary color when selected, green once started, a thin light line before.
     private func stroke(for zoneProgress: ZoneProgress?, selected: Bool) -> Color {
         if selected { return Color.primary }
         guard let zoneProgress, zoneProgress.isStarted else { return Self.undiscoveredStroke }
         return Theme.visited
     }
 
-    private static let undiscoveredFill = Color(light: 0x8E8E93, dark: 0x8E8E93).opacity(0.22)
+    private static let undiscoveredFill = Color(hex: 0x8E8E93).opacity(0.22)
     private static let undiscoveredStroke = Color(light: 0xFFFFFF, dark: 0x1C1C1E).opacity(0.9)
 
-    /// "Napoli" e "Golfo": spostano la mappa, anche se l'hai già scelta prima.
+    /// "Napoli" and "Golfo": they move the map, even when already chosen before.
     private var framingButtons: some View {
         HStack(spacing: 6) {
             ForEach(Framing.allCases) { framing in
-                Button(String(localized: String.LocalizationValue(framing.rawValue))) {
+                Button(framing.title) {
                     withAnimation(.easeInOut(duration: 0.5)) {
                         position = .region(fitted(framing.region))
                     }
@@ -152,13 +154,14 @@ struct ZoneMapSection: View {
                 .frame(minHeight: 32)
                 .glassSurface(in: Capsule())
                 .contentShape(Capsule())
-                .accessibilityHint(String(localized: "Inquadra \(framing == .city ? String(localized: "la città") : String(localized: "tutto il golfo"))"))
+                .accessibilityHint(framing.hint)
             }
         }
     }
 
-    // MARK: - Zona scelta
+    // MARK: - Selected zone
 
+    /// The selected zone's progress, or the legend when no zone is selected.
     @ViewBuilder
     private var zoneCard: some View {
         Group {
@@ -205,9 +208,10 @@ struct ZoneMapSection: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .cardBackground()
     }
 
+    /// A color swatch with its label.
     private func legendItem(_ title: String, fill: Color, stroke: Color) -> some View {
         HStack(spacing: 6) {
             RoundedRectangle(cornerRadius: 4, style: .continuous)
@@ -222,9 +226,9 @@ struct ZoneMapSection: View {
         }
     }
 
-    // MARK: - Etichette delle zone
+    // MARK: - Zone labels
 
-    /// Tutte le zone in fila: toccandone una la mappa ci va e mostra a che punto sei.
+    /// All the zones in a row: tapping one moves the map there and shows how far you are.
     private var zoneChips: some View {
         ScrollViewReader { reader in
             ScrollView(.horizontal) {
@@ -247,7 +251,7 @@ struct ZoneMapSection: View {
         }
     }
 
-    /// Allarga la regione nel verso che serve perché entri tutta nella mappa (MapKit altrimenti la taglia ai lati).
+    /// Widens the region in the needed direction so it fits the map entirely (MapKit would crop the sides).
     private func fitted(_ region: MKCoordinateRegion) -> MKCoordinateRegion {
         let longitudeScale = cos(region.center.latitude * .pi / 180)
         let width = region.span.longitudeDelta * longitudeScale
@@ -261,6 +265,7 @@ struct ZoneMapSection: View {
         return MKCoordinateRegion(center: region.center, span: span)
     }
 
+    /// Selects (or deselects) a zone and frames it on the map.
     private func select(_ zone: Zone) {
         let isSame = selected == zone
         withAnimation(.snappy) { selected = isSame ? nil : zone }
@@ -271,7 +276,7 @@ struct ZoneMapSection: View {
     }
 }
 
-/// Il cerchio della zona: si riempie con le visite fino a "Esploratore".
+/// The zone's circle: it fills with the visits up to "Esploratore".
 private struct ZoneRing: View {
     let progress: ZoneProgress
     var size: CGFloat = 48
@@ -294,7 +299,7 @@ private struct ZoneRing: View {
     }
 }
 
-/// Etichetta di una zona: nome e posti visitati, con il colore della mappa.
+/// A zone's label: name and visited places, in the map's color.
 private struct ZoneChip: View {
     let progress: ZoneProgress
     let isSelected: Bool

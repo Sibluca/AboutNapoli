@@ -2,18 +2,18 @@ import Foundation
 import CoreLocation
 import MapKit
 
-/// La forma di una zona sulla mappa dei Traguardi.
-/// Non sono confini ufficiali: Napoli su OpenStreetMap ha solo le municipalità, troppo grandi per le nostre zone.
-/// Le forme sono calcolate dai posti della zona (un'area intorno a ciascuno, divisa con le zone vicine
-/// e tagliata sulla costa di OpenStreetMap) con `Tools/zone-shapes.py`, e stanno in `zones.json`.
+/// The shape of a zone on the Achievements map.
+/// These are not official boundaries: OpenStreetMap only has Naples's municipalities, too large for our zones.
+/// The shapes are computed from the zone's places (an area around each, split with the neighbouring zones
+/// and cut along the OpenStreetMap coastline) by `Tools/zone-shapes.py`, and live in `zones.json`.
 struct ZoneShape: Identifiable {
     let zone: Zone
-    /// I pezzi della zona (una zona può averne più d'uno, per esempio due punte di costa).
+    /// The pieces of the zone (a zone can have more than one, for example two stretches of coast).
     let rings: [[CLLocationCoordinate2D]]
 
     var id: Zone { zone }
 
-    /// Il riquadro che contiene tutta la zona.
+    /// The box that contains the whole zone.
     var bounds: (minLatitude: Double, maxLatitude: Double, minLongitude: Double, maxLongitude: Double) {
         let all = rings.flatMap { $0 }
         return (
@@ -22,7 +22,7 @@ struct ZoneShape: Identifiable {
         )
     }
 
-    /// Il punto cade dentro la zona? (Serve per capire quale zona è stata toccata sulla mappa.)
+    /// Does the point fall inside the zone? (Used to tell which zone was tapped on the map.)
     func contains(_ point: CLLocationCoordinate2D) -> Bool {
         rings.contains { ring in
             var inside = false
@@ -39,16 +39,17 @@ struct ZoneShape: Identifiable {
         }
     }
 
-    // MARK: - Dati
+    // MARK: - Data
 
-    /// Tutte le zone, lette una volta sola da `zones.json`.
+    /// All the zones, read once from `zones.json`.
     static let all: [ZoneShape] = load()
 
+    /// The shape of one zone.
     static func shape(for zone: Zone) -> ZoneShape? {
         all.first { $0.zone == zone }
     }
 
-    /// La regione che contiene le zone date, con un po' di margine.
+    /// The region that contains the given zones, with some margin.
     static func region(containing zones: [ZoneShape], padding: Double = 0.18) -> MKCoordinateRegion {
         let boxes = zones.map(\.bounds)
         guard let minLat = boxes.map(\.minLatitude).min(), let maxLat = boxes.map(\.maxLatitude).max(),
@@ -63,6 +64,7 @@ struct ZoneShape: Identifiable {
         )
     }
 
+    /// One record of `zones.json`: the zone and the outer ring of each of its polygons.
     private struct Record: Decodable {
         struct Ring: Decodable {
             let outer: [[Double]]
@@ -71,6 +73,7 @@ struct ZoneShape: Identifiable {
         let polygons: [Ring]
     }
 
+    /// Reads `zones.json` from the bundle; an unreadable file gives no zones.
     private static func load() -> [ZoneShape] {
         guard let url = Bundle.main.url(forResource: "zones", withExtension: "json"),
               let data = try? Data(contentsOf: url),

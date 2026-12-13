@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Come vuoi girare: i filtri degli itinerari di Pulcì. Restano su questo iPhone.
-/// Di base: a piedi, tappe entro 10 minuti l'una dall'altra, mezza giornata.
+/// How you like to get around: the filters of Pulcì's tours. They stay on this iPhone.
+/// Defaults: on foot, stops within 10 minutes of each other, half a day.
 struct ItineraryPreferences: Equatable {
-    /// Come ti muovi tra le tappe.
+    /// How you move between stops.
     enum Travel: String, CaseIterable, Identifiable {
         case walking
         case ride
@@ -18,7 +18,7 @@ struct ItineraryPreferences: Equatable {
         }
     }
 
-    /// Quanto possono distare due tappe, in minuti a piedi.
+    /// How far apart two stops may be, in walking minutes.
     enum Spacing: Int, CaseIterable, Identifiable {
         case veryClose = 5
         case close = 10
@@ -28,7 +28,7 @@ struct ItineraryPreferences: Equatable {
         var label: String { String(localized: "Fino a \(rawValue) min a piedi") }
     }
 
-    /// Quanto tempo hai, in minuti (visite e spostamenti insieme).
+    /// How much time you have, in minutes (visits and travel together).
     enum Length: Int, CaseIterable, Identifiable {
         case short = 150
         case half = 270
@@ -49,15 +49,16 @@ struct ItineraryPreferences: Equatable {
     var spacing: Spacing = .close
     var length: Length = .half
 
-    /// Con i mezzi o in auto un tratto dura al massimo mezz'ora: oltre, le tappe non stanno nello stesso giro.
+    /// By transport or car a leg lasts at most half an hour: beyond that, the stops do not fit in the same tour.
     static let maxRideMinutes = 30
 
+    /// `UserDefaults` keys of the three filters.
     static let travelKey = "itineraryTravel"
     static let spacingKey = "itinerarySpacing"
     static let lengthKey = "itineraryLength"
 }
 
-/// I filtri salvati, da leggere in una vista: si aggiorna da sola quando li cambi.
+/// The saved filters, to read in a view: it updates by itself when they change.
 @propertyWrapper
 struct StoredItineraryPreferences: DynamicProperty {
     @AppStorage(ItineraryPreferences.travelKey) private var travel: ItineraryPreferences.Travel = .walking

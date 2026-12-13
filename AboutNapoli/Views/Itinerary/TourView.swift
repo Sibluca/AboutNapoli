@@ -1,12 +1,12 @@
 import SwiftUI
 import CoreLocation
 
-/// "Sto girando": il giro passo passo, mentre lo fai.
-/// In alto la mappa con le tappe fatte spuntate; poi la tappa di adesso, con quanto manca dal telefono
-/// ("a 4 minuti a piedi"), "Portami lì", "Scatta al volo" (foto del posto e tua, come BeReal) e "Fatto, avanti".
-/// Le tappe fatte restano segnate per tutta la giornata, anche se chiudi l'app.
-/// Le visite restano quelle segnate dalla posizione: "Fatto" sposta solo il giro avanti.
-/// In alto a destra, e alla fine del giro, la cartolina con le tue foto da condividere.
+/// "Sto girando": the tour step by step, while you do it.
+/// At the top the map with the done stops checked; then the current stop, with how far it is from the phone
+/// ("a 4 minuti a piedi"), "Portami lì", "Scatta al volo" (photo of the place and of you, like BeReal) and "Fatto, avanti".
+/// The done stops stay marked for the whole day, even if you close the app.
+/// Visits are still only those marked by the position: "Fatto" only moves the tour forward.
+/// At the top right, and at the end of the tour, the postcard with your photos to share.
 struct TourView: View {
     let itinerary: Itinerary
 
@@ -19,34 +19,39 @@ struct TourView: View {
 
     @State private var shotPlace: Place?
     @State private var detailPlace: Place?
-    @State private var toast: ToastMessage?
-    /// La cartolina del giro con le tue foto, da condividere.
+    @State private var toasts = ToastPresenter()
+    /// The tour's postcard with your photos, to share.
     @State private var showsPostcard = false
 
-    /// Sotto questa distanza sei alla tappa.
+    /// Within this distance you are at the stop.
     private let hereRadius: CLLocationDistance = 70
 
-    // MARK: - Stato del giro
+    // MARK: - Tour state
 
+    /// The done stops are kept only for the day they were marked.
     private var isToday: Bool {
         Calendar.current.isDateInToday(Date(timeIntervalSince1970: storedDay))
     }
 
+    /// The ids of the done stops of this tour, today.
     private var done: Set<String> {
         guard storedItinerary == itinerary.id, isToday else { return [] }
         return Set(storedDone.split(separator: ",").map(String.init))
     }
 
+    /// The first stop not done yet; `nil` when the tour is finished.
     private var currentIndex: Int? {
         itinerary.stops.firstIndex { !done.contains($0.id) }
     }
 
+    /// Saves the done stops (in tour order) for this tour and today.
     private func setDone(_ ids: Set<String>) {
         storedItinerary = itinerary.id
         storedDay = Calendar.current.startOfDay(for: .now).timeIntervalSince1970
         storedDone = itinerary.stops.map(\.id).filter(ids.contains).joined(separator: ",")
     }
 
+    /// Marks a stop as done, or not done any more.
     private func toggle(_ place: Place) {
         var ids = done
         if ids.contains(place.id) { ids.remove(place.id) } else { ids.insert(place.id) }
@@ -95,7 +100,7 @@ struct TourView: View {
             }
             .fullScreenCover(item: $shotPlace) { place in
                 QuickShotView(place: place) {
-                    show(ToastMessage(icon: "camera.fill", text: String(localized: "Foto salvata nei Ricordi")))
+                    toasts.show(ToastMessage(icon: "camera.fill", text: String(localized: "Foto salvata nei Ricordi")))
                 }
             }
             .sheet(item: $detailPlace) { place in
@@ -104,18 +109,13 @@ struct TourView: View {
             .sheet(isPresented: $showsPostcard) {
                 PostcardView(itinerary: itinerary)
             }
-            .overlay(alignment: .bottom) {
-                if let toast {
-                    ToastView(message: toast)
-                        .padding(.bottom, 12)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-            }
+            .toast(toasts)
         }
     }
 
-    // MARK: - Parti
+    // MARK: - Parts
 
+    /// Title, one segment per stop and "Tappa 2 di 4".
     private var progressHeader: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(itinerary.title)
@@ -136,6 +136,7 @@ struct TourView: View {
         }
     }
 
+    /// The current stop: how far it is, "Portami lì" or "Scatta al volo", "Fatto, avanti".
     private func currentCard(_ place: Place, index: Int) -> some View {
         let distance = VisitTracker.distance(to: place, from: location.lastLocation)
         let isHere = distance.map { $0 <= hereRadius } ?? false
@@ -161,9 +162,7 @@ struct TourView: View {
                         }
                     }
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
+                    DisclosureChevron()
                 }
                 .contentShape(Rectangle())
             }
@@ -224,14 +223,10 @@ struct TourView: View {
                 .sensoryFeedback(.success, trigger: done.count)
             }
 
-            // Senza posizione non si sa quanto manca: lo si chiede qui, dove serve.
+            // Without the position it is unknown how far it is: ask for it here, where it is needed.
             if !location.isAuthorized {
                 Button {
-                    if location.isDenied {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    } else {
-                        location.requestPermission()
-                    }
+                    if location.isDenied { openURL.openSettings() } else { location.requestPermission() }
                 } label: {
                     Label(
                         location.isDenied
@@ -247,14 +242,14 @@ struct TourView: View {
             }
         }
         .padding(16)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .cardBackground()
     }
 
-    /// "a 4 minuti a piedi · 300 m" dal telefono; senza posizione, il tempo dalla tappa prima.
+    /// "a 4 minuti a piedi · 300 m" from the phone; without a position, the time from the previous stop.
     private func distanceLine(to place: Place, index: Int, distance: CLLocationDistance?, isHere: Bool) -> String? {
         if isHere { return String(localized: "Goditela: quando hai finito tocca «Fatto»") }
         if let distance {
-            let minutes = max(1, Int((distance * ItineraryPlanner.detourFactor / ItineraryPlanner.walkingMetersPerMinute).rounded()))
+            let minutes = ItineraryPlanner.walkingMinutes(meters: distance)
             if distance > 3_000 {
                 return String(localized: "a \(DateFormatting.distance(distance)) da te")
             }
@@ -267,6 +262,7 @@ struct TourView: View {
             : String(localized: "circa \(DateFormatting.duration(leg.minutes)) con i mezzi o in auto dalla tappa prima")
     }
 
+    /// The end of the tour, with the postcard.
     private var finishedCard: some View {
         VStack(spacing: 12) {
             PulciMascot(pose: .celebrate)
@@ -292,10 +288,10 @@ struct TourView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(20)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .cardBackground()
     }
 
-    /// Tutte le tappe: si spuntano (o si tolgono) anche a mano, in qualsiasi ordine.
+    /// All the stops: they can be checked (or unchecked) by hand too, in any order.
     private var stopsList: some View {
         VStack(alignment: .leading, spacing: 10) {
             DetailSectionTitle(text: String(localized: "Le tappe"))
@@ -326,7 +322,7 @@ struct TourView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(index + 1). \(place.title)")
-                    .accessibilityValue(isDone ? "fatta" : String(localized: "da fare"))
+                    .accessibilityValue(isDone ? String(localized: "fatta") : String(localized: "da fare"))
                     .accessibilityHint(isDone ? String(localized: "Tocca per toglierla dalle fatte") : String(localized: "Tocca per segnarla come fatta"))
                     if index < itinerary.stops.count - 1 {
                         Divider().padding(.leading, 40)
@@ -334,15 +330,8 @@ struct TourView: View {
                 }
             }
             .padding(.horizontal, 16)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
         }
     }
 
-    private func show(_ message: ToastMessage) {
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { toast = message }
-        Task { @MainActor in
-            try? await Task.sleep(for: message.duration)
-            withAnimation(.easeOut(duration: 0.25)) { toast = nil }
-        }
-    }
 }

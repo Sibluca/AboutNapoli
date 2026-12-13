@@ -1,7 +1,7 @@
 import Foundation
 
-/// Testi inglesi di un posto, letti da `places_en.json` (stesso `id` di `places.json`).
-/// Quello che manca resta in italiano.
+/// English texts of a place, read from `places_en.json` (same `id` as in `places.json`).
+/// Whatever is missing stays in Italian.
 struct PlaceTranslation: Codable {
     var title: String?
     var summary: String?
@@ -12,29 +12,31 @@ struct PlaceTranslation: Codable {
     var wheelchairNote: String?
 }
 
-/// Testi inglesi di un evento, letti da `events_en.json`.
+/// English texts of an event, read from `events_en.json`.
 struct EventTranslation: Codable {
     var title: String?
     var summary: String?
     var address: String?
 }
 
-/// Legge un file di traduzioni (`[id: testi]`) dal bundle, solo quando l'app è in inglese.
+/// Reads a translation file (`[id: texts]`) from the bundle, only when the app runs in English.
 enum ContentTranslations {
-    static func load<T: Decodable>(_ resource: String, bundle: Bundle = .main) -> [String: T] {
+    /// The translations in `<resource>.json`, keyed by id; empty in Italian or when the file is missing.
+    static func load<T: Decodable>(_ resource: String) -> [String: T] {
         guard AppLanguage.isEnglish,
-              let url = bundle.url(forResource: resource, withExtension: "json"),
+              let url = Bundle.main.url(forResource: resource, withExtension: "json"),
               let data = try? Data(contentsOf: url) else { return [:] }
         do {
             return try JSONDecoder().decode([String: T].self, from: data)
         } catch {
-            print("⚠️ Errore nel leggere \(resource).json: \(error)")
+            print("⚠️ Could not read \(resource).json: \(error)")
             return [:]
         }
     }
 }
 
 extension Place {
+    /// The place with the English texts that exist in `t`.
     func translated(_ t: PlaceTranslation?) -> Place {
         guard let t else { return self }
         var info = info
@@ -50,6 +52,7 @@ extension Place {
 }
 
 extension CityEvent {
+    /// The event with the English texts that exist in `t`.
     func translated(_ t: EventTranslation?) -> CityEvent {
         guard let t else { return self }
         return CityEvent(id: id, title: t.title ?? title, summary: t.summary ?? summary, start: start, end: end,

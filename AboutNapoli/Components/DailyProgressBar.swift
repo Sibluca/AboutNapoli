@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Barra a segmenti sotto "Scopri": un segmento per ogni posto del giorno.
-/// I segmenti fino alla card attuale sono scuri, gli altri grigi.
+/// The segmented bar under "Scopri": one segment for each of the day's places.
+/// The segments up to the current card are dark, the others grey.
 struct DailyProgressBar: View {
     let total: Int
     let filled: Int

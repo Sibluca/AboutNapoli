@@ -1,8 +1,9 @@
 import Foundation
 
-/// Formati delle date usati nell'app, nella lingua dell'app (italiano o inglese, vedi `AppLanguage`).
-/// Gli stessi schemi funzionano nelle due lingue: "giovedì 10 dicembre" / "Thursday 10 December".
+/// The date formats used in the app, in the app's language (Italian or English, see `AppLanguage`).
+/// The same patterns work in both languages: "giovedì 10 dicembre" / "Thursday 10 December".
 enum DateFormatting {
+    /// `date` with a `DateFormatter` pattern, in the app's language.
     private static func string(_ date: Date, _ format: String) -> String {
         let formatter = DateFormatter()
         formatter.locale = AppLanguage.locale
@@ -62,7 +63,7 @@ enum DateFormatting {
         return string(date, "EEEE d MMMM")
     }
 
-    /// Titolo di un giorno in "In programma": "Oggi · giovedì 10 dicembre", "Domani · venerdì 11 dicembre",
+    /// Title of a day in "In programma": "Oggi · giovedì 10 dicembre", "Domani · venerdì 11 dicembre",
     /// "Mercoledì 16 dicembre".
     static func agendaDay(_ date: Date) -> String {
         let calendar = Calendar.current
@@ -82,7 +83,7 @@ enum DateFormatting {
         string(date, "EEE").uppercased()
     }
 
-    /// "sab 12 dic · 20:00–22:00" oppure "sab 12 dic · 20:00"
+    /// "sab 12 dic · 20:00–22:00" or "sab 12 dic · 20:00"
     static func eventTime(_ start: Date, end: Date?) -> String {
         let day = string(start, "EEE d MMM")
         guard let end, Calendar.current.isDate(start, inSameDayAs: end) else {
@@ -101,7 +102,7 @@ enum DateFormatting {
         string(date, "HH:mm")
     }
 
-    /// Chip del giorno: "Oggi", "Domani", "Sab 5"
+    /// Day chip: "Oggi", "Domani", "Sab 5"
     static func dayChip(_ date: Date) -> String {
         let calendar = Calendar.current
         if calendar.isDateInToday(date) { return String(localized: "Oggi") }
@@ -109,9 +110,9 @@ enum DateFormatting {
         return string(date, "EEE d").capitalizedFirstLetter
     }
 
-    /// Riga "In calendario": "sab 5 dic · 15:00"
+    /// Outing line: "sab 5 dic · 15:00"
     static func scheduled(_ date: Date) -> String {
-        "\(string(date, "EEE d MMM")) · \(time(date))"
+        eventTime(date, end: nil)
     }
 
     /// Toast: "domani, 15:00" / "sab 5, 10:00"
@@ -130,6 +131,7 @@ enum DateFormatting {
 }
 
 extension String {
+    /// "sabato" → "Sabato".
     var capitalizedFirstLetter: String {
         prefix(1).uppercased() + dropFirst()
     }

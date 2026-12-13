@@ -1,9 +1,8 @@
 import UIKit
 import MapKit
 
-/// Immagini dei luoghi. Finché il progetto non ha foto vere, usa una vista Look Around di Apple Mappe
-/// vicino alle coordinate del posto. Le immagini restano nella cache del telefono:
-/// la seconda volta arrivano subito, anche senza rete.
+/// Look Around pictures of the places without a photo: a view from Apple Maps near the place's coordinates.
+/// The pictures stay in the phone's cache: the second time they arrive at once, even offline.
 @MainActor
 final class PlaceImageLoader {
     static let shared = PlaceImageLoader()
@@ -19,12 +18,12 @@ final class PlaceImageLoader {
         memory.countLimit = 40
     }
 
-    /// L'immagine già pronta in memoria, senza attese.
+    /// The picture already in memory, without waiting.
     func cachedImage(for place: Place) -> UIImage? {
         memory.object(forKey: place.id as NSString)
     }
 
-    /// L'immagine del posto, o `nil` se Look Around non copre quel punto.
+    /// The picture of the place, or `nil` when Look Around does not cover that spot.
     func image(for place: Place) async -> UIImage? {
         if let cached = cachedImage(for: place) { return cached }
         if let task = running[place.id] { return await task.value }
@@ -37,6 +36,7 @@ final class PlaceImageLoader {
         return image
     }
 
+    /// From the disk cache, otherwise a new Look Around snapshot (saved for next time).
     private func load(_ place: Place) async -> UIImage? {
         let file = directory.appendingPathComponent("\(place.id).jpg")
         let noCoverage = directory.appendingPathComponent("\(place.id).none")
@@ -50,7 +50,7 @@ final class PlaceImageLoader {
 
         do {
             guard let scene = try await MKLookAroundSceneRequest(coordinate: place.coordinate).scene else {
-                // Nessuna immagine Look Around qui: non si riprova a ogni apertura.
+                // No Look Around picture here: do not try again at every opening.
                 FileManager.default.createFile(atPath: noCoverage.path, contents: nil)
                 return nil
             }
@@ -65,7 +65,7 @@ final class PlaceImageLoader {
             }
             return image
         } catch {
-            // Rete assente o errore temporaneo: si riproverà la prossima volta.
+            // No network or a temporary error: it will try again next time.
             return nil
         }
     }

@@ -1,7 +1,8 @@
 import Foundation
 
-/// Zona della città o dei dintorni: serve per gli itinerari ("Mezza giornata alla Sanità") e i badge ("Esploratore della Sanità").
-/// Le zone fuori città sono piccole apposta (ogni isola ha la sua), così un giro resta fattibile in giornata.
+/// A zone of the city or its surroundings: used for tours ("Mezza giornata alla Sanità") and collections
+/// ("Esploratore della Sanità"). Zones outside the city are small on purpose (each island has its own),
+/// so that a tour stays doable in a day.
 enum Zone: String, Codable, CaseIterable, Identifiable {
     case sanita
     case centro
@@ -22,7 +23,7 @@ enum Zone: String, Codable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    /// Fuori dal centro di Napoli: per arrivarci di solito servono i mezzi o l'auto, non le gambe.
+    /// Outside central Naples: getting there usually takes transport or a car, not your legs.
     var isOutsideCity: Bool {
         switch self {
         case .flegrei, .ercolano, .vesuvio, .pompei, .procida, .ischia, .capri: true

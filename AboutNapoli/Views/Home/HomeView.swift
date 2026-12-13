@@ -2,9 +2,9 @@ import SwiftUI
 import SwiftData
 import CoreLocation
 
-/// Discover (la prima scheda): a tutto schermo il saluto e Pulcì davanti al golfo di Napoli, di giorno o di notte
-/// secondo l'aspetto dell'iPhone. Battigli il 5 e si apre Scopri, con uno zoom dalla mano.
-/// Gli itinerari stanno nella scheda Elenco. Da qui parte anche il giro di Siri vicino a te.
+/// Discover (the first tab): full screen, the greeting and Pulcì in front of the gulf of Naples, by day or by night
+/// following the iPhone's appearance. Give him a high five and Scopri opens, zooming out of the hand.
+/// The tours live in the Elenco tab. The Siri tour near you starts from here too.
 struct HomeView: View {
     @Environment(\.modelContext) private var context
     @Environment(PlaceStore.self) private var store
@@ -20,14 +20,16 @@ struct HomeView: View {
     @State private var highFives = 0
     @StoredItineraryPreferences private var itineraryPreferences
 
-    /// Titolo e data sul cielo: blu notte e blu-viola di giorno, bianco e lavanda di notte (dai mockup).
+    /// Title and date on the sky: night blue and blue-violet by day, white and lavender by night (from the mockups).
     private static let titleColor = Color(light: 0x0B1030, dark: 0xF9FAFC)
     private static let dateColor = Color(light: 0x4D64A3, dark: 0xAAA8F3)
 
+    /// Days in a row with the day's places finished.
     private var streak: Int {
         Streak.count(completedDays: Streak.completedDays(decks))
     }
 
+    /// The speech bubble: another line after the first high five.
     private var pulciMessage: String {
         highFives == 0
             ? String(localized: "Dammi il 5 e scopriamo posti nuovi!")
@@ -62,7 +64,7 @@ struct HomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .appDestinations(zoom: zoom)
             .sheet(item: $itinerary) { itinerary in
-                // Con i filtri nuovi: un giro nella stessa zona, se c'è, altrimenti il primo proposto.
+                // With the new filters: a tour in the same zone if there is one, otherwise the first proposed.
                 ItineraryView(itinerary: itinerary) { preferences in
                     let options = suggestions(with: preferences)
                     return options.first { $0.zone == itinerary.zone } ?? options.first
@@ -80,7 +82,7 @@ struct HomeView: View {
         }
     }
 
-    // MARK: - Saluto
+    // MARK: - Greeting
 
     private var header: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -100,16 +102,16 @@ struct HomeView: View {
         }
     }
 
-    // MARK: - Azioni
+    // MARK: - Actions
 
-    /// Batti il 5: si apre Scopri, la pagina degli swipe, dai posti di oggi.
+    /// High five: Scopri, the swipe page, opens with today's places.
     private func openDiscover() {
         highFives += 1
-        navigation.push(.discover(startPlaceID: nil))
+        navigation.push(.discover)
     }
 
-    /// "Dammi un giro vicino a me" da Siri: il giro con i posti più vicini a te. La posizione può arrivare
-    /// un attimo dopo l'apertura dell'app: si aspetta qualche secondo, poi si propone il primo giro pronto.
+    /// "Dammi un giro vicino a me" from Siri: the tour with the places closest to you. The position may arrive
+    /// a moment after the app opens: wait a few seconds, then propose the first ready-made tour.
     private func proposeNearbyItinerary() {
         Task { @MainActor in
             for _ in 0..<8 where location.lastLocation == nil && location.isAuthorized {
@@ -125,7 +127,7 @@ struct HomeView: View {
 }
 
 extension HomeView {
-    /// Il giro a piedi che comincia più vicino a te, con i posti nel raggio di "Vicino a me".
+    /// The walking tour that starts closest to you, with the places within the "Vicino a me" radius.
     fileprivate func nearbyItinerary(from here: CLLocation) -> Itinerary? {
         let close = NearbySheet.nearby(store.places, from: here)
         func distance(_ itinerary: Itinerary) -> CLLocationDistance {
@@ -135,6 +137,7 @@ extension HomeView {
             .min { distance($0) < distance($1) }
     }
 
+    /// Pulcì's tours with the given filters.
     fileprivate func suggestions(with preferences: ItineraryPreferences) -> [Itinerary] {
         PulciItineraries.suggestions(
             context: PulciItineraries.Context(store: store, saved: saved, swipes: swipes, visits: visits),
@@ -143,7 +146,7 @@ extension HomeView {
     }
 }
 
-/// In alto a destra: la serie di giorni e l'accesso ai traguardi.
+/// Top right: the day streak and the way to the Achievements.
 private struct StreakButton: View {
     let count: Int
     let action: () -> Void
@@ -162,7 +165,7 @@ private struct StreakButton: View {
             }
             .padding(.horizontal, count > 0 ? 16 : 0)
             .frame(minWidth: 56, minHeight: 56)
-            // Bianco pieno anche di notte, come nel disegno: si stacca dal cielo.
+            // Solid white even at night, as in the drawing: it stands out against the sky.
             .background(Color.white, in: Capsule())
             .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
         }
@@ -173,6 +176,5 @@ private struct StreakButton: View {
 
 #Preview {
     HomeView()
-        .environment(AppNavigation())
         .previewEnvironment()
 }

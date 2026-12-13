@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// "I tuoi ricordi" nella scheda del posto: le foto che hai aggiunto qui, oppure l'invito ad aggiungerle.
+/// "I tuoi ricordi" on the place's page: the photos you added here, or the invitation to add some.
 struct PlaceMemoriesSection: View {
     let place: Place
 
@@ -17,6 +17,7 @@ struct PlaceMemoriesSection: View {
         )
     }
 
+    /// The album with all the photos of this place.
     private var album: AppRoute { .memories(MemoryAlbumKey(subject: .place(place.id))) }
 
     var body: some View {
@@ -42,6 +43,7 @@ struct PlaceMemoriesSection: View {
         .addMemoryFlow(isPresented: $showsPicker, preset: MemoryPreset(subject: .place(place.id)))
     }
 
+    /// No photos yet: a card that opens the photo picker.
     private var invite: some View {
         Button {
             showsPicker = true
@@ -64,12 +66,13 @@ struct PlaceMemoriesSection: View {
                 Spacer(minLength: 0)
             }
             .padding(14)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
             .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
         }
         .buttonStyle(.plain)
     }
 
+    /// The latest photos in a row, after the "+" button.
     private var strip: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {

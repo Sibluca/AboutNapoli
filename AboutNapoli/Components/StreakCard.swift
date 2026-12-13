@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// La serie: fiamma, "4 giorni di fila" e i giorni della settimana.
+/// The streak: flame, "4 giorni di fila" and the days of the week.
 struct StreakCard: View {
     let count: Int
     let week: [Streak.WeekDay]
@@ -24,11 +24,11 @@ struct StreakCard: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .cardBackground()
     }
 }
 
-/// Pallino del giorno: arancio con ✓ se fatto, grigio con l'iniziale se no.
+/// The day's dot: orange with ✓ when done, lavender with the initial otherwise.
 private struct StreakDayDot: View {
     let day: Streak.WeekDay
 
@@ -46,7 +46,7 @@ private struct StreakDayDot: View {
                     .foregroundStyle(Theme.secondaryText)
             }
         }
-        // Sette pallini su una riga: il testo cresce fino a XL, poi resta dentro il cerchio.
+        // Seven dots in a row: the text grows up to XL, then stays inside the circle.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .frame(width: 28, height: 28)
         .overlay {

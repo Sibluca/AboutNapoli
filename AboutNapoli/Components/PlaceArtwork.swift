@@ -1,27 +1,27 @@
 import SwiftUI
 
-/// L'immagine di un luogo a tutto campo. In ordine: la foto negli asset (`photo_<id del posto>`),
-/// la foto libera nel pacchetto (`photo_<id>.heic`, con il credito all'autore),
-/// la vista Look Around di Apple Mappe, la grafica della categoria.
-/// Occupa lo spazio che riceve: chi la usa decide misure e forma.
+/// A place's picture filling the space it is given (see `PlacePhotos` for where it comes from),
+/// over the category artwork while it loads or when there is none. The caller decides size and shape.
 struct PlaceArtwork: View {
     let place: Place
     var iconSize: CGFloat = 96
-    /// Mostra da dove viene l'immagine: l'autore della foto o "Look Around · Mappe".
+    /// Shows where the picture comes from: the photo's author or "Look Around · Mappe".
     var showsAttribution = true
-    /// Lato lungo in pixel a cui caricare la foto (le miniature ne chiedono meno).
+    /// Long side in pixels at which to load the photo (thumbnails ask for less).
     var maxPixel: CGFloat = 1200
-    /// Dove mettere l'attribuzione, lontano dalle etichette di chi usa l'immagine.
+    /// Where to put the attribution, away from the caller's own labels.
     var attributionAlignment: Alignment = .topTrailing
 
     @State private var image: UIImage?
-    @State private var isLookAround = false
-    @State private var credit: PhotoCredit?
+    @State private var source: PlacePhotos.Source?
 
     private var attribution: String? {
         guard image != nil, showsAttribution else { return nil }
-        if let credit { return "\(credit.kindLabel): \(credit.shortAuthor)" }
-        return isLookAround ? String(localized: "Look Around · Mappe") : nil
+        switch source {
+        case .bundled: return PlacePhotos.credits[place.id].map { "\($0.kindLabel): \($0.shortAuthor)" }
+        case .lookAround: return String(localized: "Look Around · Mappe")
+        case .asset, nil: return nil
+        }
     }
 
     var body: some View {
@@ -50,32 +50,17 @@ struct PlaceArtwork: View {
             }
             .clipped()
             .task(id: place.id) {
-                if let photo = UIImage(named: "photo_\(place.id)") {
-                    image = photo
-                    isLookAround = false
-                    return
-                }
-                if PlacePhotos.hasPhoto(place.id) {
-                    isLookAround = false
-                    credit = PlacePhotos.credits[place.id]
-                    image = PlacePhotos.cached(place.id, maxPixel: maxPixel)
-                    guard image == nil else { return }
-                    let loaded = await PlacePhotos.image(place.id, maxPixel: maxPixel)
-                    withAnimation(.easeOut(duration: 0.25)) { image = loaded }
-                    return
-                }
-                let loader = PlaceImageLoader.shared
-                isLookAround = true
-                image = loader.cachedImage(for: place)
+                source = PlacePhotos.source(for: place.id)
+                image = PlacePhotos.cachedImage(for: place, maxPixel: maxPixel)
                 guard image == nil else { return }
-                let loaded = await loader.image(for: place)
-                withAnimation(.easeOut(duration: 0.35)) { image = loaded }
+                let loaded = await PlacePhotos.image(for: place, maxPixel: maxPixel)
+                withAnimation(.easeOut(duration: 0.25)) { image = loaded }
             }
             .accessibilityHidden(true)
     }
 }
 
-/// Grafica di categoria: sfumatura e icona del posto.
+/// The category artwork: gradient and the place's icon.
 struct CategoryArtwork: View {
     let place: Place
     var iconSize: CGFloat = 96

@@ -1,29 +1,30 @@
 import Foundation
 
-/// Un tratto tra due tappe: a piedi se sono vicine, altrimenti con i mezzi o in auto
-/// (fuori città le tappe di una zona possono essere a diversi chilometri, per esempio Pompei e Stabia).
+/// A leg between two stops: on foot when they are close, otherwise by public transport or car
+/// (outside the city a zone's stops can be kilometres apart, for example Pompeii and Stabiae).
 struct ItineraryLeg: Hashable {
+    /// How the leg is travelled.
     enum Mode: Hashable {
         case walking
         case ride
     }
 
     let mode: Mode
-    /// Minuti stimati per il tratto.
+    /// Estimated minutes for the leg.
     let minutes: Int
-    /// Distanza stimata su strada, in metri.
+    /// Estimated road distance, in metres.
     let meters: Double
 }
 
-/// Un giro proposto da Pulcì con posti vicini della stessa zona (una zona può averne più d'uno).
+/// A tour proposed by Pulcì, with nearby places of the same zone (a zone can have more than one).
 struct Itinerary: Identifiable, Hashable {
     let zone: Zone
-    /// Tappe in ordine di percorso.
+    /// Stops in route order.
     let stops: [Place]
-    /// Tratti tra una tappa e la successiva (`stops.count - 1` valori).
+    /// Legs between one stop and the next (`stops.count - 1` values).
     let legs: [ItineraryLeg]
 
-    /// Zona e tappe: due giri nella stessa zona hanno tappe diverse.
+    /// Zone and stops: two tours in the same zone have different stops.
     var id: String { zone.rawValue + ":" + stops.map(\.id).joined(separator: ",") }
 
     var visitMinutes: Int { stops.reduce(0) { $0 + $1.minutes } }
@@ -32,7 +33,7 @@ struct Itinerary: Identifiable, Hashable {
     var hasRides: Bool { legs.contains { $0.mode == .ride } }
     var totalMinutes: Int { visitMinutes + walkingMinutes + rideMinutes }
 
-    /// "Un giro breve alla Sanità", "Mezza giornata alla Sanità" oppure "Una giornata nel Centro storico"
+    /// "Un giro breve alla Sanità", "Mezza giornata alla Sanità" or "Una giornata nel Centro storico".
     var title: String {
         switch totalMinutes {
         case ...150: String(localized: "Un giro breve \(zone.inPhrase)")
@@ -46,9 +47,9 @@ struct Itinerary: Identifiable, Hashable {
         String(localized: "\(stops.count) tappe · circa \(DateFormatting.duration(totalMinutes))")
     }
 
-    /// "di cui circa 52 minuti a piedi tra le tappe", oppure con anche i tratti con i mezzi o in auto.
+    /// "di cui circa 52 minuti a piedi tra le tappe", or including the legs by transport or car.
     var travelSummary: String {
-        // "27 minuti", oltre l'ora "1 ora 10": stesso stile della parte a piedi.
+        // "27 minuti", past one hour "1 ora 10": same style as the walking part.
         let ride = rideMinutes < 60 ? String(localized: "\(rideMinutes) minuti") : DateFormatting.duration(rideMinutes)
         switch (walkingMinutes > 0, hasRides) {
         case (true, true):

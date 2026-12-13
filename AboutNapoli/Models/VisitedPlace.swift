@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// Un posto in cui sei stato davvero, rilevato dalla posizione del telefono (`VisitTracker`).
+/// A place you have really been to, detected from the phone's position (`VisitTracker`).
 @Model
 final class VisitedPlace {
     @Attribute(.unique) var placeID: String

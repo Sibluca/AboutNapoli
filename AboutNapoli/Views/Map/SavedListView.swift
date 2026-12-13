@@ -1,17 +1,17 @@
 import SwiftUI
 import SwiftData
 
-/// I posti salvati nella scheda Elenco, quelli non ancora in programma (le uscite sono in `AgendaSection`).
-/// I salvati sono raggruppati per zona o per tipo (come Ricordi, "Per data | Per posto"): ogni gruppo è un riquadro
-/// con le foto di tre posti, che si apre con un tocco. Il primo gruppo è già aperto.
-/// Ogni posto ha il pulsante calendario ("Quando ci vai?") e il menu ••• (storia, mappa, calendario, a piedi, rimuovi).
+/// The saved places in the Elenco tab that are not scheduled yet (the outings are in `AgendaSection`).
+/// They are grouped by zone or by type (like "Per data | Per posto" in Ricordi): each group is a card
+/// with the photos of three places, which opens with a tap. The first group starts open.
+/// Each place has the calendar button ("Quando ci vai?") and the ••• menu (story, map, calendar, on foot, remove).
 struct SavedListView: View {
-    /// Chiamata quando un posto viene messo in calendario (per il toast).
+    /// Called when a place is put in the calendar (for the toast).
     var onScheduled: (Date) -> Void
-    /// Chiamata quando un posto viene tolto dai salvati (per il toast con "Annulla").
+    /// Called when a place is removed from the saved ones (for the toast with "Annulla").
     var onRemoved: (CalendarActions.RemovedSaved) -> Void = { _ in }
 
-    /// Un solo foglio alla volta.
+    /// One sheet at a time.
     private enum SheetContent: Identifiable {
         case schedule(SavedPlace, Place)
         case history(Place)
@@ -30,17 +30,17 @@ struct SavedListView: View {
     @Environment(PhoneCalendar.self) private var phone
     @Query(sort: \SavedPlace.savedAt, order: .reverse) private var saved: [SavedPlace]
     @AppStorage("hasScheduledOnce") private var hasScheduledOnce = false
+    @AppStorage("savedGrouping") private var grouping: SavedGrouping = .zone
 
     @State private var sheet: SheetContent?
-    @AppStorage("savedGrouping") private var grouping: SavedGrouping = .zone
-    /// I gruppi aperti (id del gruppo).
+    /// The open groups (group ids).
     @State private var expanded: Set<String> = []
-    /// I gruppi aperti per intero: gli altri mostrano solo i primi posti.
+    /// The groups opened in full: the others show only their first places.
     @State private var showsAll: Set<String> = []
-    /// Quanti posti mostra un gruppo aperto prima di "Mostra tutti".
+    /// How many places an open group shows before "Mostra tutti".
     private static let previewCount = 4
 
-    /// Come si raggruppano i salvati.
+    /// How the saved places are grouped.
     enum SavedGrouping: String, CaseIterable, Identifiable {
         case zone, category
         var id: String { rawValue }
@@ -52,49 +52,55 @@ struct SavedListView: View {
         }
     }
 
-    /// Un gruppo di salvati: una zona o un tipo di posto.
+    /// A saved place with its data.
+    private struct Entry: Identifiable {
+        let saved: SavedPlace
+        let place: Place
+        var id: PersistentIdentifier { saved.id }
+    }
+
+    /// A group of saved places: a zone or a type of place.
     private struct SavedGroup: Identifiable {
         let id: String
         let title: String
         let symbol: String?
-        let items: [(saved: SavedPlace, place: Place)]
-    }
+        let entries: [Entry]
 
-    /// I gruppi in ordine: prima i più pieni; a parità, prima la città e poi i dintorni, nell'ordine delle zone.
-    private var groups: [SavedGroup] {
-        let pairs = unscheduled.compactMap { item in store.place(id: item.placeID).map { (saved: item, place: $0) } }
-        switch grouping {
-        case .zone:
-            let byZone = Dictionary(grouping: pairs, by: { $0.place.zone })
-            return Zone.allCases.compactMap { zone in
-                byZone[zone].map { SavedGroup(id: "zone-\(zone.rawValue)", title: zone.name, symbol: nil, items: $0) }
-            }
-            .enumerated()
-            .sorted { lhs, rhs in
-                let (l, r) = (lhs.element, rhs.element)
-                if l.items.count != r.items.count { return l.items.count > r.items.count }
-                return lhs.offset < rhs.offset
-            }
-            .map(\.element)
-        case .category:
-            let byCategory = Dictionary(grouping: pairs, by: { $0.place.category })
-            return PlaceCategory.allCases.compactMap { category in
-                byCategory[category].map {
-                    SavedGroup(id: "category-\(category.rawValue)", title: category.name, symbol: category.symbol, items: $0)
-                }
-            }
-            .enumerated()
-            .sorted { lhs, rhs in
-                let (l, r) = (lhs.element, rhs.element)
-                if l.items.count != r.items.count { return l.items.count > r.items.count }
-                return lhs.offset < rhs.offset
-            }
-            .map(\.element)
+        /// "1 posto", "5 posti"
+        var countText: String {
+            entries.count == 1 ? String(localized: "1 posto") : String(localized: "\(entries.count) posti")
         }
     }
 
     private var unscheduled: [SavedPlace] {
         saved.filter { $0.scheduledDate == nil }
+    }
+
+    /// The groups in order: the fullest first; on a tie, the city first and then the surroundings, in the zones' order.
+    private var groups: [SavedGroup] {
+        let entries = unscheduled.compactMap { item in store.place(id: item.placeID).map { Entry(saved: item, place: $0) } }
+        let groups: [SavedGroup]
+        switch grouping {
+        case .zone:
+            let byZone = Dictionary(grouping: entries, by: \.place.zone)
+            groups = Zone.allCases.compactMap { zone in
+                byZone[zone].map { SavedGroup(id: "zone-\(zone.rawValue)", title: zone.name, symbol: nil, entries: $0) }
+            }
+        case .category:
+            let byCategory = Dictionary(grouping: entries, by: \.place.category)
+            groups = PlaceCategory.allCases.compactMap { category in
+                byCategory[category].map {
+                    SavedGroup(id: "category-\(category.rawValue)", title: category.name, symbol: category.symbol, entries: $0)
+                }
+            }
+        }
+        // By size, keeping the zones' (or types') own order on a tie.
+        return groups.enumerated()
+            .sorted { lhs, rhs in
+                let (left, right) = (lhs.element.entries.count, rhs.element.entries.count)
+                return left != right ? left > right : lhs.offset < rhs.offset
+            }
+            .map(\.element)
     }
 
     var body: some View {
@@ -114,7 +120,7 @@ struct SavedListView: View {
         }
     }
 
-    // MARK: - Sezioni
+    // MARK: - Sections
 
     private var emptyState: some View {
         VStack(spacing: 14) {
@@ -138,7 +144,7 @@ struct SavedListView: View {
 
     private var savedSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle(String(localized: "Salvati"), count: unscheduled.count)
+            DetailSectionTitle(text: String(localized: "Salvati"), detail: "\(unscheduled.count)")
             if unscheduled.isEmpty {
                 Text(String(localized: "Tutti i tuoi posti salvati sono già in programma."))
                     .font(.subheadline)
@@ -162,7 +168,7 @@ struct SavedListView: View {
         .onChange(of: grouping) { _, _ in openFirstGroupIfNeeded() }
     }
 
-    /// Un gruppo: in alto le foto di tre posti, il nome e quanti sono; toccandolo si aprono le righe.
+    /// A group: the photos of three places, the name and how many they are; tapping it opens the rows.
     private func groupCard(_ group: SavedGroup) -> some View {
         let isOpen = expanded.contains(group.id)
         return VStack(spacing: 0) {
@@ -177,10 +183,10 @@ struct SavedListView: View {
                 }
             } label: {
                 HStack(spacing: 12) {
-                    ThumbnailStack(places: group.items.prefix(3).map(\.place))
+                    ThumbnailStack(places: group.entries.prefix(3).map(\.place))
                     VStack(alignment: .leading, spacing: 2) {
                         if let symbol = group.symbol {
-                            // Icona in una colonna fissa: i nomi dei tipi restano allineati.
+                            // The icon in a fixed column keeps the type names aligned.
                             HStack(spacing: 6) {
                                 Image(systemName: symbol)
                                     .frame(width: 24)
@@ -194,7 +200,7 @@ struct SavedListView: View {
                                 .font(.headline)
                                 .foregroundStyle(.primary)
                         }
-                        Text(group.items.count == 1 ? String(localized: "1 posto") : String(localized: "\(group.items.count) posti"))
+                        Text(group.countText)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -209,100 +215,77 @@ struct SavedListView: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(group.title), \(group.items.count == 1 ? String(localized: "1 posto") : String(localized: "\(group.items.count) posti"))")
+            .accessibilityLabel("\(group.title), \(group.countText)")
             .accessibilityValue(isOpen ? String(localized: "Aperto") : String(localized: "Chiuso"))
             .accessibilityHint(isOpen ? String(localized: "Nasconde i posti") : String(localized: "Mostra i posti"))
             .accessibilityAddTraits(.isButton)
 
             if isOpen {
-                let all = group.items.map(\.saved)
-                let isLong = all.count > Self.previewCount + 1
+                let isLong = group.entries.count > Self.previewCount + 1
                 let showsEverything = !isLong || showsAll.contains(group.id)
                 Divider()
-                rowsContent(showsEverything ? all : Array(all.prefix(Self.previewCount)), hidesZone: grouping == .zone)
+                rows(showsEverything ? group.entries : Array(group.entries.prefix(Self.previewCount)))
                     .transition(.opacity)
                 if isLong {
                     Divider()
-                    Button {
-                        withAnimation(.snappy(duration: 0.3)) {
-                            if showsEverything { showsAll.remove(group.id) } else { showsAll.insert(group.id) }
-                        }
-                    } label: {
-                        Text(showsEverything ? String(localized: "Mostra meno") : String(localized: "Mostra tutti i \(all.count)"))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.accent)
-                            .frame(maxWidth: .infinity, minHeight: 48)
-                            .contentShape(Rectangle())
+                    ShowMoreButton(isExpanded: showsEverything, title: String(localized: "Mostra tutti i \(group.entries.count)")) {
+                        if showsEverything { showsAll.remove(group.id) } else { showsAll.insert(group.id) }
                     }
-                    .buttonStyle(.plain)
                 }
             }
         }
         .padding(.horizontal, 14)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .cardBackground()
         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
     }
 
-    /// Il primo gruppo resta aperto se non ce n'è nessuno aperto: così il pulsante calendario si vede subito.
+    /// The first group stays open when none is: this way the calendar button is visible right away.
     private func openFirstGroupIfNeeded() {
         let ids = groups.map(\.id)
         guard let first = ids.first, !ids.contains(where: expanded.contains) else { return }
         expanded.insert(first)
     }
 
-    private func sectionTitle(_ title: String, count: Int) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            DetailSectionTitle(text: title)
-            Spacer()
-            Text("\(count)")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    /// Le righe, separate da linee sottili (senza riquadro).
-    /// `hidesZone`: dentro un gruppo per zona la riga dice il tipo di posto invece di ripetere la zona.
-    private func rowsContent(_ items: [SavedPlace], hidesZone: Bool = false) -> some View {
+    /// The rows, separated by thin lines (no card of their own).
+    private func rows(_ entries: [Entry]) -> some View {
         VStack(spacing: 0) {
-            ForEach(items) { item in
-                if let place = store.place(id: item.placeID) {
-                    row(item: item, place: place, hidesZone: hidesZone)
-                    if item.id != items.last?.id {
-                        Divider().padding(.leading, 52)
-                    }
+            ForEach(entries) { entry in
+                row(entry)
+                if entry.id != entries.last?.id {
+                    Divider().padding(.leading, 52)
                 }
             }
         }
     }
 
-    private func row(item: SavedPlace, place: Place, hidesZone: Bool = false) -> some View {
-        HStack(spacing: 8) {
+    /// A saved place with its calendar button and ••• menu. Inside a zone group the row shows
+    /// the type of place instead of repeating the zone.
+    private func row(_ entry: Entry) -> some View {
+        let (item, place) = (entry.saved, entry.place)
+        return HStack(spacing: 8) {
             NavigationLink(value: AppRoute.place(id: place.id)) {
-                PlaceRow(place: place, detail: item.scheduledDate.map { .scheduled($0) } ?? (hidesZone ? .categorySubtitle : .subtitle))
+                PlaceRow(place: place, detail: grouping == .zone ? .categorySubtitle : .subtitle)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
 
-            if item.scheduledDate == nil {
-                ScheduleButton(placeTitle: place.title) {
-                    sheet = .schedule(item, place)
-                }
+            ScheduleButton(placeTitle: place.title) {
+                sheet = .schedule(item, place)
             }
 
             SavedPlaceMenu(
                 place: place,
-                isScheduled: item.scheduledDate != nil,
                 onHistory: { sheet = .history(place) },
                 onDetail: { navigation.push(.place(id: place.id)) },
                 onSchedule: { sheet = .schedule(item, place) },
-                onUnschedule: item.scheduledDate == nil ? nil : { unschedule(item) },
                 onRemove: { remove(item) }
             )
         }
     }
 
-    // MARK: - Fogli
+    // MARK: - Sheets
 
+    /// "Quando ci vai?" or the story of the place.
     @ViewBuilder
     private func sheetView(for content: SheetContent) -> some View {
         switch content {
@@ -311,7 +294,7 @@ struct SavedListView: View {
                 hasScheduledOnce = true
                 onScheduled(date)
             }
-            // A tutta altezza: sotto gli orari c'è Pulcì con la sveglia.
+            // Full height: below the time slots there is Pulcì with the alarm clock.
             .presentationDetents([.large])
             .presentationDragIndicator(.visible)
             .presentationCornerRadius(24)
@@ -322,7 +305,7 @@ struct SavedListView: View {
         }
     }
 
-    /// Aspetta che il foglio della storia si chiuda prima di aprire la scheda.
+    /// Waits for the story sheet to close before opening the detail page.
     private func openDetailAfterDismiss(_ place: Place) {
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(450))
@@ -330,14 +313,9 @@ struct SavedListView: View {
         }
     }
 
-    // MARK: - Azioni
+    // MARK: - Actions
 
-    private func unschedule(_ item: SavedPlace) {
-        withAnimation {
-            CalendarActions.unschedule(item, phone: phone)
-        }
-    }
-
+    /// Removes the place from the saved ones and reports it, for the toast with "Annulla".
     private func remove(_ item: SavedPlace) {
         var removed: CalendarActions.RemovedSaved?
         withAnimation {
@@ -358,7 +336,7 @@ struct SavedListView: View {
     .previewEnvironment()
 }
 
-/// Le foto di alcuni posti, sovrapposte: l'anteprima di un gruppo di salvati.
+/// The overlapping photos of a few places: the preview of a group of saved places.
 private struct ThumbnailStack: View {
     let places: [Place]
     var size: CGFloat = 38
@@ -374,7 +352,7 @@ private struct ThumbnailStack: View {
                     .zIndex(Double(places.count - index))
             }
         }
-        // Sempre lo spazio di tre foto, così i nomi dei gruppi restano allineati.
+        // Always the room of three photos, so the group names stay aligned.
         .frame(width: size + 2 * size * 0.58, alignment: .leading)
         .accessibilityHidden(true)
     }

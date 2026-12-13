@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Riquadro grigio con Pulcì che dà un suggerimento.
+/// A lavender box with Pulcì giving a tip.
 struct PulciTipView: View {
     let text: String
     var pose: PulciMascot.Pose = .tip

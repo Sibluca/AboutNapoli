@@ -2,10 +2,11 @@ import SwiftUI
 import SwiftData
 import MapKit
 
-/// Scheda del posto. In alto la foto, il nome, la breve descrizione e dove si trova;
-/// poi "Dove si trova" con i tre modi per arrivarci (auto, a piedi, mezzi), la storia e i tuoi ricordi.
-/// La visita si segna da sola con la posizione (`VisitTracker`). Si salva con il cuore in alto a destra.
-/// Si apre come pagina (con uno zoom dalla card di Scopri) oppure come foglio con `PlaceDetailSheet`.
+/// A place's detail page. At the top the photo, the name, the short description and where it is;
+/// then "Dove si trova" with the three ways to get there (car, on foot, transport), the useful information,
+/// the upcoming events, the story and your memories. The visit is marked by itself from the position
+/// (`VisitTracker`). The heart at the top right saves the place.
+/// It opens as a page (zooming out of the Scopri card) or as a sheet with `PlaceDetailSheet`.
 struct PlaceDetailView: View {
     let place: Place
 
@@ -18,21 +19,20 @@ struct PlaceDetailView: View {
 
     @State private var mapItem: MKMapItem?
     @State private var isHistoryExpanded = false
-    /// Il nome del posto compare nella barra quando il titolo grande è uscito dallo schermo.
+    /// The place's name appears in the bar once the large title has scrolled off screen.
     @State private var showsBarTitle = false
-    /// "Tolto dai salvati · Annulla" dopo aver tolto il cuore.
-    @State private var toast: ToastMessage?
-    @State private var toastTask: Task<Void, Never>?
+    /// "Tolto dai salvati · Annulla" after removing the heart.
+    @State private var toasts = ToastPresenter()
 
     private var savedEntry: SavedPlace? { saved.first { $0.placeID == place.id } }
     private var visit: VisitedPlace? { visits.first { $0.placeID == place.id } }
 
-    /// Il posto in Apple Mappe, solo se è davvero lui (non il ristorante accanto).
+    /// The place in Apple Maps, only when it really is this place (not the restaurant next door).
     private var appleItem: MKMapItem? {
         mapItem.flatMap { MapsLauncher.isSamePlace($0, as: place) ? $0 : nil }
     }
 
-    /// Il posto in Apple Mappe (se trovato), altrimenti le nostre coordinate, già verificate.
+    /// The place in Apple Maps (if found), otherwise our own checked coordinates.
     private var routeItem: MKMapItem { appleItem ?? MapsLauncher.mapItem(for: place) }
 
     var body: some View {
@@ -61,22 +61,16 @@ struct PlaceDetailView: View {
             }
         }
         .sensoryFeedback(.success, trigger: savedEntry != nil)
-        .overlay(alignment: .bottom) {
-            if let toast {
-                ToastView(message: toast)
-                    .padding(.bottom, 12)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-        }
-        .task { await loadMapData() }
+        .toast(toasts)
+        .task { mapItem = await MapsLauncher.resolve(place) }
     }
 
-    // MARK: - In alto
+    // MARK: - Top
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 16) {
-            // Il credito della foto è uno solo: quello completo qui sotto (autore, licenza, fonte, modifiche).
-            // Senza foto l'immagine viene da Apple Mappe e il suo credito resta sull'immagine.
+            // The photo has a single credit: the full one just below (author, license, source, changes).
+            // Without a photo the picture comes from Apple Maps and its credit stays on the picture.
             PlaceArtwork(place: place, iconSize: 84, showsAttribution: !PlacePhotos.hasPhoto(place.id), attributionAlignment: .bottomTrailing)
                 .frame(height: 200)
                 .frame(maxWidth: .infinity)
@@ -113,7 +107,7 @@ struct PlaceDetailView: View {
                     Label(positionLine, systemImage: "mappin.and.ellipse")
                     Label(String(localized: "\(place.category.name) · visita di \(place.durationLabel)"), systemImage: place.category.symbol)
                     if let visit {
-                        // La visita la segna il telefono quando sei sul posto.
+                        // The phone marks the visit when you are at the place.
                         Label(String(localized: "Ci sei stato il \(DateFormatting.shortDay(visit.visitedAt))"), systemImage: "checkmark.seal.fill")
                             .foregroundStyle(Theme.visited)
                     }
@@ -125,8 +119,8 @@ struct PlaceDetailView: View {
         }
     }
 
-    /// Il credito completo della foto, come chiedono le licenze libere: autore, licenza, fonte, modifiche.
-    /// Tocca per aprire la pagina della foto su Wikimedia Commons.
+    /// The photo's full credit, as free licenses require: author, license, source, changes.
+    /// Tap it to open the photo's page on Wikimedia Commons.
     @ViewBuilder
     private func photoCredit(_ credit: PhotoCredit) -> some View {
         if let url = URL(string: credit.source) {
@@ -150,16 +144,16 @@ struct PlaceDetailView: View {
         return String(localized: "\(place.zone.name) · a \(DateFormatting.distance(meters)) da te")
     }
 
-    // MARK: - Dove si trova e Portami lì
+    // MARK: - Where it is and "Portami lì"
 
     private var locationSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             DetailSectionTitle(text: String(localized: "Dove si trova"))
 
             VStack(spacing: 0) {
-                // Si ingrandisce e si allontana con due dita (o doppio tocco). Niente spostamento con un dito:
-                // la mappa sta dentro una pagina che scorre, e un dito deve far scorrere la pagina.
-                // Per il percorso c'è "Apri in Mappe" qui sotto.
+                // Zooms in and out with two fingers (or a double tap). No panning with one finger:
+                // the map sits in a scrolling page, and one finger must scroll the page.
+                // For directions there is "Apri in Mappe" below.
                 Map(
                     initialPosition: .region(MKCoordinateRegion(center: place.coordinate, latitudinalMeters: 600, longitudinalMeters: 600)),
                     interactionModes: [.zoom]
@@ -201,7 +195,7 @@ struct PlaceDetailView: View {
             .background(Theme.raised)
             .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
 
-            // Tre modi per arrivarci: in auto a sinistra, a piedi al centro (il più usato in città), con i mezzi a destra.
+            // Three ways to get there: by car on the left, on foot in the middle (the most used in town), by transport on the right.
             HStack(spacing: 10) {
                 travelCircle(.driving, label: String(localized: "Portami lì in auto"))
 
@@ -221,7 +215,7 @@ struct PlaceDetailView: View {
         }
     }
 
-    /// Pulsante tondo per un modo di spostarsi: apre le indicazioni in Apple Mappe.
+    /// A round button for one way of travelling: opens the directions in Apple Maps.
     private func travelCircle(_ mode: TravelMode, label: String) -> some View {
         Button {
             MapsLauncher.openDirections(to: routeItem, mode: mode)
@@ -236,7 +230,7 @@ struct PlaceDetailView: View {
         .accessibilityLabel(label)
     }
 
-    /// Indirizzo dal risultato di Apple Mappe, altrimenti la zona.
+    /// The address from the Apple Maps result, otherwise the zone.
     private var addressLine: String {
         if let placemark = appleItem?.placemark {
             let street = [placemark.thoroughfare, placemark.subThoroughfare].compactMap { $0 }.joined(separator: " ")
@@ -247,8 +241,9 @@ struct PlaceDetailView: View {
         return place.zone.name
     }
 
-    // MARK: - La storia
+    // MARK: - The story
 
+    /// The story, shortened to six lines with "Continua a leggere" when it is long.
     private var historySection: some View {
         VStack(alignment: .leading, spacing: 10) {
             DetailSectionTitle(text: String(localized: "La storia"))
@@ -271,8 +266,9 @@ struct PlaceDetailView: View {
         }
     }
 
-    // MARK: - Salva
+    // MARK: - Save
 
+    /// The heart: saves the place, or removes it with a toast that can undo the removal.
     private var saveButton: some View {
         Button {
             if let savedEntry {
@@ -284,7 +280,7 @@ struct PlaceDetailView: View {
                     context.savePlace(id: place.id)
                     context.recordSwipe(placeID: place.id, liked: true)
                 }
-                hideToast()
+                toasts.hide()
             }
         } label: {
             Image(systemName: savedEntry == nil ? "heart" : "heart.fill")
@@ -294,49 +290,19 @@ struct PlaceDetailView: View {
         .accessibilityLabel(savedEntry == nil ? String(localized: "Salva") : String(localized: "Rimuovi dai salvati"))
     }
 
-    /// Togliere il cuore cancella anche l'uscita in calendario: per qualche secondo si può tornare indietro.
+    /// Removing the heart also deletes the outing in the calendar: for a few seconds it can be undone.
     private func showRemovedToast(_ removed: CalendarActions.RemovedSaved) {
-        let text = removed.scheduledDate == nil ? String(localized: "Tolto dai salvati") : String(localized: "Tolto dai salvati e dal calendario")
-        let message = ToastMessage(icon: "heart.slash", text: text, undo: {
-            hideToast()
+        toasts.show(.removedFromSaved(removed, icon: "heart.slash") {
+            toasts.hide()
             Task { @MainActor in
                 await CalendarActions.restore(removed, context: context, places: store, phone: phone)
             }
         })
-        toastTask?.cancel()
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { toast = message }
-        toastTask = Task { @MainActor in
-            try? await Task.sleep(for: message.duration)
-            guard !Task.isCancelled else { return }
-            hideToast()
-        }
-    }
-
-    private func hideToast() {
-        toastTask?.cancel()
-        guard toast != nil else { return }
-        withAnimation(.easeOut(duration: 0.2)) { toast = nil }
-    }
-
-    private func loadMapData() async {
-        mapItem = await MapsLauncher.resolve(place)
     }
 }
 
-/// Titolo di una sezione della scheda.
-struct DetailSectionTitle: View {
-    let text: String
-
-    var body: some View {
-        Text(text)
-            .font(.title3.bold())
-            .foregroundStyle(.primary)
-            .accessibilityAddTraits(.isHeader)
-    }
-}
-
-/// La scheda del posto dentro un foglio, con "Chiudi" in alto a sinistra.
-/// Si usa dove la scheda si apre sopra un'altra schermata (salvati, itinerari).
+/// The place's detail page inside a sheet, with the "×" at the top left.
+/// Used where the page opens on top of another screen (tours, "Sto girando").
 struct PlaceDetailSheet: View {
     let place: Place
     @Environment(\.dismiss) private var dismiss
@@ -348,13 +314,7 @@ struct PlaceDetailSheet: View {
                 .appDestinations(zoom: zoom)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            dismiss()
-                        } label: {
-                            Image(systemName: "xmark")
-                        }
-                        .tint(.primary)
-                        .accessibilityLabel(String(localized: "Chiudi"))
+                        CloseButton { dismiss() }
                     }
                 }
         }

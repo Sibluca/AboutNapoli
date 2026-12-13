@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// "Aggiungi" di "In programma" (Elenco): scegli un posto salvato e poi quando andarci.
-/// Con `day` il giorno è già proposto.
+/// "Aggiungi" in "In programma" (Elenco): pick a saved place, then when to go.
+/// With `day` the day is already proposed.
 struct AddToCalendarSheet: View {
     var day: Date? = nil
     var onScheduled: (Date) -> Void
@@ -64,6 +64,7 @@ struct AddToCalendarSheet: View {
         }
     }
 
+    /// A saved place that opens "Quando ci vai?"; scheduled ones show their current date.
     @ViewBuilder
     private func row(_ item: SavedPlace) -> some View {
         if let place = store.place(id: item.placeID) {
@@ -81,7 +82,7 @@ struct AddToCalendarSheet: View {
 }
 
 private extension String {
-    /// "Oggi" → "oggi", "Sab 12" resta com'è.
+    /// "Oggi" → "oggi", "Sab 12" stays as it is.
     var lowercasedFirstLetterIfRelative: String {
         (self == String(localized: "Oggi") || self == String(localized: "Domani")) ? lowercased() : self
     }

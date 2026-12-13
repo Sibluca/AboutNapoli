@@ -1,8 +1,8 @@
 import SwiftUI
 import MapKit
 
-/// Stato di un posto sulla mappa: salvato (cuore), visitato (spunta) o vicino a te (segnaposto, da "Vicino a me").
-/// Colore e simbolo insieme, così si distinguono anche senza vedere i colori.
+/// The state of a place on the map: saved (heart), visited (check mark) or near you (pin, from "Vicino a me").
+/// Color and symbol together, so they can be told apart without seeing colors.
 enum PinState {
     case saved, visited, nearby
 
@@ -22,34 +22,35 @@ enum PinState {
         }
     }
 
+    /// The state for VoiceOver.
     var label: String {
         switch self {
-        case .saved: "salvato"
-        case .visited: "visitato"
+        case .saved: String(localized: "salvato")
+        case .visited: String(localized: "visitato")
         case .nearby: String(localized: "vicino a te")
         }
     }
 }
 
-/// Un posto da mettere sulla mappa.
+/// A place to put on the map.
 struct PlacePin: Identifiable {
     let place: Place
     let state: PinState
     var id: String { place.id }
 }
 
-/// Mappa di Apple con un pallino per ogni posto. Toccando un pallino esce un riquadro con la foto;
-/// toccando la foto si apre la scheda del posto.
+/// The Apple map with a dot for each place. Tapping a dot brings out a callout with the photo;
+/// tapping the photo opens the place's detail page.
 struct PlacePinMap: View {
     let pins: [PlacePin]
     @Binding var position: MapCameraPosition
     var onOpen: (Place) -> Void
 
     @State private var selectedID: String?
-    /// L'inquadratura attuale, per centrare la mappa sul pallino toccato senza cambiare troppo lo zoom.
+    /// The current camera, to center the map on the tapped dot without changing the zoom too much.
     @State private var camera: MapCamera?
 
-    /// Oltre questa distanza (metri) toccare un pallino avvicina la mappa, così i pallini ammassati si separano.
+    /// Beyond this distance (metres) tapping a dot zooms the map in, so crowded dots spread apart.
     private let closeUpDistance: CLLocationDistance = 9_000
 
     private var selectedPin: PlacePin? {
@@ -78,7 +79,7 @@ struct PlacePinMap: View {
                 .annotationTitles(.hidden)
             }
 
-            // Il riquadro viene per ultimo, così sta sopra agli altri pallini.
+            // The callout comes last, so it sits above the other dots.
             if let pin = selectedPin {
                 Annotation(pin.place.title, coordinate: pin.place.coordinate, anchor: .bottom) {
                     PinCallout(pin: pin) { onOpen(pin.place) }
@@ -88,8 +89,8 @@ struct PlacePinMap: View {
                 .annotationTitles(.hidden)
             }
         }
-        // Dei punti di Apple Mappe restano solo le fermate dei mezzi: meno etichette da disegnare
-        // e i pallini dei tuoi posti si leggono meglio. Mappa piatta, senza edifici in 3D.
+        // Of Apple Maps' points only transit stops remain: fewer labels to draw
+        // and the dots of your places read better. Flat map, without 3D buildings.
         .mapStyle(.standard(elevation: .flat, pointsOfInterest: .including([.publicTransport])))
         .mapControls {
             MapUserLocationButton()
@@ -106,7 +107,7 @@ struct PlacePinMap: View {
 }
 
 extension PlacePinMap {
-    /// Mostra (o nasconde) la foto del posto e centra la mappa sul pallino, come Apple Mappe.
+    /// Shows (or hides) the place's photo and centers the map on the dot, as Apple Maps does.
     private func select(_ pin: PlacePin) {
         let isClosing = selectedID == pin.id
         withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
@@ -125,7 +126,7 @@ extension PlacePinMap {
     }
 }
 
-/// Il pallino colorato con il suo simbolo.
+/// The colored dot with its symbol.
 struct PinDot: View {
     let state: PinState
     var size: CGFloat = 24
@@ -140,13 +141,13 @@ struct PinDot: View {
                     .foregroundStyle(.white)
             }
             .overlay(Circle().strokeBorder(.white, lineWidth: max(2, size * 0.1)))
-            // Un filo scuro al posto dell'ombra: stacca dalla mappa e non costa un passaggio di disegno in più per ogni pallino.
+            // A thin dark line instead of a shadow: it stands out from the map and costs no extra drawing pass per dot.
             .overlay(Circle().stroke(.black.opacity(0.18), lineWidth: 0.5))
             .accessibilityHidden(true)
     }
 }
 
-/// Il riquadro con la foto che esce dal pallino. Toccandolo si apre la scheda del posto.
+/// The callout with the photo that comes out of the dot. Tapping it opens the place's detail page.
 private struct PinCallout: View {
     let pin: PlacePin
     let onOpen: () -> Void
@@ -182,7 +183,7 @@ private struct PinCallout: View {
             .buttonStyle(PressableStyle())
             .accessibilityLabel(String(localized: "Apri \(pin.place.title)"))
 
-            // Punta verso il pallino.
+            // Tip pointing at the dot.
             Triangle()
                 .fill(.white)
                 .frame(width: 18, height: 9)
@@ -200,6 +201,7 @@ private struct PinCallout: View {
         }
     }
 
+    /// The callout's tip.
     private struct Triangle: Shape {
         func path(in rect: CGRect) -> Path {
             var path = Path()
@@ -212,6 +214,7 @@ private struct PinCallout: View {
     }
 }
 
+/// A preview with a few saved and visited places.
 private struct PlacePinMapPreview: View {
     @State private var position: MapCameraPosition = .automatic
 

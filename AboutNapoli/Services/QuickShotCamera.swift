@@ -1,10 +1,10 @@
 import AVFoundation
 import UIKit
 
-/// Lo scatto al volo del giro, come BeReal: prima la fotocamera dietro, subito dopo quella davanti,
-/// unite in una foto sola con il tuo viso in un riquadro in alto a sinistra.
-/// Se manca la fotocamera davanti (o non si riesce ad accenderla) resta solo la foto del posto.
-/// Nel Simulatore non c'è nessuna fotocamera: `isAvailable` è falso e lo scatto non si propone.
+/// The tour's quick shot, like BeReal: first the back camera, right after the front one,
+/// merged into one photo with your face in a frame at the top left.
+/// Without a front camera (or if it cannot start) only the photo of the place remains.
+/// The Simulator has no camera: `isAvailable` is false and the shot is not offered.
 final class QuickShotCamera: NSObject, @unchecked Sendable {
     let session = AVCaptureSession()
     private let output = AVCapturePhotoOutput()
@@ -12,11 +12,12 @@ final class QuickShotCamera: NSObject, @unchecked Sendable {
     private var input: AVCaptureDeviceInput?
     private var pending: ((Data?) -> Void)?
 
+    /// Whether the device has a back camera.
     static var isAvailable: Bool {
         AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) != nil
     }
 
-    /// Chiede il permesso (la prima volta) e accende la fotocamera dietro.
+    /// Asks for permission (the first time) and turns the back camera on.
     func start() async -> Bool {
         let allowed: Bool
         switch AVCaptureDevice.authorizationStatus(for: .video) {
@@ -38,17 +39,18 @@ final class QuickShotCamera: NSObject, @unchecked Sendable {
         }
     }
 
+    /// Turns the camera off.
     func stop() {
         queue.async { self.session.stopRunning() }
     }
 
-    /// Dietro, poi davanti, poi la foto unita. `onFront` avvisa quando tocca al viso ("Ora sorridi!").
+    /// Back, then front, then the merged photo. `onFront` tells when it is the face's turn ("Ora sorridi!").
     func shoot(onFront: @escaping @MainActor () -> Void) async -> UIImage? {
         guard let backData = await capture(), let back = UIImage(data: backData) else { return nil }
         let switched = await switchCamera(to: .front)
         guard switched else { return back }
         await MainActor.run { onFront() }
-        // Un attimo perché la fotocamera davanti regoli luce e fuoco.
+        // A moment for the front camera to adjust light and focus.
         try? await Task.sleep(for: .milliseconds(450))
         let front = await capture().flatMap(UIImage.init(data:))
         _ = await switchCamera(to: .back)
@@ -56,9 +58,9 @@ final class QuickShotCamera: NSObject, @unchecked Sendable {
         return Self.compose(back: back, front: front)
     }
 
-    // MARK: - Dentro
+    // MARK: - Internals
 
-    /// Va chiamata sulla coda della fotocamera, dentro begin/commitConfiguration.
+    /// Must be called on the camera queue, inside begin/commitConfiguration.
     private func use(_ position: AVCaptureDevice.Position) -> Bool {
         guard let device = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: position),
               let newInput = try? AVCaptureDeviceInput(device: device) else { return false }
@@ -72,6 +74,7 @@ final class QuickShotCamera: NSObject, @unchecked Sendable {
         return true
     }
 
+    /// Switches the session to the camera at `position`.
     private func switchCamera(to position: AVCaptureDevice.Position) async -> Bool {
         await withCheckedContinuation { continuation in
             queue.async {
@@ -83,6 +86,7 @@ final class QuickShotCamera: NSObject, @unchecked Sendable {
         }
     }
 
+    /// Takes one JPEG photo with the running session.
     private func capture() async -> Data? {
         await withCheckedContinuation { continuation in
             queue.async {
@@ -98,7 +102,7 @@ final class QuickShotCamera: NSObject, @unchecked Sendable {
         }
     }
 
-    /// La foto del posto a tutto campo, il viso (specchiato, come lo vedi) in un riquadro con il bordo bianco.
+    /// The photo of the place full size, the face (mirrored, as you see it) in a frame with a white border.
     static func compose(back: UIImage, front: UIImage) -> UIImage {
         let size = back.size
         let format = UIGraphicsImageRendererFormat()
@@ -115,7 +119,7 @@ final class QuickShotCamera: NSObject, @unchecked Sendable {
 
             context.cgContext.saveGState()
             path.addClip()
-            // Specchiata come nello specchietto della fotocamera davanti.
+            // Mirrored, as in the front camera preview.
             context.cgContext.translateBy(x: frame.midX, y: frame.midY)
             context.cgContext.scaleBy(x: -1, y: 1)
             front.draw(in: CGRect(x: -frame.width / 2, y: -frame.height / 2, width: frame.width, height: frame.height))
@@ -128,6 +132,7 @@ final class QuickShotCamera: NSObject, @unchecked Sendable {
     }
 }
 
+/// Hands the captured photo to the waiting `capture()`.
 extension QuickShotCamera: AVCapturePhotoCaptureDelegate {
     func photoOutput(_ output: AVCapturePhotoOutput, didFinishProcessingPhoto photo: AVCapturePhoto, error: Error?) {
         let data = error == nil ? photo.fileDataRepresentation() : nil

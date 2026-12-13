@@ -1,12 +1,12 @@
 import SwiftUI
 import SwiftData
 
-/// "In programma" nell'Elenco, dopo i Salvati (prima era la scheda Calendario): le uscite da oggi in poi, giorno per giorno.
-/// I posti hanno l'orario scelto in pervinca (`Theme.accent`), gli eventi a orario fisso in azzurro (`Theme.secondary`).
-/// "Aggiungi" sceglie un posto salvato e poi quando andarci; le uscite dei giorni passati restano in fondo, chiuse.
-/// Ogni uscita si apre sulla scheda del posto e ha il menu ••• (sposta, a piedi, informazioni, togli).
+/// "In programma" in Elenco, after the saved places (it used to be the Calendario tab): the outings from today on, day by day.
+/// Places have the chosen time in periwinkle (`Theme.accent`), fixed-time events in sea blue (`Theme.secondary`).
+/// "Aggiungi" picks a saved place and then when to go; the outings of past days stay at the bottom, closed.
+/// Each outing opens the place's detail page and has the ••• menu (move, on foot, information, remove).
 struct AgendaSection: View {
-    /// Chiamata quando un'uscita viene aggiunta o spostata (per il toast).
+    /// Called when an outing is added or moved (for the toast).
     var onScheduled: (Date) -> Void
 
     @Environment(\.modelContext) private var context
@@ -21,9 +21,10 @@ struct AgendaSection: View {
     @State private var sheet: AgendaSheet?
     @State private var showsPast = false
     @State private var showsAllUpcoming = false
-    /// Quanti giorni si vedono prima di "Mostra tutte".
+    /// How many days are shown before "Mostra tutte".
     private static let previewDays = 3
 
+    /// One sheet at a time.
     private enum AgendaSheet: Identifiable {
         case add
         case move(SavedPlace, Place)
@@ -36,7 +37,7 @@ struct AgendaSection: View {
         }
     }
 
-    /// Un'uscita: un posto con orario scelto o un evento a orario fisso.
+    /// An outing: a place at a chosen time or a fixed-time event.
     private struct Entry: Identifiable {
         enum Kind {
             case place(SavedPlace, Place)
@@ -61,14 +62,16 @@ struct AgendaSection: View {
         }
     }
 
+    /// The outings of one day.
     private struct Day: Identifiable {
         let date: Date
         let entries: [Entry]
         var id: Date { date }
     }
 
-    // MARK: - Dati
+    // MARK: - Data
 
+    /// All the outings, past and future, by date.
     private var entries: [Entry] {
         let places = saved.compactMap { item -> Entry? in
             guard let date = item.scheduledDate, let place = store.place(id: item.placeID) else { return nil }
@@ -81,7 +84,7 @@ struct AgendaSection: View {
         return (places + events).sorted { $0.date < $1.date }
     }
 
-    /// Le uscite divise per giorno: da oggi in poi in ordine, quelle passate dalla più recente.
+    /// The outings by day: from today on in order, the past ones from the most recent.
     private var days: (upcoming: [Day], past: [Day]) {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
@@ -90,7 +93,7 @@ struct AgendaSection: View {
         return (all.filter { $0.date >= today }, all.filter { $0.date < today }.reversed())
     }
 
-    /// Con i caratteri per l'accessibilità le righe vanno in colonna: ora sopra, testo intero sotto.
+    /// With accessibility text sizes the rows become columns: time above, full text below.
     private var isLargeType: Bool { typeSize.isAccessibilitySize }
 
     private var rowLayout: AnyLayout {
@@ -133,16 +136,9 @@ struct AgendaSection: View {
                 }
                 if isLong {
                     let count = days.upcoming.reduce(0) { $0 + $1.entries.count }
-                    Button {
-                        withAnimation(.snappy(duration: 0.3)) { showsAllUpcoming.toggle() }
-                    } label: {
-                        Text(showsAllUpcoming ? String(localized: "Mostra meno") : String(localized: "Mostra tutte le \(count) uscite"))
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Theme.accent)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .contentShape(Rectangle())
+                    ShowMoreButton(isExpanded: showsAllUpcoming, title: String(localized: "Mostra tutte le \(count) uscite"), minHeight: 44) {
+                        showsAllUpcoming.toggle()
                     }
-                    .buttonStyle(.plain)
                 }
             }
 
@@ -163,8 +159,9 @@ struct AgendaSection: View {
         }
     }
 
-    // MARK: - Giorni
+    // MARK: - Days
 
+    /// A day's header and its outings in a card.
     private func dayBlock(_ day: Day) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(DateFormatting.agendaDay(day.date))
@@ -182,11 +179,11 @@ struct AgendaSection: View {
                 }
             }
             .padding(.horizontal, 14)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
         }
     }
 
-    /// Le uscite passate: chiuse, si aprono con un tocco (per rivederle, spostarle o toglierle).
+    /// The past outings: closed, they open with a tap (to see them again, move or remove them).
     private func pastBlock(_ past: [Day]) -> some View {
         let count = past.reduce(0) { $0 + $1.entries.count }
         return VStack(alignment: .leading, spacing: 18) {
@@ -208,7 +205,7 @@ struct AgendaSection: View {
                 }
                 .padding(.horizontal, 14)
                 .frame(minHeight: 48)
-                .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+                .cardBackground()
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -224,8 +221,9 @@ struct AgendaSection: View {
         }
     }
 
-    // MARK: - Righe
+    // MARK: - Rows
 
+    /// An outing with its ••• menu (also on long press).
     @ViewBuilder
     private func entryRow(_ entry: Entry) -> some View {
         switch entry.kind {
@@ -239,7 +237,7 @@ struct AgendaSection: View {
                 Menu {
                     placeActions(item, place)
                 } label: {
-                    menuLabel
+                    MoreMenuLabel()
                 }
                 .accessibilityLabel(String(localized: "Opzioni per \(place.title)"))
             }
@@ -247,7 +245,7 @@ struct AgendaSection: View {
 
         case .event(let item, let event):
             let place = event.placeID.flatMap { store.place(id: $0) }
-            // Giorno e ora d'inizio sono già scritti: qui l'ora di fine e il posto.
+            // Start day and time are already written: here the end time and the place.
             let until = event.end.flatMap { end in
                 Calendar.current.isDate(end, inSameDayAs: event.start) ? String(localized: "Fino alle \(DateFormatting.time(end))") : nil
             }
@@ -267,7 +265,7 @@ struct AgendaSection: View {
                 Menu {
                     eventActions(item, event)
                 } label: {
-                    menuLabel
+                    MoreMenuLabel()
                 }
                 .accessibilityLabel(String(localized: "Opzioni per \(event.title)"))
             }
@@ -275,6 +273,7 @@ struct AgendaSection: View {
         }
     }
 
+    /// Time, small photo, title and detail of an outing.
     private func rowLabel(date: Date, color: Color, place: Place?, title: String, detail: String) -> some View {
         rowLayout {
             Text(DateFormatting.time(date))
@@ -307,14 +306,8 @@ struct AgendaSection: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var menuLabel: some View {
-        Image(systemName: "ellipsis")
-            .font(.subheadline.weight(.bold))
-            .foregroundStyle(Theme.secondaryText)
-            .frame(width: 44, height: 44)
-            .contentShape(Rectangle())
-    }
 
+    /// The ••• actions of a place's outing.
     @ViewBuilder
     private func placeActions(_ item: SavedPlace, _ place: Place) -> some View {
         Button(String(localized: "Sposta"), systemImage: "calendar.badge.clock") { sheet = .move(item, place) }
@@ -326,6 +319,7 @@ struct AgendaSection: View {
         }
     }
 
+    /// The ••• actions of a fixed-time event.
     @ViewBuilder
     private func eventActions(_ item: ScheduledEvent, _ event: CityEvent) -> some View {
         if let url = event.url {
@@ -345,6 +339,5 @@ struct AgendaSection: View {
         }
         .background(Theme.background)
     }
-    .environment(AppNavigation())
     .previewEnvironment()
 }

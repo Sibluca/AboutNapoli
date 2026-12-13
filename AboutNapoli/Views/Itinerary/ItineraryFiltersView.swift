@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Filtri degli itinerari": come ti muovi, quanto possono distare le tappe e quanto tempo hai.
-/// Le scelte restano sull'iPhone e valgono per tutti i giri di Pulcì.
+/// "Filtri degli itinerari": how you move, how far apart the stops may be and how much time you have.
+/// The choices stay on the iPhone and apply to all of Pulcì's tours.
 struct ItineraryFiltersView: View {
     @AppStorage(ItineraryPreferences.travelKey) private var travel: ItineraryPreferences.Travel = .walking
     @AppStorage(ItineraryPreferences.spacingKey) private var spacing: ItineraryPreferences.Spacing = .close
@@ -28,7 +28,7 @@ struct ItineraryFiltersView: View {
                              : String(localized: "Le tappe più lontane le raggiungi con i mezzi o in auto, al massimo mezz'ora per tratto."))
                     }
 
-                    // Menu a tendina: tutto sta a metà schermo e dietro si vede il giro che cambia.
+                    // Drop-down menus: everything fits in half the screen and the tour changing shows behind.
                     Section {
                         Picker(String(localized: "Tra le tappe"), selection: $spacing) {
                             ForEach(ItineraryPreferences.Spacing.allCases) { option in
@@ -61,7 +61,7 @@ struct ItineraryFiltersView: View {
     }
 }
 
-/// Il pulsante che apre i filtri degli itinerari.
+/// The button that opens the tour filters.
 struct ItineraryFiltersButton: View {
     @State private var showsFilters = false
 

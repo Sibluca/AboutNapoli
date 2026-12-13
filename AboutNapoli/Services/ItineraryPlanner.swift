@@ -1,29 +1,29 @@
 import Foundation
 import CoreLocation
 
-/// Crea gli itinerari di Pulcì rispettando i filtri (`ItineraryPreferences`): come ti muovi,
-/// quanto possono distare le tappe e quanto tempo hai.
+/// Builds Pulcì's tours following the filters (`ItineraryPreferences`): how you move,
+/// how far apart the stops may be and how much time you have.
 ///
-/// Un giro parte da un posto e aggiunge ogni volta la tappa più vicina all'ultima che rispetta i filtri,
-/// finché c'è tempo. Così le tappe restano vicine e una zona con tanti salvati diventa più giri corti,
-/// invece di un unico giro lunghissimo con tratti in auto.
+/// A tour starts from a place and keeps adding the stop closest to the last one that respects the filters,
+/// while there is time. So stops stay close, and a zone with many saved places becomes several short tours
+/// instead of one very long tour with car rides.
 enum ItineraryPlanner {
-    /// Un giro ha almeno due tappe.
+    /// A tour has at least two stops.
     static let minimumStops = 2
-    /// Velocità a piedi: circa 4,5 km/h.
-    static let walkingMetersPerMinute: Double = 75
-    /// Le strade non sono dritte: si aggiunge il 30% alla distanza in linea d'aria.
-    static let detourFactor: Double = 1.3
-    /// Con i mezzi o in auto, nel traffico della zona: circa 25 km/h…
+    /// Walking speed: about 4.5 km/h.
+    private static let walkingMetersPerMinute: Double = 75
+    /// Streets are not straight: 30% is added to the straight-line distance.
+    private static let detourFactor: Double = 1.3
+    /// By transport or car, in the local traffic: about 25 km/h…
     static let rideMetersPerMinute: Double = 420
-    /// …più qualche minuto per aspettare il mezzo o parcheggiare.
+    /// …plus a few minutes to wait for the bus or to park.
     static let rideOverheadMinutes = 10
-    /// Tappe al massimo nei giri pronti che Pulcì propone quando gli batti il 5.
+    /// Maximum stops in the ready-made tours Pulcì proposes.
     static let suggestedStops = 5
 
-    // MARK: - Itinerari
+    // MARK: - Tours
 
-    /// I giri fatti con i tuoi salvati, zona per zona.
+    /// The tours made with your saved places, zone by zone.
     static func itineraries(for places: [Place], preferences: ItineraryPreferences = ItineraryPreferences()) -> [Itinerary] {
         Dictionary(grouping: places, by: \.zone)
             .flatMap { zone, group in
@@ -32,8 +32,8 @@ enum ItineraryPlanner {
             .sorted(by: listOrder)
     }
 
-    /// Itinerari da proporre quando batti il 5 a Pulcì: prima quelli fatti con i tuoi salvati,
-    /// poi giri pronti scelti sui tuoi gusti, con posti non ancora visitati.
+    /// Tours to propose: first those made with your saved places, then ready-made tours
+    /// picked on your tastes, with places you have not visited yet.
     static func suggestions(
         saved: [Place],
         places: [Place],
@@ -60,27 +60,10 @@ enum ItineraryPlanner {
         return fromSaved + ready
     }
 
-    /// Un giro che comincia da un posto scelto (toccato tra i posti di oggi) e aggiunge le tappe più vicine
-    /// tra `candidates`, finché c'è tempo. `nil` se il posto da solo supera il tempo o non ha nessuno vicino.
-    static func itinerary(
-        startingAt start: Place,
-        candidates: [Place],
-        preferences: ItineraryPreferences = ItineraryPreferences()
-    ) -> Itinerary? {
-        routes(
-            in: start.zone,
-            from: [start] + candidates.filter { $0.id != start.id },
-            preferences: preferences,
-            priority: { $0.id == start.id ? 1 : 0 },
-            limit: 1,
-            maxStops: suggestedStops
-        )
-        .first { $0.stops.first?.id == start.id }
-    }
 
-    /// Come `itinerary(startingAt:)`, ma ogni volta un giro diverso: la tappa dopo si pesca a caso
-    /// tra le tre più vicine che rispettano i filtri (la più vicina esce più spesso), così le tappe restano
-    /// vicine ma due giri dallo stesso posto non sono uguali.
+    /// A tour from a chosen place that is different every time: the next stop is drawn at random
+    /// among the three closest that respect the filters (the closest comes up more often), so stops stay
+    /// close but two tours from the same place are not the same. `nil` when no tour starts from there.
     static func variedItinerary(
         startingAt start: Place,
         candidates: [Place],
@@ -120,15 +103,15 @@ enum ItineraryPlanner {
         return stops.count >= minimumStops ? Itinerary(zone: start.zone, stops: stops, legs: legs) : nil
     }
 
-    /// Prima i giri con più tappe, poi per zona e per prima tappa: l'ordine non cambia da una volta all'altra.
+    /// Tours with more stops first, then by zone and first stop: the order does not change from one time to the next.
     private static func listOrder(_ lhs: Itinerary, _ rhs: Itinerary) -> Bool {
         if lhs.stops.count != rhs.stops.count { return lhs.stops.count > rhs.stops.count }
         if lhs.zone != rhs.zone { return lhs.zone.name < rhs.zone.name }
         return lhs.id < rhs.id
     }
 
-    /// I giri di una zona. Ogni giro parte dal posto con la priorità più alta ancora libero
-    /// (a parità, il più a ovest) e aggiunge sempre la tappa più vicina che rispetta i filtri.
+    /// The tours of a zone. Each tour starts from the free place with the highest priority
+    /// (on a tie, the westernmost) and always adds the closest stop that respects the filters.
     private static func routes(
         in zone: Zone,
         from places: [Place],
@@ -145,7 +128,7 @@ enum ItineraryPlanner {
 
         while !remaining.isEmpty && result.count < limit {
             let seed = remaining.removeFirst()
-            // Un posto che da solo supera il tempo a disposizione non entra in nessun giro.
+            // A place that alone exceeds the available time does not fit in any tour.
             guard seed.minutes <= preferences.length.rawValue else { continue }
 
             var stops = [seed]
@@ -173,19 +156,20 @@ enum ItineraryPlanner {
         return result
     }
 
-    // MARK: - Tratti
+    // MARK: - Legs
 
-    static func walkingMinutes(from origin: Place, to destination: Place) -> Int {
-        let meters = origin.location.distance(from: destination.location) * detourFactor
-        return max(1, Int((meters / walkingMetersPerMinute).rounded()))
+    /// Estimated walking minutes (at least one) for a straight-line distance.
+    static func walkingMinutes(meters: CLLocationDistance) -> Int {
+        max(1, Int((meters * detourFactor / walkingMetersPerMinute).rounded()))
     }
 
-    /// Il tratto tra due tappe secondo i filtri: a piedi se basta la distanza scelta;
-    /// altrimenti, solo se ti muovi anche con i mezzi o in auto, un tratto di al massimo mezz'ora.
-    /// `nil` se le due tappe non possono stare nello stesso giro.
+    /// The leg between two stops according to the filters: on foot when within the chosen distance;
+    /// otherwise, only if you also move by transport or car, a leg of at most half an hour.
+    /// `nil` when the two stops cannot be in the same tour.
     static func leg(from origin: Place, to destination: Place, preferences: ItineraryPreferences) -> ItineraryLeg? {
-        let meters = origin.location.distance(from: destination.location) * detourFactor
-        let walking = walkingMinutes(from: origin, to: destination)
+        let distance = origin.location.distance(from: destination.location)
+        let meters = distance * detourFactor
+        let walking = walkingMinutes(meters: distance)
         if walking <= preferences.spacing.rawValue {
             return ItineraryLeg(mode: .walking, minutes: walking, meters: meters)
         }

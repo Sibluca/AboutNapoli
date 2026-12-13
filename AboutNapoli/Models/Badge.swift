@@ -1,7 +1,7 @@
 import Foundation
 
-/// Un badge da collezionare, con il suo avanzamento.
-struct Badge: Identifiable, Hashable {
+/// A collection to complete, with its progress.
+struct Badge: Identifiable {
     let id: String
     let title: String
     let detail: String
@@ -13,25 +13,25 @@ struct Badge: Identifiable, Hashable {
     var fraction: Double { goal == 0 ? 0 : min(Double(progress) / Double(goal), 1) }
 }
 
-/// Una zona nei Traguardi: quanti dei suoi posti hai visitato. Sulla mappa si colora man mano.
-struct ZoneProgress: Identifiable, Hashable {
+/// A zone in the Achievements: how many of its places you visited. It fills with color on the map.
+struct ZoneProgress: Identifiable {
     let zone: Zone
     let visited: Int
     let total: Int
 
     var id: Zone { zone }
 
-    /// Visite che servono per diventare "Esploratore" della zona.
+    /// Visits needed to become "Esploratore" of the zone.
     var goal: Int { min(3, max(total, 1)) }
     var isExplored: Bool { visited >= goal }
     var isStarted: Bool { visited > 0 }
-    /// Da 0 a 1: quanto è colorata la zona sulla mappa.
+    /// From 0 to 1: how much the zone is colored on the map.
     var level: Double { min(Double(visited) / Double(goal), 1) }
 }
 
-/// I traguardi dell'app, calcolati dai posti visitati.
+/// The achievements, computed from the visited places.
 enum BadgeCatalog {
-    /// Le zone, nell'ordine della città: prima Napoli, poi i dintorni e le isole.
+    /// The zones in city order: Naples first, then the surroundings and the islands.
     static func zones(visitedIDs: Set<String>, places: [Place]) -> [ZoneProgress] {
         Zone.allCases.compactMap { zone in
             let inZone = places.filter { $0.zone == zone }
@@ -40,8 +40,8 @@ enum BadgeCatalog {
         }
     }
 
-    /// Le collezioni: la prima scoperta, le categorie ("10 panorami", "Tutti i misteri"…) e "Napoletano onorario".
-    /// Le zone non ci sono: stanno sulla mappa.
+    /// The collections: the first discovery, the categories ("10 panorami", "Tutti i misteri"…)
+    /// and "Napoletano onorario". Zones are not here: they live on the map.
     static func collections(visitedIDs: Set<String>, places: [Place]) -> [Badge] {
         let visited = places.filter { visitedIDs.contains($0.id) }
         var badges: [Badge] = []
@@ -90,7 +90,7 @@ enum BadgeCatalog {
             goal: min(25, places.count)
         ))
 
-        // Prima quelli sbloccati, poi i più vicini al traguardo.
+        // Unlocked first, then the closest to the goal.
         return badges.sorted {
             if $0.isUnlocked != $1.isUnlocked { return $0.isUnlocked }
             return $0.fraction > $1.fraction

@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 
-/// Cosa hai fatto con una card: "Mi piace" o "Passo". Serve a capire i tuoi gusti.
+/// What you did with a card: "Mi piace" or "Passo". Used to learn your tastes.
 @Model
 final class SwipeRecord {
     @Attribute(.unique) var placeID: String
@@ -15,12 +15,11 @@ final class SwipeRecord {
     }
 }
 
+/// Lookups and small updates shared by several screens.
 extension ModelContext {
-    /// Registra (o aggiorna) la scelta fatta su un posto.
+    /// Records (or updates) the choice made on a place.
     func recordSwipe(placeID: String, liked: Bool) {
-        let target = placeID
-        let descriptor = FetchDescriptor<SwipeRecord>(predicate: #Predicate<SwipeRecord> { $0.placeID == target })
-        if let existing = try? fetch(descriptor).first {
+        if let existing = swipeRecord(placeID: placeID) {
             existing.liked = liked
             existing.date = .now
         } else {
@@ -28,26 +27,32 @@ extension ModelContext {
         }
     }
 
-    /// Il posto tra i salvati, se c'è.
-    func savedPlace(id placeID: String) -> SavedPlace? {
-        let target = placeID
-        return try? fetch(FetchDescriptor<SavedPlace>(predicate: #Predicate<SavedPlace> { $0.placeID == target })).first
+    /// The choice made on a place, if any.
+    func swipeRecord(placeID: String) -> SwipeRecord? {
+        try? fetch(FetchDescriptor<SwipeRecord>(predicate: #Predicate { $0.placeID == placeID })).first
     }
 
-    /// Salva il posto nel profilo, se non c'è già.
+    /// The place among the saved ones, if it is there.
+    func savedPlace(id placeID: String) -> SavedPlace? {
+        try? fetch(FetchDescriptor<SavedPlace>(predicate: #Predicate { $0.placeID == placeID })).first
+    }
+
+    /// The fixed-time event in the app's calendar, if it was added.
+    func scheduledEvent(id eventID: String) -> ScheduledEvent? {
+        try? fetch(FetchDescriptor<ScheduledEvent>(predicate: #Predicate { $0.eventID == eventID })).first
+    }
+
+    /// Saves the place, unless it is already saved.
     func savePlace(id placeID: String) {
-        let target = placeID
-        let descriptor = FetchDescriptor<SavedPlace>(predicate: #Predicate<SavedPlace> { $0.placeID == target })
-        if ((try? fetchCount(descriptor)) ?? 0) == 0 {
+        if savedPlace(id: placeID) == nil {
             insert(SavedPlace(placeID: placeID))
         }
     }
 
-    /// Segna il posto come visitato. Restituisce `true` se è una visita nuova.
+    /// Marks the place as visited. Returns `true` for a new visit.
     @discardableResult
     func markVisited(placeID: String) -> Bool {
-        let target = placeID
-        let descriptor = FetchDescriptor<VisitedPlace>(predicate: #Predicate<VisitedPlace> { $0.placeID == target })
+        let descriptor = FetchDescriptor<VisitedPlace>(predicate: #Predicate { $0.placeID == placeID })
         guard ((try? fetchCount(descriptor)) ?? 0) == 0 else { return false }
         insert(VisitedPlace(placeID: placeID))
         return true

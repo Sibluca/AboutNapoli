@@ -1,40 +1,23 @@
 import SwiftUI
-import UIKit
 
-/// La mascotte Pulcì. Ogni posa corrisponde a un'immagine in Assets.xcassets;
-/// se una posa manca compare un segnaposto di sistema.
+/// The mascot Pulcì. Each pose is an image in Assets.xcassets;
+/// when a pose is missing a system placeholder appears instead.
 struct PulciMascot: View {
+    /// One drawing for each moment of the app.
     enum Pose: String {
-        case tip = "pulci_tip"              // avatar dei suggerimenti
-        case celebrate = "pulci_celebrate"  // esulta a pugni alzati: fine del giro e cartolina
-        case search = "pulci_search"        // con la lente: l'itinerario che ti propone dopo il 5
-        case story = "pulci_story"          // con la pergamena: racconta la storia del posto
-        case reminder = "pulci_reminder"    // con la sveglia: "Quando ci vai?"
-        case napoli = "pulci_napoli"        // col golfo alle spalle: Ricordi ancora vuoti
+        case tip = "pulci_tip"              // avatar of the tips
+        case celebrate = "pulci_celebrate"  // cheering with raised fists: end of the tour and postcard
+        case search = "pulci_search"        // with the magnifying glass: the tour proposed after the high five
+        case story = "pulci_story"          // with the scroll: tells the story of the place
+        case reminder = "pulci_reminder"    // with the alarm clock: "Quando ci vai?"
+        case napoli = "pulci_napoli"        // with the gulf behind: empty Ricordi
     }
 
     let pose: Pose
 
     var body: some View {
-        Group {
-            if let name = imageName {
-                Image(name)
-                    .resizable()
-                    .scaledToFit()
-            } else {
-                // Segnaposto se nel progetto non c'è nessuna immagine di Pulcì.
-                Image(systemName: "theatermasks.fill")
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(.secondary)
-                    .padding(8)
-            }
-        }
-        .accessibilityHidden(true)
-    }
-
-    private var imageName: String? {
-        UIImage(named: pose.rawValue) != nil ? pose.rawValue : nil
+        AssetImage(name: pose.rawValue, fallbackSymbol: "theatermasks.fill", fallbackColor: .secondary)
+            .accessibilityHidden(true)
     }
 }
 

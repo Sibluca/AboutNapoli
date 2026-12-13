@@ -1,33 +1,26 @@
 import Foundation
 
-/// Orari settimanali nella sintassi ridotta di OpenStreetMap usata in places.json:
-/// regole separate da ";", come "Mo,We-Su 09:00-19:30; Tu off; Dec 25 off".
-/// Ogni regola vale per i giorni che nomina e sostituisce le precedenti per quei giorni.
-/// Si capiscono: giorni (Mo…Su, intervalli anche a cavallo della domenica), più fasce orarie
-/// separate da virgole, "off", "24/7", regole senza giorni (tutti i giorni) e chiusure in date fisse ("Dec 25 off").
-struct OpeningHours: Hashable {
-    /// Una fascia oraria in minuti dalla mezzanotte.
-    struct Span: Hashable {
+/// Weekly opening hours in the reduced OpenStreetMap syntax used in places.json:
+/// rules separated by ";", such as "Mo,We-Su 09:00-19:30; Tu off; Dec 25 off".
+/// Each rule applies to the days it names and replaces the earlier rules for those days.
+/// Understood: days (Mo…Su, ranges also across Sunday), several time spans separated by commas,
+/// "off", "24/7", rules without days (every day) and closures on fixed dates ("Dec 25 off").
+struct OpeningHours {
+    /// A time span in minutes from midnight.
+    struct Span: Equatable {
         let start: Int
         let end: Int
     }
 
-    /// Fasce per giorno: 0 = lunedì … 6 = domenica. Un giorno senza fasce è chiuso.
+    /// Spans per day: 0 = Monday … 6 = Sunday. A day without spans is closed.
     private(set) var week: [[Span]] = Array(repeating: [], count: 7)
-    /// Date fisse di chiusura (mese, giorno).
+    /// Fixed closing dates (month, day).
     private(set) var closedDates: [(month: Int, day: Int)] = []
-
-    static func == (lhs: OpeningHours, rhs: OpeningHours) -> Bool {
-        lhs.week == rhs.week && lhs.closedDates.map { "\($0.month)-\($0.day)" } == rhs.closedDates.map { "\($0.month)-\($0.day)" }
-    }
-
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(week)
-    }
 
     private static let dayCodes = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
     private static let monthCodes = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
+    /// Parses the text; `nil` when a rule is not understood.
     init?(_ text: String) {
         var understood = false
         for rawRule in text.split(separator: ";") {
@@ -39,7 +32,7 @@ struct OpeningHours: Hashable {
                 continue
             }
             let parts = rule.split(separator: " ", maxSplits: 1).map(String.init)
-            // Chiusura in una data fissa: "Dec 25 off".
+            // Closed on a fixed date: "Dec 25 off".
             if let month = Self.monthCodes.firstIndex(of: parts[0]) {
                 let rest = parts.count > 1 ? parts[1].split(separator: " ") : []
                 if let first = rest.first, let day = Int(first), rest.last == "off" {
@@ -70,6 +63,7 @@ struct OpeningHours: Hashable {
         guard understood else { return nil }
     }
 
+    /// "Mo,We-Su" → [0, 2, 3, 4, 5, 6]; `nil` when it is not a list of days.
     private static func parseDays(_ text: String) -> [Int]? {
         var days: [Int] = []
         for token in text.split(separator: ",") {
@@ -91,6 +85,7 @@ struct OpeningHours: Hashable {
         return days
     }
 
+    /// "09:00-13:00,15:00-19:00" → two spans; `nil` when not understood.
     private static func parseSpans(_ text: String) -> [Span]? {
         var spans: [Span] = []
         for token in text.split(separator: ",") {
@@ -101,49 +96,40 @@ struct OpeningHours: Hashable {
         return spans.isEmpty ? nil : spans
     }
 
+    /// "09:30" → 570.
     private static func minutes(_ text: String) -> Int? {
         let parts = text.split(separator: ":")
         guard parts.count == 2, let hour = Int(parts[0]), let minute = Int(parts[1]), (0...24).contains(hour), (0..<60).contains(minute) else { return nil }
         return hour * 60 + minute
     }
 
-    // MARK: - In italiano
+    // MARK: - Text, in the app's language
 
     private static let shortDays = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"]
     private static let longDays = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
+    private static let months = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
     private static let englishShortDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
     private static let englishLongDays = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"]
     private static let englishMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
-    /// "Closed on Tuesdays and on 25 December", "Closed on Saturdays and Sundays", o nil.
-    private var englishClosedLine: String? {
-        var items: [String] = []
-        let closedDays = (0..<7).filter { week[$0].isEmpty }
-        if !closedDays.isEmpty && closedDays.count < 7 {
-            let names = closedDays.map { Self.englishLongDays[$0] }
-            items.append(names.count == 1 ? names[0] : names.dropLast().joined(separator: ", ") + " and " + names.last!)
-        }
-        items += closedDates.map { "\($0.day) \(Self.englishMonths[$0.month - 1])" }
-        guard !items.isEmpty else { return nil }
-        let joined = items.count == 1 ? items[0] : items.dropLast().joined(separator: ", ") + " and on " + items.last!
-        return "Closed on " + joined
-    }
-
-    private static let months = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
-
+    /// "9:30" for 570 minutes.
     static func clock(_ minutes: Int) -> String {
         String(format: "%d:%02d", minutes / 60, minutes % 60)
     }
 
-    private static func spansText(_ spans: [Span], english: Bool = false) -> String {
-        let parts = spans.map { "\(clock($0.start))–\(clock($0.end))" }
-        let and = english ? " and " : " e "
-        return parts.count > 1 ? parts.dropLast().joined(separator: ", ") + and + parts.last! : parts[0]
+    /// "a, b and c": commas between the items and `last` before the final one.
+    private static func list(_ items: [String], last: String) -> String {
+        items.count > 1 ? items.dropLast().joined(separator: ", ") + last + items[items.count - 1] : items.first ?? ""
     }
 
-    /// "lun, mer–dom": i giorni consecutivi diventano un intervallo.
-    private static func daysText(_ days: [Int], english: Bool = false) -> String {
-        let shortDays = english ? englishShortDays : shortDays
+    /// "9:00–13:00 e 15:00–19:00"
+    private static func spansText(_ spans: [Span], english: Bool) -> String {
+        list(spans.map { "\(clock($0.start))–\(clock($0.end))" }, last: english ? " and " : " e ")
+    }
+
+    /// "lun, mer–dom": three or more consecutive days become a range.
+    private static func daysText(_ days: [Int], english: Bool) -> String {
+        let names = english ? englishShortDays : shortDays
         var runs: [[Int]] = []
         for day in days.sorted() {
             if let last = runs.last?.last, last + 1 == day {
@@ -153,13 +139,12 @@ struct OpeningHours: Hashable {
             }
         }
         return runs.map { run in
-            run.count >= 3 ? "\(shortDays[run.first!])–\(shortDays[run.last!])"
-                : run.map { shortDays[$0] }.joined(separator: ", ")
+            run.count >= 3 ? "\(names[run[0]])–\(names[run[run.count - 1]])" : run.map { names[$0] }.joined(separator: ", ")
         }.joined(separator: ", ")
     }
 
-    /// Una riga per ogni gruppo di giorni con gli stessi orari, per esempio
-    /// ["Tutti i giorni 9:00–17:00"] oppure ["Lun–sab 10:00–17:00", "Dom 10:00–14:00"].
+    /// One line per group of days with the same hours, for example
+    /// ["Tutti i giorni 9:00–17:00"] or ["Lun–sab 10:00–17:00", "Dom 10:00–14:00"].
     var lines: [String] {
         var groups: [(spans: [Span], days: [Int])] = []
         for day in 0..<7 where !week[day].isEmpty {
@@ -172,50 +157,55 @@ struct OpeningHours: Hashable {
         let english = AppLanguage.isEnglish
         return groups.map { group in
             let days = group.days.count == 7 ? (english ? "Every day" : "Tutti i giorni")
-                : Self.daysText(group.days, english: english).capitalizedFirst
+                : Self.daysText(group.days, english: english).capitalizedFirstLetter
             return "\(days) \(Self.spansText(group.spans, english: english))"
         }
     }
 
-    /// "Chiuso il martedì e il 25 dicembre", "Chiuso la domenica", "Chiuso sabato e domenica", o nil.
+    /// "Chiuso il martedì e il 25 dicembre", "Chiuso sabato e domenica" / "Closed on Tuesdays and on 25 December", or nil.
     var closedLine: String? {
-        if AppLanguage.isEnglish { return englishClosedLine }
-        var items: [String] = []
+        let english = AppLanguage.isEnglish
         let closedDays = (0..<7).filter { week[$0].isEmpty }
+        var items: [String] = []
         if !closedDays.isEmpty && closedDays.count < 7 {
-            if closedDays.count == 1 {
+            if english {
+                items.append(Self.list(closedDays.map { Self.englishLongDays[$0] }, last: " and "))
+            } else if closedDays.count == 1 {
                 let day = closedDays[0]
                 items.append((day == 6 ? "la " : "il ") + Self.longDays[day])
             } else {
-                let names = closedDays.map { Self.longDays[$0] }
-                items.append(names.dropLast().joined(separator: ", ") + " e " + names.last!)
+                items.append(Self.list(closedDays.map { Self.longDays[$0] }, last: " e "))
             }
         }
-        items += closedDates.map { "il \($0.day == 1 ? "1°" : String($0.day)) \(Self.months[$0.month - 1])" }
+        items += closedDates.map { date in
+            english ? "\(date.day) \(Self.englishMonths[date.month - 1])"
+                : "il \(date.day == 1 ? "1°" : String(date.day)) \(Self.months[date.month - 1])"
+        }
         guard !items.isEmpty else { return nil }
-        // "martedì e mercoledì, e il 25 dicembre": niente doppia "e" di fila.
-        let lastSeparator = items.dropLast().contains { $0.contains(" e ") } ? ", e " : " e "
-        let joined = items.count == 1 ? items[0] : items.dropLast().joined(separator: ", ") + lastSeparator + items.last!
-        return "Chiuso " + joined
+        if english { return "Closed on " + Self.list(items, last: " and on ") }
+        // "martedì e mercoledì, e il 25 dicembre": never two "e" in a row.
+        let last = items.dropLast().contains { $0.contains(" e ") } ? ", e " : " e "
+        return "Chiuso " + Self.list(items, last: last)
     }
 
-    // MARK: - Adesso
+    // MARK: - Now
 
-    enum Status: Equatable {
+    /// Whether the place is open at a given moment.
+    enum Status {
         case open(closesAt: Int)
         case opensLater(at: Int)
         case closedNow
         case closedToday
     }
 
-    /// Lo stato in questo momento, nell'ora di Napoli.
+    /// The status at this moment, in Naples time.
     func status(at date: Date = .now) -> Status {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: "Europe/Rome") ?? .current
         let parts = calendar.dateComponents([.weekday, .hour, .minute, .month, .day], from: date)
         guard let weekday = parts.weekday, let hour = parts.hour, let minute = parts.minute else { return .closedNow }
         if closedDates.contains(where: { $0.month == parts.month && $0.day == parts.day }) { return .closedToday }
-        let day = (weekday + 5) % 7  // domenica = 1 nel calendario gregoriano
+        let day = (weekday + 5) % 7  // Sunday is 1 in the Gregorian calendar
         let now = hour * 60 + minute
         let spans = week[day]
         guard !spans.isEmpty else { return .closedToday }
@@ -223,8 +213,4 @@ struct OpeningHours: Hashable {
         if let next = spans.first(where: { $0.start > now }) { return .opensLater(at: next.start) }
         return .closedNow
     }
-}
-
-private extension String {
-    var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }

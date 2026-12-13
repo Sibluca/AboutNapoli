@@ -1,8 +1,8 @@
 import Foundation
 
-/// Capisce cosa ti piace dalle tue scelte e decide l'ordine delle card.
+/// Learns what you like from your choices and decides the order of the cards.
 enum Recommender {
-    /// Punteggio per categoria: +2 per ogni "Mi piace", −1 per ogni "Passo", +3 per ogni visita.
+    /// Score per category: +2 for each "Mi piace", −1 for each "Passo", +3 for each visit.
     static func categoryScores(swipes: [SwipeRecord], visits: [VisitedPlace], store: PlaceStore) -> [PlaceCategory: Double] {
         var scores: [PlaceCategory: Double] = [:]
         for swipe in swipes {
@@ -16,8 +16,8 @@ enum Recommender {
         return scores
     }
 
-    /// Prossime card da mostrare, all'infinito:
-    /// prima i posti mai visti (ordinati per gusto), poi quelli passati, poi di nuovo tutti.
+    /// The next cards to show, endlessly:
+    /// first the places never seen (sorted by taste), then the skipped ones, then all of them again.
     static func nextCards(
         places: [Place],
         swipes: [SwipeRecord],
@@ -37,19 +37,19 @@ enum Recommender {
             .map { $0.0 }
     }
 
-    /// Quanto un posto è "nelle tue corde". Il valore casuale aggiunto in `nextCards` tiene un po' di varietà.
+    /// How much a place is "your thing". The random value added in `nextCards` keeps some variety.
     static func affinity(of place: Place, scores: [PlaceCategory: Double]) -> Double {
         let score = min(max(scores[place.category] ?? 0, -4), 8)
         return score * 0.5 + (place.hiddenGem ? 0.5 : 0)
     }
 
-    /// Frase da mostrare sulla card quando l'app ha capito che ti piace quella categoria.
+    /// The sentence for the card once the app has learned you like that category.
     static func reason(for place: Place, scores: [PlaceCategory: Double]) -> String? {
         guard (scores[place.category] ?? 0) >= 4 else { return nil }
         return place.category.likePhrase
     }
 
-    /// Le categorie preferite, per il profilo.
+    /// The favourite categories, for the Achievements.
     static func favoriteCategories(scores: [PlaceCategory: Double], limit: Int = 3) -> [PlaceCategory] {
         scores
             .filter { $0.value > 0 }

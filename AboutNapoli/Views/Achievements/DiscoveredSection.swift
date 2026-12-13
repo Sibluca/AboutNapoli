@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// "Posti scoperti" nei Traguardi: i posti in cui sei stato davvero, in elenco (sulla mappa stanno in "La tua Napoli"),
-/// con l'avanzamento e il permesso della posizione per segnarli da soli.
+/// "Posti scoperti" in the Achievements: the places you have really been to, as a list (on the map they are in
+/// "La tua Napoli"), with the progress and the location permission to mark them by themselves.
 struct DiscoveredSection: View {
     @Environment(PlaceStore.self) private var store
     @Query(sort: \VisitedPlace.visitedAt, order: .reverse) private var visits: [VisitedPlace]
@@ -13,13 +13,7 @@ struct DiscoveredSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                DetailSectionTitle(text: String(localized: "Posti scoperti"))
-                Spacer()
-                Text(String(localized: "\(visits.count) su \(store.places.count)"))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
+            DetailSectionTitle(text: String(localized: "Posti scoperti"), detail: String(localized: "\(visits.count) su \(store.places.count)"))
 
             LocationPermissionCard()
 
@@ -38,9 +32,7 @@ struct DiscoveredSection: View {
                         if let place = store.place(id: visit.placeID) {
                             NavigationLink(value: AppRoute.place(id: place.id)) {
                                 PlaceRow(place: place, detail: .visited(visit.visitedAt)) {
-                                    Image(systemName: "chevron.right")
-                                        .font(.footnote.weight(.semibold))
-                                        .foregroundStyle(.tertiary)
+                                    DisclosureChevron()
                                 }
                                 .contentShape(Rectangle())
                             }
@@ -52,7 +44,7 @@ struct DiscoveredSection: View {
                     }
                 }
                 .padding(.horizontal, 16)
-                .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+                .cardBackground()
             }
         }
     }

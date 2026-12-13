@@ -1,16 +1,16 @@
 import Foundation
 import SwiftData
 
-/// Un posto a cui l'utente ha messo "Mi piace".
-/// Se `scheduledDate` è valorizzata compare in "In calendario", altrimenti in "Salvati".
+/// A place the user liked with "Mi piace".
+/// With a `scheduledDate` it appears in "In programma", otherwise among the saved places.
 @Model
 final class SavedPlace {
     @Attribute(.unique) var placeID: String
     var savedAt: Date
     var scheduledDate: Date?
-    /// Identificativo della notifica locale programmata (per poterla annullare).
+    /// Identifier of the scheduled local notification (to cancel it).
     var notificationID: String?
-    /// Identificativo dell'evento nel calendario dell'iPhone, per aggiornarlo o toglierlo.
+    /// Identifier of the event in the iPhone calendar, to update or remove it.
     var phoneEventID: String?
 
     init(placeID: String, savedAt: Date = .now) {

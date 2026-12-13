@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Pallino numerato per le tappe degli itinerari.
+/// The numbered dot of a tour's stops.
 struct NumberPin: View {
     let number: Int
     var size: CGFloat = 28

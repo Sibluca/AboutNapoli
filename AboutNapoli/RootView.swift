@@ -1,9 +1,9 @@
 import SwiftUI
 import SwiftData
 
-/// Le quattro schede dell'app (Discover, Elenco, Mappa, Ricordi), con la tab bar sempre visibile.
-/// Il calendario è dentro l'Elenco ("In programma", eventi, calendario dell'iPhone).
-/// Qui si ascolta anche la posizione per segnare i posti visitati.
+/// The app's four tabs (Discover, Elenco, Mappa, Ricordi), with the tab bar always visible.
+/// The calendar lives inside Elenco ("In programma", events, iPhone calendar).
+/// This view also listens to the position to mark the visited places.
 struct RootView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
@@ -13,8 +13,7 @@ struct RootView: View {
     @Environment(PhoneCalendar.self) private var phone
 
     @State private var navigation = AppNavigation()
-    @State private var visitToast: ToastMessage?
-    @State private var toastTask: Task<Void, Never>?
+    @State private var visitToast = ToastPresenter()
 
     var body: some View {
         TabView(selection: $navigation.tab) {
@@ -37,13 +36,7 @@ struct RootView: View {
         .environment(navigation)
         .tabBarAlwaysVisible()
         .tint(Theme.accent)
-        .overlay(alignment: .top) {
-            if let visitToast {
-                ToastView(message: visitToast)
-                    .padding(.top, 8)
-                    .transition(.move(edge: .top).combined(with: .opacity))
-            }
-        }
+        .toast(visitToast, edge: .top)
         .onAppear {
             location.start()
             syncPhoneCalendar()
@@ -58,41 +51,31 @@ struct RootView: View {
             default: break
             }
         }
-        // Permesso appena dato (qui o nelle Impostazioni): recupera le uscite rimaste solo nell'app.
+        // Permission just granted (here or in Settings): bring over the outings that are only in the app.
         .onChange(of: phone.hasAccess) { _, granted in
             if granted { syncPhoneCalendar() }
         }
-        // Siri o Comandi rapidi ("Dammi un giro vicino a me"): si va alla Home, dove Pulcì prepara il giro.
+        // Siri or Shortcuts ("Dammi un giro vicino a me"): go to Discover, where Pulcì prepares the tour.
         .onChange(of: IntentRouter.shared.request, initial: true) { _, request in
             guard request != nil else { return }
             navigation.homePath.removeAll()
-            navigation.show(.home)
+            navigation.tab = .home
         }
         .onChange(of: location.lastLocation) { _, newLocation in
             guard let newLocation else { return }
             let newVisits = VisitTracker.register(newLocation, places: store.places, context: context)
             if let place = newVisits.first {
-                showToast(ToastMessage(icon: "checkmark.seal.fill", iconColor: Theme.accent, text: String(localized: "Sei a \(place.title)! Segnato come visitato")))
+                visitToast.show(
+                    ToastMessage(icon: "checkmark.seal.fill", iconColor: Theme.accent, text: String(localized: "Sei a \(place.title)! Segnato come visitato")),
+                    for: .seconds(3.5)
+                )
             }
         }
     }
 
+    /// Copies to the iPhone calendar the outings that never got there.
     private func syncPhoneCalendar() {
         CalendarActions.syncAll(context: context, places: store, events: eventStore, phone: phone, onlyMissing: true)
-    }
-
-    private func showToast(_ message: ToastMessage) {
-        toastTask?.cancel()
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
-            visitToast = message
-        }
-        toastTask = Task { @MainActor in
-            try? await Task.sleep(for: .seconds(3.5))
-            guard !Task.isCancelled else { return }
-            withAnimation(.easeOut(duration: 0.25)) {
-                visitToast = nil
-            }
-        }
     }
 }
 

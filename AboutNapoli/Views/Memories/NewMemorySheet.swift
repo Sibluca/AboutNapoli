@@ -3,9 +3,9 @@ import SwiftData
 import PhotosUI
 import CoreLocation
 
-/// "Nuovo ricordo": mentre le foto vengono copiate nell'app scegli dove e quando.
-/// Il posto è già proposto (dalla posizione dello scatto, dalle visite o dal calendario di quel giorno),
-/// e il giorno è quello dello scatto. Se annulli, le copie vengono cancellate.
+/// "Nuovo ricordo": while the photos are copied into the app, choose where and when.
+/// The place is already proposed (from where the photos were shot, from the visits or from that day's calendar)
+/// and the day is the day they were shot. If you cancel, the copies are deleted.
 struct NewMemorySheet: View {
     let session: MemoryImportSession
     var onSaved: ((MemoryAlbumKey, Int) -> Void)?
@@ -16,6 +16,7 @@ struct NewMemorySheet: View {
     @Query private var visits: [VisitedPlace]
     @Query private var saved: [SavedPlace]
 
+    /// The state of each chosen photo while it is copied.
     private enum Slot: Hashable {
         case loading
         case done(MemoryFiles.Imported)
@@ -41,8 +42,9 @@ struct NewMemorySheet: View {
         _useOwnDates = State(initialValue: session.preset.day == nil)
     }
 
-    // MARK: - Dati
+    // MARK: - Data
 
+    /// The photos copied so far.
     private var imports: [MemoryFiles.Imported] {
         slots.compactMap { slot in
             if case .done(let item) = slot { return item }
@@ -53,7 +55,7 @@ struct NewMemorySheet: View {
     private var isLoading: Bool { slots.contains(.loading) }
     private var failedCount: Int { slots.filter { $0 == .failed }.count }
 
-    /// I giorni in cui sono state scattate le foto.
+    /// The days the photos were shot on.
     private var shotDays: [Date] {
         Set(imports.compactMap(\.takenAt).map { Calendar.current.startOfDay(for: $0) }).sorted()
     }
@@ -61,6 +63,7 @@ struct NewMemorySheet: View {
     private var spansDays: Bool { shotDays.count > 1 }
     private var keepsOwnDates: Bool { spansDays && useOwnDates }
 
+    /// The places proposed for these photos.
     private var suggestions: [MemorySuggestion] {
         MemorySuggester.suggestions(
             coordinate: imports.lazy.compactMap(\.coordinate).first,
@@ -71,7 +74,7 @@ struct NewMemorySheet: View {
         )
     }
 
-    /// Perché è proposto quel posto, finché la persona non ne sceglie un altro.
+    /// Why that place is proposed, until the person picks another one.
     private var suggestionReason: String? {
         guard !subjectChosen, let first = suggestions.first, first.subject == subject else { return nil }
         return first.reason
@@ -115,7 +118,7 @@ struct NewMemorySheet: View {
                                 displayedComponents: .date
                             )
                             .tint(Theme.accent)
-                            .environment(\.locale, Locale(identifier: "it_IT"))
+                            .environment(\.locale, AppLanguage.locale)
                         }
                     } header: {
                         Text(String(localized: "Quando"))
@@ -141,11 +144,12 @@ struct NewMemorySheet: View {
         }
         .task { await load() }
         .onDisappear {
-            // Chiuso senza salvare (anche trascinando il foglio): via le copie.
+            // Closed without saving (also by dragging the sheet down): delete the copies.
             if !didSave { MemoryActions.discard(imports) }
         }
     }
 
+    /// One square per photo: loading, copied or failed.
     private var photoStrip: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) {
@@ -163,6 +167,7 @@ struct NewMemorySheet: View {
         .accessibilityLabel(isLoading ? String(localized: "Sto copiando le foto") : String(localized: "\(imports.count) foto"))
     }
 
+    /// One photo square: spinner, photo or warning.
     @ViewBuilder
     private func slotView(_ slot: Slot) -> some View {
         switch slot {
@@ -182,6 +187,7 @@ struct NewMemorySheet: View {
         }
     }
 
+    /// "Sto copiando le 3 foto…", the failures, or the number of photos.
     private var stripFooter: String {
         let total = session.items.count
         if isLoading {
@@ -192,9 +198,10 @@ struct NewMemorySheet: View {
                 ? String(localized: "Una foto non si è potuta aprire: le altre ci sono.")
                 : String(localized: "\(failedCount) foto non si sono potute aprire: le altre ci sono.")
         }
-        return imports.count == 1 ? String(localized: "1 foto") : String(localized: "\(imports.count) foto")
+        return PhotoMemory.countLabel(imports.count)
     }
 
+    /// The privacy note, plus how the days are used when the photos span several.
     private var whenFooter: String {
         let privacy = String(localized: "Le foto vengono copiate in About Napoli e restano solo su questo iPhone. Gli originali restano in Foto.")
         if keepsOwnDates {
@@ -203,15 +210,16 @@ struct NewMemorySheet: View {
         return privacy
     }
 
-    // MARK: - Azioni
+    // MARK: - Actions
 
+    /// Copies the photos one by one, updating the strip and the proposals as they arrive.
     private func load() async {
         for (index, item) in session.items.enumerated() {
             var result: Slot = .failed
             if let data = try? await item.loadTransferable(type: Data.self),
                let imported = try? await Task.detached(priority: .userInitiated, operation: { try MemoryFiles.importPhoto(data) }).value {
                 if Task.isCancelled {
-                    // Il foglio è stato chiuso mentre copiava.
+                    // The sheet was closed while copying.
                     MemoryFiles.delete(imported.fileName)
                     return
                 }
@@ -223,7 +231,7 @@ struct NewMemorySheet: View {
         }
     }
 
-    /// Finché la persona non sceglie, giorno e posto seguono le foto.
+    /// Until the person chooses, day and place follow the photos.
     private func applyDefaults() {
         if !dayChosen, let first = shotDays.first {
             day = first
@@ -233,6 +241,7 @@ struct NewMemorySheet: View {
         }
     }
 
+    /// Saves the memory and tells who opened the sheet.
     private func save() {
         let items = imports
         guard !items.isEmpty else { return }

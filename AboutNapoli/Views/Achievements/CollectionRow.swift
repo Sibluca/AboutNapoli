@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Una collezione nei Traguardi ("10 panorami", "Tutti i misteri"…): cerchio con il simbolo,
-/// che si riempie con le visite, e sempre il conto "4/10", anche quando è completa.
+/// A collection in the Achievements ("10 panorami", "Tutti i misteri"…): a circle with the symbol
+/// that fills with the visits, and always the count "4/10", even when it is complete.
 struct CollectionRow: View {
     let badge: Badge
 

@@ -1,10 +1,10 @@
 import SwiftUI
 import SwiftData
 
-/// "Eventi in arrivo" nell'Elenco: gli appuntamenti a giorno e ora fissi (Resources/events.json) non ancora
-/// in programma, con "Aggiungi". Quelli aggiunti stanno in "In programma"; la sezione si vede solo se ne resta qualcuno.
+/// "Eventi in arrivo" in Elenco: the events at a fixed day and time (Resources/events.json) not yet
+/// scheduled, with "Aggiungi". The added ones are in "In programma"; the section shows only while some are left.
 struct CityEventsSection: View {
-    /// Chiamata quando un evento viene aggiunto (per il toast).
+    /// Called when an event is added (for the toast).
     var onAdded: (Date) -> Void
 
     @Environment(\.modelContext) private var context
@@ -14,7 +14,7 @@ struct CityEventsSection: View {
     @Query private var scheduledEvents: [ScheduledEvent]
 
     @State private var showsAll = false
-    /// Quanti eventi si vedono prima di "Mostra tutti".
+    /// How many events are shown before "Mostra tutti".
     private static let previewCount = 3
 
     var body: some View {
@@ -24,13 +24,7 @@ struct CityEventsSection: View {
             let isLong = upcoming.count > Self.previewCount + 1
             let visible = isLong && !showsAll ? Array(upcoming.prefix(Self.previewCount)) : upcoming
             VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .firstTextBaseline) {
-                    DetailSectionTitle(text: String(localized: "Eventi in arrivo"))
-                    Spacer()
-                    Text("\(upcoming.count)")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
+                DetailSectionTitle(text: String(localized: "Eventi in arrivo"), detail: "\(upcoming.count)")
 
                 VStack(spacing: 0) {
                     ForEach(visible) { event in
@@ -47,32 +41,26 @@ struct CityEventsSection: View {
                     }
                     if isLong {
                         Divider()
-                        Button {
-                            withAnimation(.snappy(duration: 0.3)) { showsAll.toggle() }
-                        } label: {
-                            Text(showsAll ? String(localized: "Mostra meno") : String(localized: "Mostra tutti i \(upcoming.count)"))
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(Theme.accent)
-                                .frame(maxWidth: .infinity, minHeight: 48)
-                                .contentShape(Rectangle())
+                        ShowMoreButton(isExpanded: showsAll, title: String(localized: "Mostra tutti i \(upcoming.count)")) {
+                            showsAll.toggle()
                         }
-                        .buttonStyle(.plain)
                     }
                 }
                 .padding(.horizontal, 14)
-                .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+                .cardBackground()
             }
         }
     }
 
+    /// Adds the event to the calendars and shows the toast.
     private func add(_ event: CityEvent) async {
         await CalendarActions.add(event, context: context, places: store, phone: phone)
         onAdded(event.start)
     }
 }
 
-/// L'interruttore "Calendario dell'iPhone" in fondo all'Elenco: le uscite compaiono anche nel calendario
-/// «About Napoli» dell'iPhone. Se manca il permesso, "Apri Impostazioni".
+/// The "Calendario dell'iPhone" switch at the bottom of Elenco: the outings also appear in the iPhone's
+/// «About Napoli» calendar. Without permission, "Apri Impostazioni".
 struct PhoneCalendarSection: View {
     @Environment(\.modelContext) private var context
     @Environment(\.openURL) private var openURL
@@ -99,14 +87,14 @@ struct PhoneCalendarSection: View {
                 if phone.isSyncOn && phone.needsSettings {
                     Divider()
                     Button(String(localized: "Apri Impostazioni")) {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                        openURL.openSettings()
                     }
                     .tint(Theme.accent)
                     .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                 }
             }
             .padding(.horizontal, 14)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
 
             Text(footer)
                 .font(.footnote)
@@ -116,6 +104,7 @@ struct PhoneCalendarSection: View {
         }
     }
 
+    /// What the switch does in the current state.
     private var footer: String {
         guard phone.isSyncOn else {
             return String(localized: "Le uscite restano solo nell'app. Quelle già aggiunte all'iPhone restano lì.")
@@ -129,6 +118,7 @@ struct PhoneCalendarSection: View {
         return String(localized: "Per vedere le uscite sull'iPhone consenti l'accesso completo ai calendari nelle Impostazioni di About Napoli.")
     }
 
+    /// When syncing is turned on: asks for permission if needed and copies every outing to the iPhone.
     private func enableSync() async {
         if await phone.prepare() {
             CalendarActions.syncAll(context: context, places: store, events: eventStore, phone: phone)
@@ -148,15 +138,15 @@ struct PhoneCalendarSection: View {
     .previewEnvironment()
 }
 
-/// "Lingua dell'app" in fondo all'Elenco: apre la pagina di About Napoli nelle Impostazioni dell'iPhone,
-/// dove si sceglie Italiano o English (come per tutte le app). L'app segue anche la lingua dell'iPhone.
+/// "Lingua dell'app" at the bottom of Elenco: opens About Napoli's page in the iPhone's Settings,
+/// where Italiano or English is chosen (as for every app). The app also follows the iPhone's language.
 struct AppLanguageSection: View {
     @Environment(\.openURL) private var openURL
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Button {
-                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                openURL.openSettings()
             } label: {
                 HStack(spacing: 12) {
                     Label("Lingua dell'app", systemImage: "globe")
@@ -174,7 +164,7 @@ struct AppLanguageSection: View {
             .buttonStyle(.plain)
             .accessibilityHint(Text("Apre le Impostazioni di About Napoli, dove puoi scegliere la lingua"))
             .padding(.horizontal, 14)
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
 
             Text("Si sceglie in Impostazioni > App > About Napoli > Lingua. La voce compare se sull'iPhone ci sono almeno due lingue (Generali > Lingua e zona); altrimenti l'app segue la lingua dell'iPhone.")
                 .font(.footnote)

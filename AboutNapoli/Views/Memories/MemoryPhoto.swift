@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// La miniatura di una foto ricordo: riempie lo spazio che le dai, con un fondo grigio mentre carica.
+/// The thumbnail of a memory photo: it fills the space it is given, with a grey background while loading.
 struct MemoryPhoto: View {
     let fileName: String
     @State private var image: UIImage?
@@ -30,7 +30,7 @@ struct MemoryPhoto: View {
     }
 }
 
-/// Copertina di un ricordo: una foto, due affiancate, o una grande e due piccole.
+/// The cover of a memory: one photo, two side by side, or one large and two small.
 struct MemoryMosaic: View {
     let memories: [PhotoMemory]
     var spacing: CGFloat = 2
@@ -68,7 +68,7 @@ struct MemoryMosaic: View {
     }
 }
 
-/// Riga "dove": un posto con la sua miniatura, un itinerario o "In giro per Napoli".
+/// The "where" row: a place with its thumbnail, a tour or "In giro per Napoli".
 struct MemorySubjectRow: View {
     let subject: MemorySubject
     var detail: String? = nil
@@ -92,6 +92,7 @@ struct MemorySubjectRow: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// The place's thumbnail, or a symbol for tours and the city.
     @ViewBuilder
     private var icon: some View {
         switch subject {
@@ -108,6 +109,7 @@ struct MemorySubjectRow: View {
         }
     }
 
+    /// A symbol on a rounded square, the size of a thumbnail.
     private func symbol(_ name: String, color: Color, background: Color) -> some View {
         Image(systemName: name)
             .font(.body.weight(.semibold))

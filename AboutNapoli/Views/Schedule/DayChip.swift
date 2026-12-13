@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Chip del giorno: nero se selezionato, grigio altrimenti.
+/// A day chip: dark when selected, lavender otherwise.
 struct DayChip: View {
     let title: String
     let isSelected: Bool

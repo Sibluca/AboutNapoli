@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// Stili nativi delle versioni recenti di iOS, con un ripiego per iOS 17.
+/// Native styles of recent iOS versions, with a fallback for iOS 17.
 extension View {
-    /// Liquid Glass su iOS 26 e successivi, materiale di sistema prima.
-    /// Solo per controlli che galleggiano sopra contenuti (immagini, mappe).
+    /// Liquid Glass on iOS 26 and later, system material before.
+    /// Only for controls that float over content (pictures, maps).
     @ViewBuilder
     func glassSurface<S: Shape>(in shape: S, interactive: Bool = false) -> some View {
         if #available(iOS 26, *) {
@@ -13,7 +13,7 @@ extension View {
         }
     }
 
-    /// Punto di partenza della transizione "zoom" (iOS 18 e successivi).
+    /// Where a "zoom" transition starts (iOS 18 and later).
     @ViewBuilder
     func zoomTransitionSource(id: some Hashable, in namespace: Namespace.ID) -> some View {
         if #available(iOS 18, *) {
@@ -23,7 +23,7 @@ extension View {
         }
     }
 
-    /// Pagina che si apre con uno zoom dal suo punto di partenza (iOS 18 e successivi).
+    /// A page that opens by zooming out of its source (iOS 18 and later).
     @ViewBuilder
     func zoomTransition(sourceID: some Hashable, in namespace: Namespace.ID) -> some View {
         if #available(iOS 18, *) {
@@ -33,7 +33,7 @@ extension View {
         }
     }
 
-    /// Pulsante principale di una schermata: vetro in evidenza su iOS 26, pieno prima.
+    /// The main button of a screen: prominent glass on iOS 26, filled before.
     @ViewBuilder
     func prominentActionStyle() -> some View {
         if #available(iOS 26, *) {
@@ -43,8 +43,8 @@ extension View {
         }
     }
 
-    /// Sfumatura sotto la barra in alto quando il contenuto ci scorre sotto (iOS 26 e successivi;
-    /// prima la barra di sistema mette già il suo sfondo).
+    /// A soft fade under the top bar when content scrolls beneath it (iOS 26 and later;
+    /// before that the system bar already draws its own background).
     @ViewBuilder
     func softTopScrollEdge() -> some View {
         if #available(iOS 26, *) {
@@ -54,8 +54,8 @@ extension View {
         }
     }
 
-    /// Dice se la pagina è stata scorsa oltre `offset` punti (iOS 18 e successivi), per esempio
-    /// per mostrare il titolo nella barra quando quello grande esce dallo schermo.
+    /// Reports whether the page has scrolled past `offset` points (iOS 18 and later), for example
+    /// to show the title in the bar once the large one has left the screen.
     @ViewBuilder
     func onScrolledPast(_ offset: CGFloat, perform action: @escaping (Bool) -> Void) -> some View {
         if #available(iOS 18, *) {
@@ -69,7 +69,7 @@ extension View {
         }
     }
 
-    /// La tab bar resta sempre visibile, anche scorrendo.
+    /// Keeps the tab bar visible, even while scrolling.
     @ViewBuilder
     func tabBarAlwaysVisible() -> some View {
         if #available(iOS 26, *) {
@@ -80,7 +80,14 @@ extension View {
     }
 }
 
-/// Leggero rimpicciolimento alla pressione, per superfici grandi che fanno da pulsante.
+extension OpenURLAction {
+    /// Opens the app's page in the Settings app (permissions and language).
+    func openSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { self(url) }
+    }
+}
+
+/// A slight shrink while pressed, for large surfaces that act as buttons.
 struct PressableStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label

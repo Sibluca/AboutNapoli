@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// "Dove": i posti suggeriti, i tuoi itinerari, "In giro per Napoli" e tutti i posti, con la ricerca.
+/// "Dove": the suggested places, your tours, "In giro per Napoli" and all the places, with search.
 struct MemorySubjectPicker: View {
     @Binding var selection: MemorySubject
     let suggestions: [MemorySuggestion]
@@ -13,17 +13,17 @@ struct MemorySubjectPicker: View {
     @State private var query = ""
     @StoredItineraryPreferences private var itineraryPreferences
 
-    /// Gli itinerari di Pulcì con i tuoi salvati, per zona.
+    /// Pulcì's tours with your saved places, by zone.
     private var itineraries: [Zone: Itinerary] {
         let savedPlaces = saved.compactMap { store.place(id: $0.placeID) }
-        // Una zona può avere più giri: per le foto basta il primo.
+        // A zone can have several tours: for the photos the first one is enough.
         return Dictionary(
             ItineraryPlanner.itineraries(for: savedPlaces, preferences: itineraryPreferences).map { ($0.zone, $0) },
             uniquingKeysWith: { first, _ in first }
         )
     }
 
-    /// Gli itinerari dei tuoi salvati, più quelli che hanno già delle foto.
+    /// The tours of your saved places, plus those that already have photos.
     private var itineraryZones: [Zone] {
         var zones = Set(itineraries.keys)
         memories.compactMap { $0.itineraryZone.flatMap(Zone.init(rawValue:)) }.forEach { zones.insert($0) }
@@ -31,10 +31,12 @@ struct MemorySubjectPicker: View {
         return zones.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
     }
 
+    /// All the places in alphabetical order.
     private var allPlaces: [Place] {
         store.places.sorted { $0.title.localizedCompare($1.title) == .orderedAscending }
     }
 
+    /// The places whose name or zone contains the search text.
     private var results: [Place] {
         let text = query.trimmingCharacters(in: .whitespaces)
         guard !text.isEmpty else { return [] }
@@ -88,6 +90,7 @@ struct MemorySubjectPicker: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    /// A selectable row, with the check mark on the current choice.
     private func row(_ subject: MemorySubject, detail: String?) -> some View {
         Button {
             selection = subject

@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// "Prossimi appuntamenti" nella scheda del posto: eventi con giorno e ora fissi che si svolgono qui
-/// (visite guidate, aperture speciali…). Si aggiungono al calendario con un tocco. Compare solo se ce ne sono.
+/// "Prossimi appuntamenti" on the place's page: events at a fixed day and time held here
+/// (guided tours, special openings…). One tap adds them to the calendar. Shown only when there are some.
 struct PlaceEventsSection: View {
     let place: Place
 
@@ -31,7 +31,7 @@ struct PlaceEventsSection: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 4)
-                .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+                .cardBackground()
             }
         }
     }

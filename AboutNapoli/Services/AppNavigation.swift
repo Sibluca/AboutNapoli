@@ -1,37 +1,37 @@
 import SwiftUI
 import Observation
 
-/// Le schede della tab bar.
+/// The tabs of the tab bar.
 enum AppTab: Hashable {
-    /// Discover: Pulcì che chiede il 5.
+    /// Discover: Pulcì asking for a high five.
     case home
-    /// Elenco: uscite in programma, giri di Pulcì, salvati, eventi, calendario dell'iPhone.
+    /// Elenco: Pulcì's tours, saved places, outings, events, iPhone calendar.
     case list
     case map, memories
 }
 
-/// Le pagine che si aprono dentro una scheda.
+/// The pages that open inside a tab.
 enum AppRoute: Hashable {
-    /// Scopri, a partire da un posto se indicato (altrimenti dai posti di oggi).
-    case discover(startPlaceID: String?)
-    /// La scheda di un posto.
+    /// Scopri, starting from today's places.
+    case discover
+    /// A place's detail page.
     case place(id: String)
-    /// Traguardi: serie, badge, posti scoperti.
+    /// Achievements: streak, collections, discovered places.
     case achievements
-    /// Le foto di un ricordo: un posto in un giorno, o tutte le foto di un posto.
+    /// The photos of a memory: one place on one day, or all the photos of a place.
     case memories(MemoryAlbumKey)
 }
 
-/// Da dove parte una transizione "zoom".
+/// Where a "zoom" transition starts.
 enum ZoomSource: Hashable {
-    /// La mano di Pulcì in Home: batti il 5 e Scopri si apre da lì.
+    /// Pulcì's hand in Discover: give the high five and Scopri opens from there.
     case today
-    /// La foto di un posto (card di Scopri).
+    /// A place's picture (Scopri card, map callout).
     case place(String)
 }
 
-/// Scheda attiva e pagine aperte in ogni scheda. Permette, per esempio, a "Vedi" di un toast
-/// di portarti nella scheda Mappa, o a una card di aprire la scheda del posto.
+/// The selected tab and the pages open in each tab. Lets, for example, the "Vedi" button of a toast
+/// switch tab, or a card open a place's detail page.
 @Observable
 final class AppNavigation {
     var tab: AppTab = .home
@@ -40,7 +40,7 @@ final class AppNavigation {
     var listPath: [AppRoute] = []
     var memoriesPath: [AppRoute] = []
 
-    /// Apre una pagina nella scheda attiva.
+    /// Opens a page in the selected tab.
     func push(_ route: AppRoute) {
         switch tab {
         case .home: homePath.append(route)
@@ -50,26 +50,22 @@ final class AppNavigation {
         }
     }
 
-    /// Passa a un'altra scheda.
-    func show(_ tab: AppTab) {
-        self.tab = tab
-    }
-
-    /// Apre Scopri da qualunque scheda: si passa alla Home e si apre la pagina degli swipe.
+    /// Opens Scopri from any tab: switches to Discover and opens the swipe page.
     func openDiscover() {
-        homePath = [.discover(startPlaceID: nil)]
+        homePath = [.discover]
         tab = .home
     }
 }
 
-// MARK: - Namespace dello zoom
+// MARK: - Zoom namespace
 
+/// The environment key of `zoomNamespace`.
 private struct ZoomNamespaceKey: EnvironmentKey {
     static let defaultValue: Namespace.ID? = nil
 }
 
 extension EnvironmentValues {
-    /// Il namespace delle transizioni "zoom" della scheda in cui ci si trova.
+    /// The namespace of the "zoom" transitions of the current tab.
     var zoomNamespace: Namespace.ID? {
         get { self[ZoomNamespaceKey.self] }
         set { self[ZoomNamespaceKey.self] = newValue }
@@ -77,12 +73,12 @@ extension EnvironmentValues {
 }
 
 extension View {
-    /// Registra le pagine dell'app su una pila di navigazione, con le transizioni "zoom".
+    /// Registers the app's pages on a navigation stack, with the "zoom" transitions.
     func appDestinations(zoom namespace: Namespace.ID) -> some View {
         modifier(AppDestinations(namespace: namespace))
     }
 
-    /// Origine di uno zoom, se la scheda ne ha uno.
+    /// The source of a zoom, when the tab has a namespace.
     @ViewBuilder
     func zoomSource(_ source: ZoomSource, in namespace: Namespace.ID?) -> some View {
         if let namespace {
@@ -93,6 +89,7 @@ extension View {
     }
 }
 
+/// Maps every `AppRoute` to its page.
 private struct AppDestinations: ViewModifier {
     let namespace: Namespace.ID
     @Environment(PlaceStore.self) private var store
@@ -106,11 +103,12 @@ private struct AppDestinations: ViewModifier {
             }
     }
 
+    /// The page of each route.
     @ViewBuilder
     private func destination(for route: AppRoute) -> some View {
         switch route {
-        case .discover(let startPlaceID):
-            DiscoverView(startPlaceID: startPlaceID)
+        case .discover:
+            DiscoverView()
                 .zoomTransition(sourceID: ZoomSource.today, in: namespace)
         case .place(let id):
             if let place = store.place(id: id) {

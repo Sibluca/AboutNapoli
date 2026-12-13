@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Mostra un'immagine degli asset; se non c'è ancora, usa un SF Symbol al suo posto.
+/// An image from the asset catalog; while it is not there, an SF Symbol in its place.
 struct AssetImage: View {
     let name: String
     let fallbackSymbol: String

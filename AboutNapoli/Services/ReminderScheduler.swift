@@ -1,18 +1,13 @@
 import Foundation
 import UserNotifications
 
-/// Programma il promemoria locale "il giorno prima".
+/// Schedules the local "day before" reminder.
 enum ReminderScheduler {
-    /// Ora del promemoria la sera prima.
+    /// Hour of the reminder the evening before.
     static let eveningHour = 18
 
-    /// Chiede il permesso (solo la prima volta) e programma la notifica.
-    /// Restituisce l'identificativo della notifica, o `nil` se non è stata programmata.
-    static func scheduleReminder(for place: Place, visitDate: Date, now: Date = .now) async -> String? {
-        await scheduleReminder(title: place.title, key: place.id, visitDate: visitDate, now: now)
-    }
-
-    /// Promemoria per qualsiasi uscita (posto o evento).
+    /// Asks for permission (only the first time) and schedules the notification for an outing (place or event).
+    /// Returns the notification's identifier, or `nil` when nothing was scheduled.
     static func scheduleReminder(title: String, key: String, visitDate: Date, now: Date = .now) async -> String? {
         let center = UNUserNotificationCenter.current()
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound])) ?? false
@@ -40,7 +35,7 @@ enum ReminderScheduler {
         }
     }
 
-    /// Il giorno prima alle 18:00; se è già passato, 2 ore prima della visita.
+    /// The day before at 18:00; if that has passed, 2 hours before the visit.
     static func reminderDate(for visit: Date, now: Date = .now) -> Date? {
         let calendar = Calendar.current
         if let dayBefore = calendar.date(byAdding: .day, value: -1, to: visit),
@@ -54,6 +49,7 @@ enum ReminderScheduler {
         return nil
     }
 
+    /// Cancels a pending reminder.
     static func cancel(_ identifier: String?) {
         guard let identifier else { return }
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])

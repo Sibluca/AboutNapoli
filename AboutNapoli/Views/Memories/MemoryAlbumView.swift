@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// Le foto di un ricordo, in griglia come in Foto. Toccandone una si apre a tutto schermo.
-/// Se il ricordo è di un posto, in cima c'è il collegamento alla sua scheda.
+/// The photos of a memory, in a grid as in Photos. Tapping one opens it full screen.
+/// When the memory is of a place, a link to its page sits at the top.
 struct MemoryAlbumView: View {
     let key: MemoryAlbumKey
 
@@ -18,21 +18,25 @@ struct MemoryAlbumView: View {
     @State private var pendingDelete: PhotoMemory?
     @State private var confirmsDeleteAll = false
 
+    /// Which photo the full-screen viewer opens on.
     struct ViewerStart: Identifiable {
         let id: UUID
     }
 
+    /// The photos of this memory, in shot order.
     private var memories: [PhotoMemory] { all.filter(key.contains) }
     private var title: String { key.subject.title(in: store) }
 
+    /// The photos by day, the latest day first.
     private var daySections: [(day: Date, memories: [PhotoMemory])] {
         Dictionary(grouping: memories, by: \.day)
             .map { (day: $0.key, memories: $0.value) }
             .sorted { $0.day > $1.day }
     }
 
+    /// "sabato 5 dicembre · 3 foto", or "8 foto in 3 giorni" for a place.
     private var summary: String {
-        let count = memories.count == 1 ? String(localized: "1 foto") : String(localized: "\(memories.count) foto")
+        let count = PhotoMemory.countLabel(memories.count)
         if let day = key.day { return "\(DateFormatting.longDay(day)) · \(count)" }
         let days = daySections.count
         return days == 1 ? count : String(localized: "\(count) in \(days) giorni")
@@ -67,11 +71,11 @@ struct MemoryAlbumView: View {
                 ContentUnavailableView(String(localized: "Nessuna foto"), systemImage: "photo", description: Text("Le foto di questo ricordo non ci sono più."))
             }
         }
-        // Come nella scheda del posto: barra vuota e nome intero nella pagina (i nomi lunghi non entrano nel titolo grande).
+        // As on the place's page: an empty bar and the full name in the page (long names do not fit the large title).
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: memories.isEmpty) { _, empty in
-            // Ricordo svuotato (eliminato o spostato): si torna indietro, a meno che sia aperta una foto.
+            // Memory emptied (deleted or moved): go back, unless a photo is open.
             if empty && viewerStart == nil { dismiss() }
         }
         .onChange(of: viewerStart == nil) { _, closed in
@@ -130,8 +134,9 @@ struct MemoryAlbumView: View {
         }
     }
 
-    // MARK: - Parti
+    // MARK: - Parts
 
+    /// Title, summary and, for a place, the link to its page.
     @ViewBuilder
     private var header: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -156,12 +161,10 @@ struct MemoryAlbumView: View {
                                 .foregroundStyle(.secondary)
                         }
                         Spacer(minLength: 8)
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.tertiary)
+                        DisclosureChevron()
                     }
                     .padding(12)
-                    .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
+                    .cardBackground(cornerRadius: Theme.Radius.control)
                     .contentShape(RoundedRectangle(cornerRadius: Theme.Radius.control, style: .continuous))
                 }
                 .buttonStyle(.plain)
@@ -169,6 +172,7 @@ struct MemoryAlbumView: View {
         }
     }
 
+    /// Three square photos per row; each opens full screen and has a context menu.
     private func grid(_ items: [PhotoMemory]) -> some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 3), spacing: 2) {
             ForEach(Array(items.enumerated()), id: \.element.id) { index, memory in

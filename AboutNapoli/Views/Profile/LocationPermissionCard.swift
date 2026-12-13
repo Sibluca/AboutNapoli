@@ -1,10 +1,8 @@
 import SwiftUI
-import UIKit
 
-/// Spiega il rilevamento delle visite e chiede il permesso della posizione.
+/// Explains how visits are detected and asks for the location permission.
 struct LocationPermissionCard: View {
     @Environment(LocationService.self) private var location
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -23,34 +21,28 @@ struct LocationPermissionCard: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 if !location.isAuthorized {
-                    Button(location.isDenied ? String(localized: "Apri Impostazioni") : String(localized: "Attiva la posizione")) {
-                        if location.isDenied {
-                            if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                        } else {
-                            location.requestPermission()
-                        }
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.accent)
-                    .frame(minHeight: 44)
+                    LocationPermissionButton()
                 }
             }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .cardBackground()
     }
 
+    /// The symbol of the current state.
     private var icon: String {
         location.isAuthorized ? "location.fill" : "location.slash"
     }
 
+    /// "Rilevamento visite attivo", "Posizione disattivata" or the invitation.
     private var title: String {
         if location.isAuthorized { return String(localized: "Rilevamento visite attivo") }
         if location.isDenied { return String(localized: "Posizione disattivata") }
         return String(localized: "Segna i posti in automatico")
     }
 
+    /// What the location is used for, in the current state.
     private var message: String {
         if location.isAuthorized {
             return String(localized: "Quando sei in uno dei posti di About Napoli, lo segno come visitato. La posizione si usa solo mentre l'app è aperta.")
@@ -59,6 +51,21 @@ struct LocationPermissionCard: View {
             return String(localized: "Per segnare le visite e sbloccare i badge, consenti la posizione nelle Impostazioni.")
         }
         return String(localized: "Con il tuo permesso uso la posizione, solo mentre l'app è aperta, per capire quando sei davvero in un posto.")
+    }
+}
+
+/// "Attiva la posizione", or "Apri Impostazioni" once the permission has been denied.
+struct LocationPermissionButton: View {
+    @Environment(LocationService.self) private var location
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        Button(location.isDenied ? String(localized: "Apri Impostazioni") : String(localized: "Attiva la posizione")) {
+            if location.isDenied { openURL.openSettings() } else { location.requestPermission() }
+        }
+        .font(.subheadline.weight(.semibold))
+        .foregroundStyle(Theme.accent)
+        .frame(minHeight: 44)
     }
 }
 

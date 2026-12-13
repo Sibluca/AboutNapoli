@@ -972,16 +972,6 @@
         }
       }
     },
-    "Cambia data": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change date"
-          }
-        }
-      }
-    },
     "Cambia i filtri": {
       "localizations": {
         "en": {
@@ -1218,16 +1208,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "How do you get around?"
-          }
-        }
-      }
-    },
-    "Con i mezzi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "By public transport"
           }
         }
       }
@@ -2018,16 +1998,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "The reminder arrives the day before."
-          }
-        }
-      }
-    },
-    "In auto": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "By car"
           }
         }
       }
@@ -4992,6 +4962,16 @@
         }
       }
     },
+    "fatta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "done"
+          }
+        }
+      }
+    },
     "fatto": {
       "localizations": {
         "en": {
@@ -5172,6 +5152,16 @@
         }
       }
     },
+    "salvato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "saved"
+          }
+        }
+      }
+    },
     "sul Vesuvio": {
       "localizations": {
         "en": {
@@ -5238,6 +5228,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "near you"
+          }
+        }
+      }
+    },
+    "visitato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "visited"
           }
         }
       }

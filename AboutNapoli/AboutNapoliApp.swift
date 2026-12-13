@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 
+/// The app: the shared stores in the environment and the SwiftData database.
 @main
 struct AboutNapoliApp: App {
     @State private var placeStore = PlaceStore()

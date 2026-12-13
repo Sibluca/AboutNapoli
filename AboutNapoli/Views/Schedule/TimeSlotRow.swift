@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Riga "◉ Pomeriggio      15:00" con bordo pervinca (la tinta) se selezionata.
+/// The "◉ Pomeriggio      15:00" row, with a periwinkle border (the tint) when selected.
 struct TimeSlotRow: View {
     let slot: TimeSlot
     let isSelected: Bool
@@ -10,7 +10,7 @@ struct TimeSlotRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        // Con i caratteri per l'accessibilità l'ora va sotto il nome della fascia.
+        // With accessibility text sizes the time goes under the slot's name.
         let large = typeSize.isAccessibilitySize
         let text = large
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))

@@ -5,20 +5,21 @@ import Observation
 import UIKit
 import SwiftUI
 
-/// Il calendario dell'iPhone. Le uscite dell'app finiscono nel calendario «About Napoli»
-/// (creato la prima volta) e si aggiornano o spariscono quando le sposti o le togli nell'app.
-/// Serve l'accesso completo ai calendari: iOS lo chiede alla prima uscita aggiunta.
+/// The iPhone calendar. The app's outings go into the «About Napoli» calendar
+/// (created the first time) and are updated or removed when you move or remove them in the app.
+/// It needs full access to calendars: iOS asks for it with the first outing added.
 @MainActor
 @Observable
 final class PhoneCalendar {
     private let store = EKEventStore()
     private(set) var status: EKAuthorizationStatus
 
-    /// La persona vuole le uscite anche sull'iPhone. Si spegne in fondo all'Elenco.
+    /// The person wants the outings on the iPhone too. Switched off at the bottom of Elenco.
     var isSyncOn: Bool {
         didSet { UserDefaults.standard.set(isSyncOn, forKey: Keys.sync) }
     }
 
+    /// `UserDefaults` keys.
     private enum Keys {
         static let sync = "phoneCalendarSync"
         static let calendarID = "phoneCalendarID"
@@ -31,16 +32,17 @@ final class PhoneCalendar {
 
     var hasAccess: Bool { status == .fullAccess }
     var canAsk: Bool { status == .notDetermined }
-    /// Negato, limitato o solo scrittura: serve passare dalle Impostazioni.
+    /// Denied, restricted or write-only: the person has to go through Settings.
     var needsSettings: Bool { !hasAccess && !canAsk }
-    /// Si sincronizza adesso: interruttore acceso e permesso dato.
+    /// Syncing right now: switch on and permission given.
     var isActive: Bool { isSyncOn && hasAccess }
 
+    /// Reads the permission again (it may have changed in Settings).
     func refreshStatus() {
         status = EKEventStore.authorizationStatus(for: .event)
     }
 
-    /// Chiede l'accesso completo (la richiesta di iOS compare solo la prima volta).
+    /// Asks for full access (iOS shows the prompt only the first time).
     @discardableResult
     func requestAccess() async -> Bool {
         let granted = (try? await store.requestFullAccessToEvents()) ?? false
@@ -48,14 +50,14 @@ final class PhoneCalendar {
         return granted
     }
 
-    /// Prima di scrivere: se l'interruttore è acceso e il permesso non è ancora stato chiesto, lo chiede.
+    /// Before writing: if the switch is on and permission was never asked, asks for it.
     func prepare() async -> Bool {
         guard isSyncOn else { return false }
         if canAsk { await requestAccess() }
         return hasAccess
     }
 
-    /// Crea o aggiorna l'evento sull'iPhone. Restituisce il suo identificativo.
+    /// Creates or updates the event on the iPhone. Returns its identifier.
     func upsert(
         existingID: String?,
         title: String,
@@ -89,13 +91,13 @@ final class PhoneCalendar {
         }
     }
 
-    /// Toglie l'evento dall'iPhone (se esiste ancora).
+    /// Removes the event from the iPhone (if it still exists).
     func remove(_ id: String?) {
         guard hasAccess, let id, let event = store.event(withIdentifier: id) else { return }
         try? store.remove(event, span: .thisEvent, commit: true)
     }
 
-    /// Il calendario «About Napoli»; se non c'è lo crea (prima su iCloud, poi sul telefono).
+    /// The «About Napoli» calendar; when missing it is created (on iCloud first, then on the phone).
     private func appCalendar() -> EKCalendar? {
         if let id = UserDefaults.standard.string(forKey: Keys.calendarID),
            let calendar = store.calendar(withIdentifier: id) {

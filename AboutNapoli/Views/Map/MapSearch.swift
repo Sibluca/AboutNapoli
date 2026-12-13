@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// La barra di ricerca in cima alla scheda Mappa, con accanto il tasto "Vicino a me".
-/// Cerca tra tutti i posti dell'app per nome, zona o categoria.
+/// The search bar at the top of the Mappa tab, with the "Vicino a me" button next to it.
+/// It searches all the app's places by name, zone or category.
 struct MapSearchBar: View {
     @Binding var query: String
     var isFocused: FocusState<Bool>.Binding
@@ -64,7 +64,7 @@ struct MapSearchBar: View {
     }
 }
 
-/// I risultati della ricerca, sotto la barra: tocca un posto per aprirne la scheda.
+/// The search results under the bar: tap a place to open its detail page.
 struct MapSearchResults: View {
     let results: [Place]
     let savedIDs: Set<String>
@@ -79,7 +79,7 @@ struct MapSearchResults: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(16)
             } else if results.count <= 5 {
-                // Pochi risultati: il riquadro è alto quanto serve.
+                // Few results: the box is as tall as needed.
                 rows
             } else {
                 ScrollView { rows }
@@ -87,7 +87,7 @@ struct MapSearchResults: View {
                     .scrollBounceBehavior(.basedOnSize)
             }
         }
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .cardBackground()
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .shadow(color: .black.opacity(0.12), radius: 16, y: 6)
     }
@@ -129,8 +129,8 @@ struct MapSearchResults: View {
         }
     }
 
-    /// Posti il cui nome, zona o categoria contiene il testo, senza badare ad accenti e maiuscole;
-    /// prima quelli il cui nome inizia con il testo.
+    /// Places whose name, zone or category contains the text, ignoring accents and capitals;
+    /// those whose name starts with the text come first.
     static func search(_ query: String, in places: [Place]) -> [Place] {
         let needle = fold(query.trimmingCharacters(in: .whitespaces))
         guard !needle.isEmpty else { return [] }
@@ -143,12 +143,13 @@ struct MapSearchResults: View {
         }
     }
 
+    /// The text without accents and capitals, for comparisons.
     private static func fold(_ text: String) -> String {
         text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "it_IT"))
     }
 }
 
-/// Icona tonda con il numero sul lato della mappa: è la legenda di un tipo di pallino e lo mostra o nasconde.
+/// Round icon with the count on the side of the map: the legend of one kind of dot, which shows or hides them.
 struct PinFilterButton: View {
     let state: PinState
     let title: String

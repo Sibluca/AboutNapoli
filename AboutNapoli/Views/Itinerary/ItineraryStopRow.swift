@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Una tappa dell'itinerario: numero, piccola foto del posto, titolo e durata.
+/// A tour stop: number, small photo of the place, title and length of the visit.
 struct ItineraryStopRow: View {
     let number: Int
     let place: Place
@@ -19,10 +19,7 @@ struct ItineraryStopRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 4)
-            Image(systemName: "chevron.right")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
-                .accessibilityHidden(true)
+            DisclosureChevron()
         }
         .padding(.vertical, 6)
         .contentShape(Rectangle())

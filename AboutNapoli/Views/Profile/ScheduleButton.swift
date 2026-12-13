@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Il pulsante calendario accanto a un posto salvato: apre "Quando ci vai?".
+/// The calendar button next to a saved place: opens "Quando ci vai?".
 struct ScheduleButton: View {
     let placeTitle: String
     let action: () -> Void
@@ -13,7 +13,7 @@ struct ScheduleButton: View {
                 .foregroundStyle(Theme.accent)
                 .frame(width: 32, height: 32)
                 .background(Theme.accentSoft, in: Circle())
-                // Il cerchio resta piccolo, il tocco no.
+                // The circle stays small, the tap area does not.
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }

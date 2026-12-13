@@ -1,33 +1,32 @@
 import SwiftUI
 import SwiftData
 import CoreLocation
-import UIKit
 
-/// In cima all'Elenco: Pulcì prepara giri sempre diversi, a sorpresa o vicino a te, secondo i filtri.
-/// Il carosello mostra sei posti di partenza, scelti di nuovo a ogni visita: toccane uno e parte il giro
-/// da lì; "Un altro giro" ne prepara uno nuovo (anche dentro il foglio del giro).
+/// At the top of Elenco: Pulcì prepares tours that are always different, surprise or near you, following the filters.
+/// The carousel shows six starting places, picked again at every visit: tap one and the tour starts
+/// from there; "Un altro giro" prepares a new one (also inside the tour's sheet).
 struct TourGeneratorSection: View {
     @Environment(PlaceStore.self) private var store
     @Environment(LocationService.self) private var location
-    @Environment(\.openURL) private var openURL
     @Query private var saved: [SavedPlace]
     @Query private var swipes: [SwipeRecord]
     @Query private var visits: [VisitedPlace]
     @StoredItineraryPreferences private var preferences
     @AppStorage("tourGeneratorMode") private var mode: PulciItineraries.Mode = .surprise
 
-    /// I posti di partenza mostrati nel carosello.
+    /// The starting places shown in the carousel.
     @State private var startIDs: [String] = []
-    /// Dove eri quando sono stati scelti i posti vicini: si sceglie di nuovo solo se ti sposti.
+    /// Where you were when the nearby places were picked: they are picked again only if you move.
     @State private var startsLocation: CLLocation?
-    /// Le partenze degli ultimi giri, per non riproporle subito.
+    /// The starts of the last tours, so they are not proposed again right away.
     @State private var recent: [String] = []
     @State private var itinerary: Itinerary?
     @State private var showsNoTour = false
 
-    /// Oltre questa distanza i posti "vicini" sono comunque lontani: lo si dice.
+    /// Beyond this distance the "nearby" places are far anyway: say so.
     private static let farAway: CLLocationDistance = 5_000
 
+    /// What Pulcì needs to pick the places.
     private var context: PulciItineraries.Context {
         PulciItineraries.Context(store: store, saved: saved, swipes: swipes, visits: visits)
     }
@@ -85,8 +84,9 @@ struct TourGeneratorSection: View {
         }
     }
 
-    // MARK: - Contenuto
+    // MARK: - Content
 
+    /// Asks for the position, waits for it, or shows the carousel with "Un altro giro".
     @ViewBuilder
     private var content: some View {
         if mode == .nearby && !location.isAuthorized {
@@ -132,7 +132,7 @@ struct TourGeneratorSection: View {
         }
     }
 
-    /// Vicino a me senza permesso della posizione: si spiega e si chiede.
+    /// Near me without the location permission: explain and ask.
     private var locationNeeded: some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: "location.fill")
@@ -146,24 +146,15 @@ struct TourGeneratorSection: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(location.isDenied ? String(localized: "Apri Impostazioni") : String(localized: "Attiva la posizione")) {
-                    if location.isDenied {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    } else {
-                        location.requestPermission()
-                    }
-                }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-                .frame(minHeight: 44)
+                LocationPermissionButton()
             }
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+        .cardBackground()
     }
 
-    /// Con la pioggia i giri sono fatti di posti al chiuso: lo si dice, con il credito dei dati meteo.
+    /// When it rains the tours are made of indoor places: say so, with the weather data credit.
     private var rainNote: some View {
         VStack(alignment: .leading, spacing: 2) {
             Label(String(localized: "Piove a Napoli: i giri passano per musei, chiese, catacombe e posti al coperto"), systemImage: "cloud.rain.fill")
@@ -178,7 +169,7 @@ struct TourGeneratorSection: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// Vicino a me ma lontano da Napoli: i posti proposti sono comunque i più vicini, e lo si dice.
+    /// Near me but far from Naples: the proposed places are still the closest, and it says so.
     private var distanceNote: String? {
         guard mode == .nearby, let here = location.lastLocation, let first = startPlaces.first else { return nil }
         let meters = first.location.distance(from: here)
@@ -187,16 +178,16 @@ struct TourGeneratorSection: View {
         return String(localized: "Sei a \(kilometers) km da questi posti: sono i più vicini a te.")
     }
 
-    // MARK: - Azioni
+    // MARK: - Actions
 
-    /// Sceglie di nuovo i posti di partenza: a sorpresa cambiano a ogni visita, vicino a te solo se ti sposti.
+    /// Picks the starting places again: on surprise they change at every visit, near you only if you move.
     private func refreshStarts() {
         let here = location.lastLocation
         startIDs = PulciItineraries.starts(mode: mode, here: here, context: context, preferences: preferences).map(\.id)
         startsLocation = here
     }
 
-    /// Tocchi un posto del carosello: un giro che parte da lì, ogni volta un po' diverso.
+    /// You tap a carousel place: a tour starting from there, a bit different every time.
     private func open(from place: Place) {
         guard let next = PulciItineraries.startingAt(place, context: context, preferences: preferences) else {
             showsNoTour = true
@@ -206,7 +197,7 @@ struct TourGeneratorSection: View {
         itinerary = next
     }
 
-    /// Un giro nuovo nel modo scelto, che non riparte da dove sono partiti gli ultimi giri.
+    /// A new tour in the chosen mode, not starting from where the last tours started.
     private func nextItinerary() -> Itinerary? {
         let next = PulciItineraries.generate(mode: mode, here: location.lastLocation, avoiding: recent,
                                              context: context, preferences: preferences)
@@ -214,6 +205,7 @@ struct TourGeneratorSection: View {
         return next
     }
 
+    /// Remembers the tour's first stop among the last six starts.
     private func remember(_ itinerary: Itinerary) {
         guard let first = itinerary.stops.first?.id else { return }
         recent = Array(([first] + recent.filter { $0 != first }).prefix(6))

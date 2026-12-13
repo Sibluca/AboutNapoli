@@ -1,8 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// Le foto di un ricordo a tutto schermo: scorri di lato per le altre, pizzica o tocca due volte
-/// per ingrandire, trascina in basso per chiudere. Un tocco nasconde o mostra i comandi.
+/// The photos of a memory full screen: swipe sideways for the others, pinch or double tap
+/// to zoom, drag down to close. A tap hides or shows the controls.
 struct MemoryViewer: View {
     let key: MemoryAlbumKey
 
@@ -24,11 +24,12 @@ struct MemoryViewer: View {
         _currentID = State(initialValue: startID)
     }
 
+    /// The photos of this memory, in shot order.
     private var memories: [PhotoMemory] { all.filter(key.contains) }
     private var current: PhotoMemory? { memories.first { $0.id == currentID } }
     private var currentIndex: Int { memories.firstIndex { $0.id == currentID } ?? 0 }
 
-    /// Più trascini in basso, più si vede l'album sotto.
+    /// The more you drag down, the more of the album below shows.
     private var dragProgress: CGFloat { min(abs(dragOffset) / 300, 1) }
 
     var body: some View {
@@ -58,7 +59,7 @@ struct MemoryViewer: View {
 
             if showsChrome {
                 chrome
-                    // I comandi sopra la foto crescono con il testo, ma non fino a coprirla.
+                    // The controls over the photo grow with the text, but not enough to cover it.
                     .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                     .opacity(1 - dragProgress)
                     .transition(.opacity)
@@ -75,14 +76,15 @@ struct MemoryViewer: View {
             Text(String(localized: "Sparisce da About Napoli. Se è anche in Foto, lì resta."))
         }
         .onChange(of: memories.map(\.id)) { _, ids in
-            // La foto è stata spostata in un altro ricordo o eliminata.
+            // The photo was moved to another memory or deleted.
             guard !ids.contains(currentID) else { return }
             if let next = ids.first { currentID = next } else { dismiss() }
         }
     }
 
-    // MARK: - Comandi
+    // MARK: - Controls
 
+    /// The top bar (close, place, day and position) and the bottom bar (share, edit, delete).
     private var chrome: some View {
         VStack(spacing: 0) {
             HStack(alignment: .center, spacing: 12) {
@@ -136,6 +138,7 @@ struct MemoryViewer: View {
         }
     }
 
+    /// A round glass button with a symbol.
     private func circleButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             circleIcon(symbol)
@@ -144,6 +147,7 @@ struct MemoryViewer: View {
         .accessibilityLabel(label)
     }
 
+    /// The round glass background of the buttons.
     private func circleIcon(_ symbol: String) -> some View {
         Image(systemName: symbol)
             .font(.body.weight(.semibold))
@@ -153,8 +157,9 @@ struct MemoryViewer: View {
             .contentShape(Circle())
     }
 
-    // MARK: - Gesti e azioni
+    // MARK: - Gestures and actions
 
+    /// Drag down to close (not while zoomed in).
     private var dismissDrag: some Gesture {
         DragGesture(minimumDistance: 24)
             .onChanged { value in
@@ -170,6 +175,7 @@ struct MemoryViewer: View {
             }
     }
 
+    /// Deletes the photo on screen and moves to the next one (or closes when none is left).
     private func deleteCurrent() {
         guard let current else { return }
         let ids = memories.map(\.id)
@@ -184,7 +190,7 @@ struct MemoryViewer: View {
     }
 }
 
-/// Una foto che si ingrandisce con due dita o con un doppio tocco, e si sposta quando è ingrandita.
+/// A photo that zooms with two fingers or a double tap, and pans while zoomed in.
 private struct ZoomablePhoto: View {
     let memory: PhotoMemory
     let label: String
@@ -206,7 +212,7 @@ private struct ZoomablePhoto: View {
                         .resizable()
                         .scaledToFit()
                 } else {
-                    // La miniatura mentre arriva la foto intera.
+                    // The thumbnail while the full photo arrives.
                     MemoryPhoto(fileName: memory.fileName)
                         .aspectRatio(CGFloat(max(memory.pixelWidth, 1)) / CGFloat(max(memory.pixelHeight, 1)), contentMode: .fit)
                 }
@@ -259,6 +265,7 @@ private struct ZoomablePhoto: View {
         }
     }
 
+    /// Back to normal size and position.
     private func reset() {
         scale = 1
         lastScale = 1

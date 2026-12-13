@@ -1,11 +1,11 @@
 import SwiftUI
 import SwiftData
 
-/// "Quando ci vai?" in un foglio, con "Annulla" in alto.
+/// "Quando ci vai?" in a sheet, with "Annulla" at the top.
 struct ScheduleSheetView: View {
     @Bindable var savedPlace: SavedPlace
     let place: Place
-    /// Giorno proposto (per esempio quello dell'uscita da spostare); se manca, domani.
+    /// The proposed day (for example the one of the outing to move); when missing, tomorrow.
     var initialDay: Date? = nil
     var onScheduled: (Date) -> Void
 
@@ -27,8 +27,8 @@ struct ScheduleSheetView: View {
     }
 }
 
-/// Scegli giorno e fascia oraria per andare in un posto salvato.
-/// Lo mette nel calendario dell'app, programma il promemoria del giorno prima e, se attivo, lo aggiunge all'iPhone.
+/// Pick a day and a time slot to go to a saved place.
+/// It goes into the app's calendar, schedules the reminder the day before and, when on, is added to the iPhone.
 struct ScheduleForm: View {
     @Bindable var savedPlace: SavedPlace
     let place: Place
@@ -43,9 +43,10 @@ struct ScheduleForm: View {
     @State private var showsCalendar = false
     @State private var isSaving = false
 
+    /// Start of today, the first day that can be chosen.
     private static var today: Date { Calendar.current.startOfDay(for: .now) }
 
-    /// Oggi + i 3 giorni successivi, come scorciatoie.
+    /// Today and the next 3 days, as shortcuts.
     private let quickDays: [Date] = {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
@@ -66,16 +67,19 @@ struct ScheduleForm: View {
         }
     }
 
+    /// The chosen day is one of the shortcuts.
     private var isQuickDay: Bool {
         quickDays.contains { Calendar.current.isDate($0, inSameDayAs: day) }
     }
 
+    /// Day and slot together.
     private var selectedDate: Date { slot.date(on: day) }
 
-    /// Con i caratteri per l'accessibilità i giorni vanno in colonna e il pulsante scorre con il contenuto,
-    /// così non copre metà schermo.
+    /// With accessibility text sizes the days go in a column and the button scrolls with the content,
+    /// so it does not cover half the screen.
     private var isLargeType: Bool { typeSize.isAccessibilitySize }
 
+    /// The slot has already passed on the chosen day.
     private func isPast(_ slot: TimeSlot) -> Bool { slot.date(on: day) <= .now }
 
     var body: some View {
@@ -107,7 +111,7 @@ struct ScheduleForm: View {
                     )
                     .datePickerStyle(.graphical)
                     .tint(Theme.accent)
-                    .environment(\.locale, Locale(identifier: "it_IT"))
+                    .environment(\.locale, AppLanguage.locale)
                     .padding(.top, 8)
                     .transition(.opacity.combined(with: .move(edge: .top)))
                 }
@@ -147,7 +151,7 @@ struct ScheduleForm: View {
         .onAppear(perform: fixPastSlot)
     }
 
-    /// Pulcì con la sveglia, grande come nella Home, e il fumetto: il promemoria lo manda lui.
+    /// Pulcì with the alarm clock, as large as in Discover, and the speech bubble: he sends the reminder.
     @ViewBuilder
     private var reminderPulci: some View {
         let mascot = PulciMascot(pose: .reminder)
@@ -176,6 +180,7 @@ struct ScheduleForm: View {
 
     private static let reminderLine = String(localized: "Tu aggiungilo, poi te lo ricordo io!")
 
+    /// The shortcut chips and "Altro giorno", which opens the calendar.
     @ViewBuilder
     private var dayChips: some View {
         ForEach(quickDays, id: \.self) { date in
@@ -195,6 +200,7 @@ struct ScheduleForm: View {
         }
     }
 
+    /// "Aggiungi al calendario": saves the outing with its reminder and iPhone event.
     private var saveButton: some View {
         Button {
             Task { await save() }
@@ -212,12 +218,13 @@ struct ScheduleForm: View {
             .frame(maxWidth: .infinity)
         }
         .prominentActionStyle()
-        // Su più righe la capsula diventerebbe un ovale: con i caratteri grandi si usa un rettangolo arrotondato.
+        // On several lines the capsule would become an oval: with large text a rounded rectangle is used.
         .buttonBorderShape(isLargeType ? .roundedRectangle(radius: Theme.Radius.control) : .automatic)
         .controlSize(.large)
         .disabled(isSaving || isPast(slot))
     }
 
+    /// A section header ("Giorno", "Orario").
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
             .font(.headline)
@@ -227,7 +234,7 @@ struct ScheduleForm: View {
             .accessibilityAddTraits(.isHeader)
     }
 
-    /// Se la fascia scelta è già passata (es. oggi mattina alle 14), passa alla prima libera o al giorno dopo.
+    /// If the chosen slot has already passed (e.g. this morning at 14:00), moves to the first free one or to the next day.
     private func fixPastSlot() {
         guard isPast(slot) else { return }
         if let free = TimeSlot.allCases.first(where: { !isPast($0) }) {
@@ -238,6 +245,7 @@ struct ScheduleForm: View {
         }
     }
 
+    /// Schedules the place and closes the form.
     @MainActor
     private func save() async {
         isSaving = true

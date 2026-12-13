@@ -1,6 +1,6 @@
 import Foundation
 
-/// Fasce orarie del foglio "Quando ci vai?".
+/// Time slots of the "Quando ci vai?" sheet; the raw value is the hour.
 enum TimeSlot: Int, CaseIterable, Identifiable {
     case mattina = 10
     case pomeriggio = 15
@@ -17,9 +17,10 @@ enum TimeSlot: Int, CaseIterable, Identifiable {
         }
     }
 
+    /// "15:00"
     var timeLabel: String { String(format: "%02d:00", hour) }
 
-    /// Data completa per un certo giorno in questa fascia.
+    /// The full date of a given day in this slot.
     func date(on day: Date, calendar: Calendar = .current) -> Date {
         calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day) ?? day
     }

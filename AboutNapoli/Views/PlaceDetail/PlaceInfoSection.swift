@@ -1,22 +1,25 @@
 import SwiftUI
 import MapKit
 
-/// "Info utili" nella scheda del posto: orari (con "Aperto ora" / "Oggi chiuso"), ingresso, prenotazione,
-/// accessibilità, sito e telefono, e da dove vengono i dati.
-/// Quello che non è verificato non si inventa: sito e telefono possono arrivare da Apple Mappe
-/// (solo se il risultato è davvero lo stesso posto) e per gli orari c'è la scheda di Apple Mappe.
+/// "Info utili" on the place's page: hours (with "Aperto ora" / "Oggi chiuso"), entry, booking,
+/// accessibility, website and phone, and where the data comes from.
+/// What is not verified is not made up: website and phone may come from Apple Maps
+/// (only when the result really is the same place) and for the hours there is the Apple Maps card.
 struct PlaceInfoSection: View {
     let place: Place
-    /// Il posto trovato in Apple Mappe, solo se corrisponde davvero (vedi `MapsLauncher.isSamePlace`).
+    /// The place found in Apple Maps, only when it really matches (see `MapsLauncher.isSamePlace`).
     let appleItem: MKMapItem?
 
+    /// The Apple Maps card shown inside the app.
     @State private var appleCardItem: MKMapItem?
 
     private var info: PlaceInfo? { place.info }
+    /// Our website, otherwise the one from Apple Maps.
     private var website: URL? {
         if let site = info?.website, let url = URL(string: site) { return url }
         return appleItem?.url
     }
+    /// Our phone number, otherwise the one from Apple Maps.
     private var phone: String? { info?.phone ?? appleItem?.phoneNumber }
 
     var body: some View {
@@ -66,15 +69,16 @@ struct PlaceInfoSection: View {
                     }
                 }
             }
-            .background(Theme.raised, in: RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous))
+            .cardBackground()
 
             footer
         }
         .appleMapsCard(item: $appleCardItem)
     }
 
-    // MARK: - Orari
+    // MARK: - Hours
 
+    /// Weekly hours with today's status, hours in words, or a link to Apple Maps.
     @ViewBuilder
     private var hoursContent: some View {
         if let hours = info?.openingHours {
@@ -105,6 +109,7 @@ struct PlaceInfoSection: View {
         }
     }
 
+    /// "Aperto ora · chiude alle 19:00", "Oggi chiuso"…
     @ViewBuilder
     private func statusLabel(_ status: OpeningHours.Status) -> some View {
         let (text, color): (String, Color) = switch status {
@@ -118,8 +123,9 @@ struct PlaceInfoSection: View {
             .foregroundStyle(color)
     }
 
-    // MARK: - Testi
+    // MARK: - Texts
 
+    /// The texts of the entry, booking and accessibility values.
     private func entryText(_ entry: PlaceInfo.Entry) -> String {
         switch entry {
         case .gratuito: String(localized: "Gratuito")
@@ -146,8 +152,9 @@ struct PlaceInfoSection: View {
         }
     }
 
-    // MARK: - Fonte
+    // MARK: - Source
 
+    /// Where the data comes from, the usual caution and the link to Apple Maps.
     @ViewBuilder
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -174,7 +181,7 @@ struct PlaceInfoSection: View {
         .tint(Theme.accent)
     }
 
-    /// Apre la scheda del posto di Apple Mappe (dentro l'app da iOS 18), solo se il posto è stato trovato.
+    /// Opens Apple Maps' card of the place (inside the app from iOS 18), only when the place was found.
     @ViewBuilder
     private func appleMapsButton(title: String) -> some View {
         if let appleItem {
@@ -194,12 +201,13 @@ struct PlaceInfoSection: View {
         }
     }
 
-    // MARK: - Righe
+    // MARK: - Rows
 
     private var divider: some View {
         Divider().padding(.leading, 56)
     }
 
+    /// A row with icon, title and content.
     private func row(symbol: String, title: String, @ViewBuilder content: () -> some View) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 14) {
             Image(systemName: symbol)
@@ -219,6 +227,7 @@ struct PlaceInfoSection: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// A value with an optional note below.
     private func value(_ text: String, note: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(text)
@@ -229,6 +238,7 @@ struct PlaceInfoSection: View {
         }
     }
 
+    /// A small grey note, when there is one.
     @ViewBuilder
     private func note(_ text: String?) -> some View {
         if let text {
@@ -241,7 +251,7 @@ struct PlaceInfoSection: View {
 }
 
 private extension View {
-    /// La scheda di Apple Mappe dentro l'app (iOS 18 e successivi).
+    /// Apple Maps' place card inside the app (iOS 18 and later).
     @ViewBuilder
     func appleMapsCard(item: Binding<MKMapItem?>) -> some View {
         if #available(iOS 18, *) {
@@ -253,7 +263,7 @@ private extension View {
 }
 
 extension PlaceInfoSection {
-    /// "dicembre 2026" / "December 2026": il mese della verifica, nella lingua dell'app.
+    /// "dicembre 2026" / "December 2026": the month of the check, in the app's language.
     var checkedLabel: String {
         let text = info?.checked ?? "dicembre 2026"
         guard AppLanguage.isEnglish else { return text }

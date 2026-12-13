@@ -2,8 +2,8 @@ import Foundation
 import CoreLocation
 import Observation
 
-/// Posizione dell'utente, usata solo per capire quando sei davvero in un posto.
-/// Funziona con il permesso "Mentre usi l'app" e non chiede nulla finché l'utente non lo attiva.
+/// The user's position, used only to tell when you are really at a place.
+/// Works with the "While Using the App" permission and asks nothing until the user turns it on.
 @Observable
 final class LocationService: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
@@ -23,21 +23,23 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         authorization == .authorizedWhenInUse || authorization == .authorizedAlways
     }
 
+    /// Denied in Settings, or not allowed on this device.
     var isDenied: Bool {
         authorization == .denied || authorization == .restricted
     }
 
-    /// Mostra la richiesta di sistema (solo la prima volta).
+    /// Shows the system prompt (only the first time).
     func requestPermission() {
         manager.requestWhenInUseAuthorization()
     }
 
-    /// Avvia gli aggiornamenti se l'utente ha già dato il permesso.
+    /// Starts the updates if the user has already given permission.
     func start() {
         guard isAuthorized else { return }
         manager.startUpdatingLocation()
     }
 
+    /// Stops the updates (the app went to the background).
     func stop() {
         manager.stopUpdatingLocation()
     }
@@ -59,6 +61,6 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        // Nessuna posizione disponibile per ora: riproverà da solo.
+        // No position for now: it tries again by itself.
     }
 }

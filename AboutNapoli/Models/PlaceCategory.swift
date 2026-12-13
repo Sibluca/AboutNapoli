@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Categoria del posto: etichetta, colori della card e testi per badge e suggerimenti.
+/// Category of a place: name, card colors and texts for collections and suggestions.
 enum PlaceCategory: String, Codable, CaseIterable, Identifiable {
     case panorami
     case misteri
@@ -12,8 +12,6 @@ enum PlaceCategory: String, Codable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    /// Testo dell'etichetta, es. "PANORAMI".
-    var label: String { name.uppercased(with: AppLanguage.locale) }
 
     /// "Panorami", "Misteri"…
     var name: String {
@@ -28,7 +26,7 @@ enum PlaceCategory: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Usato nei badge: "10 panorami", "5 posti di mare"…
+    /// Used in collections: "10 panorami", "5 posti di mare"…
     var badgeNoun: String {
         switch self {
         case .panorami: String(localized: "panorami")
@@ -41,7 +39,7 @@ enum PlaceCategory: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Usato sulla card quando l'app ha capito i tuoi gusti.
+    /// Shown on the card once the app has learned your tastes.
     var likePhrase: String {
         switch self {
         case .panorami: String(localized: "Ti piacciono i panorami")
@@ -54,6 +52,7 @@ enum PlaceCategory: String, Codable, CaseIterable, Identifiable {
         }
     }
 
+    /// SF Symbol of the category.
     var symbol: String {
         switch self {
         case .panorami: "binoculars.fill"
@@ -66,7 +65,7 @@ enum PlaceCategory: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Sfumatura della parte alta della card e delle miniature.
+    /// Gradient of the top of the card and of the thumbnails.
     var gradient: [Color] {
         switch self {
         case .panorami: [Color(hex: 0xF2A774), Color(hex: 0xE0623F)]
@@ -79,6 +78,6 @@ enum PlaceCategory: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Colore principale (pin sulle mappe).
+    /// Main color (pins on the maps).
     var color: Color { gradient.last ?? Theme.accent }
 }

@@ -1,22 +1,13 @@
 import Foundation
 import MapKit
 
-/// Come vuoi arrivare al posto.
-enum TravelMode: String, CaseIterable, Identifiable {
+/// How you want to get to the place.
+enum TravelMode {
     case driving
     case walking
     case transit
 
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .driving: String(localized: "In auto")
-        case .walking: String(localized: "A piedi")
-        case .transit: String(localized: "Con i mezzi")
-        }
-    }
-
+    /// SF Symbol of the round button.
     var symbol: String {
         switch self {
         case .driving: "car.fill"
@@ -25,6 +16,7 @@ enum TravelMode: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The matching Apple Maps directions mode.
     var launchOption: String {
         switch self {
         case .driving: MKLaunchOptionsDirectionsModeDriving
@@ -34,17 +26,17 @@ enum TravelMode: String, CaseIterable, Identifiable {
     }
 }
 
-/// Collegamento con Apple Mappe.
+/// The link with Apple Maps.
 enum MapsLauncher {
-    /// Elemento di Mappe costruito dalle coordinate del posto.
+    /// A Maps item built from the place's coordinates.
     static func mapItem(for place: Place) -> MKMapItem {
         let item = MKMapItem(placemark: MKPlacemark(coordinate: place.coordinate))
         item.name = place.title
         return item
     }
 
-    /// Cerca il posto in Apple Mappe vicino alle nostre coordinate.
-    /// Se lo trova usa la scheda ufficiale (indirizzo, orari, foto), altrimenti le nostre coordinate.
+    /// Looks for the place in Apple Maps near our coordinates.
+    /// When found it uses the official card (address, hours, photos), otherwise our coordinates.
     static func resolve(_ place: Place) async -> MKMapItem {
         let request = MKLocalSearch.Request()
         request.naturalLanguageQuery = place.title
@@ -65,42 +57,45 @@ enum MapsLauncher {
         return mapItem(for: place)
     }
 
-    /// Il risultato di Apple Mappe è davvero il nostro posto? La ricerca prende il risultato più vicino,
-    /// che a volte è un altro luogo (un ristorante accanto a un monumento): sito, telefono e scheda
-    /// di Apple Mappe si usano solo se il nome ha almeno una parola importante in comune.
+    /// Is the Apple Maps result really our place? The search takes the closest result, which is
+    /// sometimes another place (a restaurant next to a monument): website, phone and Apple Maps card
+    /// are used only when the names share at least one meaningful word.
     static func isSamePlace(_ item: MKMapItem, as place: Place) -> Bool {
         guard let name = item.name else { return false }
         return !significantWords(name).isDisjoint(with: significantWords(place.title))
     }
 
+    /// Words too common to tell two places apart.
     private static let commonWords: Set<String> = [
         "di", "del", "della", "dello", "dei", "degli", "delle", "da", "a", "al", "alla", "e", "il", "lo", "la", "i", "gli", "le",
         "in", "san", "santa", "santo", "sant", "chiesa", "basilica", "museo", "complesso", "monumentale", "parco", "palazzo",
         "villa", "piazza", "via", "castel", "castello", "real", "reale", "napoli", "the", "of", "nazionale", "archeologico"
     ]
 
+    /// The meaningful words of a name, without accents and capitals.
     private static func significantWords(_ text: String) -> Set<String> {
         let folded = text.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "it_IT"))
         let words = folded.components(separatedBy: CharacterSet.alphanumerics.inverted)
         return Set(words.filter { $0.count > 2 && !commonWords.contains($0) })
     }
 
-    /// Apre Apple Mappe con il percorso verso il posto.
+    /// Opens Apple Maps with directions to the place in the given mode.
     static func openDirections(to item: MKMapItem, mode: TravelMode) {
         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: mode.launchOption])
     }
 
-    /// Apre Apple Mappe con il percorso già pronto nel modo di spostarsi preferito: basta toccare "Vai".
+    /// Opens Apple Maps with the route ready in the preferred travel mode: just tap "Vai".
     static func openRoute(to item: MKMapItem) {
         item.openInMaps(launchOptions: [MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeDefault])
     }
 
+    /// Directions to our coordinates, without looking the place up in Apple Maps.
     static func openDirections(to place: Place, mode: TravelMode) {
         openDirections(to: mapItem(for: place), mode: mode)
     }
 
-    /// Apre Apple Mappe con il percorso da una tappa all'altra, nel modo di spostarsi preferito
-    /// (per i tratti troppo lunghi da fare a piedi: Mappe propone mezzi o auto).
+    /// Opens Apple Maps with the route from one stop to the next, in the preferred travel mode
+    /// (for legs too long to walk: Maps proposes transport or car).
     static func openRoute(from origin: Place, to destination: Place) {
         MKMapItem.openMaps(
             with: [mapItem(for: origin), mapItem(for: destination)],

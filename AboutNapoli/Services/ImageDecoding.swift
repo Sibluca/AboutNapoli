@@ -1,11 +1,12 @@
 import Foundation
+import ImageIO
 
-/// Coda per decodificare le foto (HEIC) fuori dai thread di Swift Concurrency.
+/// Decodes photos (HEIC) off the Swift Concurrency threads.
 ///
-/// Il decodificatore HEVC, mentre lavora, aspetta altri thread con un semaforo. Se tante decodifiche
-/// partono insieme sul pool cooperativo (pochi thread, che non aumentano) lo occupano tutto e si
-/// bloccano a vicenda: succedeva con le miniature di un itinerario lungo, che restavano icone per sempre.
-/// Questa coda usa thread propri, al massimo tre decodifiche per volta.
+/// While it works, the HEVC decoder waits for other threads on a semaphore. When many decodes start
+/// together on the cooperative pool (few threads, which do not grow) they fill it and block each other:
+/// it happened with the thumbnails of a long tour, which stayed icons forever.
+/// This queue uses its own threads, with at most three decodes at a time.
 enum ImageDecoding {
     private static let queue: OperationQueue = {
         let queue = OperationQueue()
@@ -15,10 +16,21 @@ enum ImageDecoding {
         return queue
     }()
 
-    /// Esegue `work` sulla coda delle foto e ne restituisce il risultato.
+    /// Runs `work` on the photo queue and returns its result.
     static func run<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T {
         await withCheckedContinuation { continuation in
             queue.addOperation { continuation.resume(returning: work()) }
         }
+    }
+
+    /// The first image of `source`, scaled so that its long side is at most `maxPixel` and rotated upright.
+    static func downsample(_ source: CGImageSource, maxPixel: CGFloat) -> CGImage? {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixel
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 }

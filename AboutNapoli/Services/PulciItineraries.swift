@@ -1,16 +1,16 @@
 import Foundation
 import CoreLocation
 
-/// I giri che Pulcì prepara: dall'Elenco (a sorpresa o vicino a te, ogni volta diversi) e da Siri
-/// ("Dammi un giro vicino a me"). Con la pioggia le tappe sono al chiuso (musei, chiese, catacombe…),
-/// se così il giro si fa.
+/// The tours Pulcì prepares: from Elenco (surprise or near you, different every time) and from Siri
+/// ("Dammi un giro vicino a me"). When it rains the stops are indoors (museums, churches, catacombs…),
+/// as long as that still makes a tour.
 @MainActor
 enum PulciItineraries {
-    /// Da dove partono i giri dell'Elenco.
+    /// Where the tours in Elenco start from.
     enum Mode: String, CaseIterable, Identifiable {
-        /// Posti pescati sui tuoi gusti, in zone diverse della città.
+        /// Places drawn on your tastes, in different zones of the city.
         case surprise
-        /// I posti più vicini a dove sei.
+        /// The places closest to where you are.
         case nearby
 
         var id: String { rawValue }
@@ -23,7 +23,7 @@ enum PulciItineraries {
         }
     }
 
-    /// I dati che servono per scegliere i posti: salvati, gusti e visite.
+    /// What it takes to choose the places: saved places, tastes and visits.
     struct Context {
         let store: PlaceStore
         let saved: [SavedPlace]
@@ -33,7 +33,7 @@ enum PulciItineraries {
         var savedIDs: Set<String> { Set(saved.map(\.placeID)) }
         var visitedIDs: Set<String> { Set(visits.map(\.placeID)) }
 
-        /// I posti da proporre: i tuoi salvati e quelli che non hai ancora visitato.
+        /// The places to propose: your saved places and those you have not visited yet.
         var pool: [Place] {
             let savedIDs = savedIDs
             let visitedIDs = visitedIDs
@@ -41,11 +41,11 @@ enum PulciItineraries {
         }
     }
 
-    // MARK: - Posti di partenza
+    // MARK: - Starting places
 
-    /// I posti da cui far partire i giri, uno per card del carosello. A sorpresa: pescati a caso, più spesso
-    /// tra le categorie che ti piacciono, prima uno per zona. Vicino a me: i più vicini, in ordine di distanza.
-    /// Solo posti da cui con i filtri scelti nasce davvero un giro.
+    /// The places the tours start from, one per carousel card. Surprise: drawn at random, more often
+    /// among the categories you like, one per zone first. Near me: the closest, by distance.
+    /// Only places from which, with the chosen filters, a tour really starts.
     static func starts(
         mode: Mode,
         count: Int = 6,
@@ -61,12 +61,12 @@ enum PulciItineraries {
             ordered = NearbySheet.nearby(pool, from: here)
         case .surprise:
             let scores = Recommender.categoryScores(swipes: context.swipes, visits: context.visits, store: context.store)
-            // Un po' di gusto e molto caso: ogni volta un ordine diverso.
+            // A little taste and a lot of chance: a different order every time.
             let shuffled = pool
                 .map { ($0, Recommender.affinity(of: $0, scores: scores) + Double.random(in: 0..<4)) }
                 .sorted { $0.1 > $1.1 }
                 .map(\.0)
-            // Prima un posto per zona, così le card girano per la città; poi gli altri.
+            // One place per zone first, so the cards travel around the city; then the others.
             var seenZones = Set<Zone>()
             let firstPerZone = shuffled.filter { seenZones.insert($0.zone).inserted }
             let firstIDs = Set(firstPerZone.map(\.id))
@@ -82,8 +82,8 @@ enum PulciItineraries {
         return result
     }
 
-    /// Un giro nuovo: parte da uno dei posti di partenza che non hai appena usato e varia le tappe.
-    /// Vicino a me si sceglie tra i quattro posti più vicini; a sorpresa tra tutti.
+    /// A new tour: it starts from one of the starting places you have not just used, with varied stops.
+    /// Near me picks among the four closest places; surprise among all of them.
     static func generate(
         mode: Mode,
         here: CLLocation?,
@@ -102,8 +102,8 @@ enum PulciItineraries {
         return nil
     }
 
-    /// Un giro che parte dal posto toccato e prosegue con tappe vicine della sua zona, ogni volta un po' diverse.
-    /// Se da lì non nasce un giro, il primo dei giri pronti nella stessa zona.
+    /// A tour that starts from the tapped place and goes on with nearby stops of its zone, a bit different every time.
+    /// When no tour starts from there, the first ready-made tour of the same zone.
     static func startingAt(_ place: Place, context: Context, preferences: ItineraryPreferences) -> Itinerary? {
         let pool = context.pool
         if isRaining, let itinerary = variedItinerary(from: place, pool: pool.filter { $0.info?.indoor == true },
@@ -117,10 +117,10 @@ enum PulciItineraries {
         return options.first { $0.zone == place.zone } ?? options.first
     }
 
-    // MARK: - Giri pronti
+    // MARK: - Ready-made tours
 
-    /// I giri da proporre con i filtri scelti: prima quelli con i tuoi salvati, poi quelli pronti sui tuoi gusti.
-    /// Con la pioggia solo posti al chiuso; se così non c'è nessun giro, quelli di sempre.
+    /// The tours to propose with the chosen filters: first those with your saved places, then the ready-made ones
+    /// on your tastes. When it rains only indoor places; if that gives no tour, the usual ones.
     static func suggestions(context: Context, preferences: ItineraryPreferences) -> [Itinerary] {
         let savedPlaces = context.saved.compactMap { context.store.place(id: $0.placeID) }
         let scores = Recommender.categoryScores(swipes: context.swipes, visits: context.visits, store: context.store)
@@ -141,18 +141,19 @@ enum PulciItineraries {
         return plan { _ in true }
     }
 
-    // MARK: - Aiuti
+    // MARK: - Helpers
 
+    /// True when Open-Meteo says it is raining in Naples.
     private static var isRaining: Bool { NaplesWeather.shared.isRaining == true }
 
-    /// Con la pioggia, i posti al chiuso (se ce ne sono abbastanza).
+    /// When it rains, the indoor places (if there are enough of them).
     private static func weatherAware(_ pool: [Place]) -> [Place] {
         guard isRaining else { return pool }
         let indoor = pool.filter { $0.info?.indoor == true }
         return indoor.count >= 6 ? indoor : pool
     }
 
-    /// Un giro vario da un posto, con le altre tappe prese dalla sua zona.
+    /// A varied tour from a place, with the other stops taken from its zone.
     private static func variedItinerary(from place: Place, pool: [Place], preferences: ItineraryPreferences) -> Itinerary? {
         let sameZone = pool.filter { $0.zone == place.zone && $0.id != place.id }
         return ItineraryPlanner.variedItinerary(startingAt: place, candidates: sameZone, preferences: preferences)
